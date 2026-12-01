@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fact Audit timeline view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="min-height:1000px;background:#F6F4EF;color:#1C2530;font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.45;box-sizing:border-box;display:flex;flex-direction:column">
+
+<header style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:16px 32px;background:#fff;border-bottom:1px solid #E1DDD3">
+  <div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px">
+    <span style="font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:#1F4B7A">Fact Audit</span>
+    <h1 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:24px">Lopez, marriage-based green card</h1>
+    <span style="font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:#EEF1F5;color:#3D4B5C">Sample case, fictional</span>
+  </div>
+  <div style="margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px">
+    <span style="color:#5B6573;font-size:14px">142 pages · 38 files · English, Spanish, Arabic</span>
+    <button style="min-height:44px;padding:0 20px;border-radius:8px;border:0;background:#1F4B7A;color:#fff;font-size:14px;font-weight:600;cursor:pointer">Export to Word</button>
+  </div>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 32px 0">
+  <span style="font-size:13px;color:#5B6573;font-weight:600">People found, confirmed by you</span>
+  <span style="padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #D8D3C6;font-size:13px">Maria Lopez · applicant</span>
+  <span style="padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #D8D3C6;font-size:13px">Daniel Lopez · spouse</span>
+  <span style="padding:4px 12px;border-radius:999px;background:#fff;border:1px solid #D8D3C6;font-size:13px">Sofia Lopez · child</span>
+</div>
+
+<nav style="display:flex;flex-wrap:wrap;gap:8px;padding:16px 32px 0">
+  <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+    <button style="{{t.style}}" onClick="{{t.go}}">{{t.label}}</button>
+  </sc-for>
+</nav>
+
+<sc-if value="{{isConflicts}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-wrap:wrap;gap:24px;padding:16px 32px 40px;align-items:flex-start">
+  <section style="flex:1 1 380px;max-width:520px;min-width:0;display:flex;flex-direction:column;gap:12px">
+    <p style="margin:0;font-size:13px;color:#5B6573">6 conflicts: 2 high, 3 medium, 1 likely fine. Sorted by how much each could hurt the case.</p>
+    <sc-for list="{{conflicts}}" as="c" hint-placeholder-count="6">
+      <button style="{{c.style}}" onClick="{{c.pick}}">
+        <span style="display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:6px">
+          <span style="{{c.sevStyle}}">{{c.sev}}</span>
+          <span style="font-size:12px;color:#5B6573;font-weight:600">{{c.status}}</span>
+        </span>
+        <span style="display:block;font-weight:600;font-size:15px">{{c.title}}</span>
+        <span style="display:block;font-size:13px;color:#5B6573;margin-top:2px">{{c.summary}}</span>
+      </button>
+    </sc-for>
+  </section>
+
+  <section style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:16px">
+    <div style="background:#fff;border:1px solid #E1DDD3;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:16px">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px">
+        <span style="{{cur.sevStyle}}">{{cur.sev}}</span>
+        <h2 style="margin:0;font-family:'Source Serif 4',Georgia,serif;font-size:22px;font-weight:600">{{cur.title}}</h2>
+      </div>
+      <p style="margin:0;color:#3D4B5C">{{cur.why}}</p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px">
+        <figure style="margin:0;flex:1 1 260px;min-width:0">
+          <figcaption style="font-size:13px;margin-bottom:8px"><strong>{{cur.a.doc}}</strong>, {{cur.a.page}} <span style="color:#5B6573">· {{cur.a.conf}}</span></figcaption>
+          <div style="background:#FBFAF7;border:1px solid #D8D3C6;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;font-family:'Source Serif 4',Georgia,serif">
+            <sc-for list="{{cur.a.rows}}" as="r" hint-placeholder-count="3">
+              <div style="{{r.style}}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#5B6573;font-weight:500;flex:0 0 104px">{{r.label}}</span><span style="flex:1 1 0;min-width:0">{{r.value}}</span></div>
+            </sc-for>
+          </div>
+        </figure>
+        <figure style="margin:0;flex:1 1 260px;min-width:0">
+          <figcaption style="font-size:13px;margin-bottom:8px"><strong>{{cur.b.doc}}</strong>, {{cur.b.page}} <span style="color:#5B6573">· {{cur.b.conf}}</span></figcaption>
+          <div style="background:#FBFAF7;border:1px solid #D8D3C6;border-radius:6px;padding:12px;display:flex;flex-direction:column;gap:6px;font-family:'Source Serif 4',Georgia,serif">
+            <sc-for list="{{cur.b.rows}}" as="r" hint-placeholder-count="3">
+              <div style="{{r.style}}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#5B6573;font-weight:500;flex:0 0 104px">{{r.label}}</span><span style="flex:1 1 0;min-width:0">{{r.value}}</span></div>
+            </sc-for>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1px solid #E1DDD3;border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+        <span style="font-weight:600">Your call</span>
+        <span style="font-size:13px;color:#5B6573">{{decNote}}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{decisions}}" as="d" hint-placeholder-count="3">
+          <button style="{{d.style}}" onClick="{{d.go}}">{{d.label}}</button>
+        </sc-for>
+      </div>
+      <label for="note" style="font-size:13px;color:#5B6573">Note for the file (optional)</label>
+      <input id="note" type="text" placeholder="For example: confirmed with client by phone" style="min-height:44px;padding:0 12px;border:1px solid #CFCABD;border-radius:8px;font-size:14px;font-family:inherit;box-sizing:border-box;width:100%">
+      <div style="background:#EEF3F8;border-radius:8px;padding:14px 16px">
+        <div style="font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:#1F4B7A;margin-bottom:4px">Suggested question for the client</div>
+        <div>{{cur.question}}</div>
+      </div>
+    </div>
+  </section>
+</div>
+</sc-if>
+
+<sc-if value="{{isTimeline}}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 32px 40px">
+  <div style="background:#fff;border:1px solid #E1DDD3;border-radius:10px;overflow:hidden">
+    <p style="margin:0;padding:16px 24px;color:#5B6573;font-size:14px;border-bottom:1px solid #E1DDD3">One row per life event, with every document that mentions it. Flags show where the file disagrees or goes quiet.</p>
+    <sc-for list="{{timeline}}" as="e" hint-placeholder-count="8">
+      <div style="display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;padding:14px 24px;border-bottom:1px solid #EFECE4">
+        <span style="flex:0 0 190px;font-weight:600">{{e.date}}</span>
+        <span style="flex:1 1 260px;min-width:0">{{e.event}}</span>
+        <span style="flex:0 0 150px;font-size:13px;color:#5B6573">{{e.sources}}</span>
+        <span style="flex:0 0 210px">
+          <sc-if value="{{e.hasFlag}}" hint-placeholder-val="{{ true }}"><span style="{{e.flagStyle}}">{{e.flag}}</span></sc-if>
+        </span>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{isQuestions}}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px 32px 40px">
+  <div style="background:#fff;border:1px solid #E1DDD3;border-radius:10px;padding:8px 24px 20px">
+    <p style="margin:12px 0;color:#5B6573;font-size:14px">Built from the open conflicts and gaps. Ready to paste into an email to the client.</p>
+    <ol style="margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:14px">
+      <sc-for list="{{questions}}" as="q" hint-placeholder-count="6">
+        <li><span>{{q.text}}</span> <span style="font-size:13px;color:#5B6573">({{q.ref}})</span></li>
+      </sc-for>
+    </ol>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: "timeline", sel: 0, dec: {} };
+  }
+  renderVals() {
+    const S = this.state;
+    const sevBase = "display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;";
+    const sevCss = {
+      "High": "background:#FBE9E7;color:#9C1F17;",
+      "Medium": "background:#FFF1D6;color:#7A4E00;",
+      "Likely fine": "background:#E6F0E7;color:#2F5B34;"
+    };
+    const row = (label, value, hit) => ({
+      label, value,
+      style: "display:flex;gap:12px;padding:8px 10px;border-radius:4px;font-size:15px;" + (hit ? "background:#FFF1C2;box-shadow:inset 3px 0 0 #B7791F;font-weight:600;" : "")
+    });
+    const raw = [
+      { id: "dob", sev: "High", title: "Date of birth, Maria Lopez", summary: "03/04/1990 vs April 3, 1990",
+        why: "Same digits, written in a different order. The I-130 may have used day/month, but USCIS reads month/day, so it could be taken as March 4.",
+        question: "Is your date of birth April 3 or March 4, 1990? Please send a photo of your passport page.",
+        a: { doc: "Prior I-130 petition", page: "p. 2", conf: "Read with high confidence", rows: [row("Beneficiary", "Maria Elena Lopez"), row("Date of birth", "03/04/1990", true), row("Country of birth", "Mexico")] },
+        b: { doc: "Birth certificate, certified translation", page: "p. 1", conf: "Read with high confidence", rows: [row("Name", "Maria Elena Lopez"), row("Date of birth", "April 3, 1990", true), row("Place of birth", "Mexico City, Mexico")] } },
+      { id: "marriage", sev: "High", title: "Date of marriage", summary: "June 14 vs July 14, 2021",
+        why: "Two documents give a different month for the wedding. A marriage-based case is built on this date.",
+        question: "What was the exact date of your wedding? Your certificate and your husband's declaration differ by a month.",
+        a: { doc: "Marriage certificate, certified translation", page: "p. 1", conf: "Read with high confidence", rows: [row("Spouses", "Daniel Lopez and Maria Elena Lopez"), row("Date of marriage", "June 14, 2021", true), row("Place", "Phoenix, Arizona")] },
+        b: { doc: "Declaration of Daniel Lopez", page: "p. 3", conf: "Typed, high confidence", rows: [row("Statement", "We were married in Phoenix."), row("Date", "on July 14, 2021", true), row("Guests", "Two friends attended.")] } },
+      { id: "address", sev: "Medium", title: "Home address, 2020 to 2021", summary: "Two addresses cover the same months",
+        why: "Two different addresses cover the same months, and neither document says she moved out.",
+        question: "Which address did you live at between January 2020 and July 2021, and when did you leave the other?",
+        a: { doc: "Lease agreement", page: "p. 1", conf: "Read with high confidence", rows: [row("Address", "118 Alder St, Phoenix"), row("Term", "Aug 2018 to Jul 2021", true), row("Tenant", "Maria Elena Lopez")] },
+        b: { doc: "Utility bill", page: "p. 1", conf: "Phone photo, medium confidence", rows: [row("Service address", "42 Pine Ave, Phoenix"), row("Service start", "January 2020", true), row("Account holder", "Maria Lopez")] } },
+      { id: "entry", sev: "Medium", title: "First entry to the United States", summary: "February 12 vs March 2018",
+        why: "The government record and her own declaration give different months for her arrival.",
+        question: "When did you first enter the United States? Do you still have your boarding pass or passport stamp?",
+        a: { doc: "I-94 arrival record", page: "p. 1", conf: "Read with high confidence", rows: [row("Class of admission", "Visitor"), row("Admitted", "February 12, 2018", true), row("Admit until", "August 11, 2018")] },
+        b: { doc: "Declaration of Maria Lopez", page: "p. 2", conf: "Scanned page, medium confidence", rows: [row("Statement", "I first came to the United States"), row("When", "in March 2018", true)] } },
+      { id: "job", sev: "Medium", title: "End of employment", summary: "March 31 vs June 2022",
+        why: "The employer's letter and the draft form disagree on her last month of work.",
+        question: "What was your last day at Desert Dental Group: March 31 or sometime in June 2022?",
+        a: { doc: "Employment letter", page: "p. 1", conf: "Read with high confidence", rows: [row("Employer", "Desert Dental Group"), row("Last day worked", "March 31, 2022", true), row("Position", "Office manager")] },
+        b: { doc: "Draft I-485, Part 3", page: "p. 5", conf: "Typed, high confidence", rows: [row("Employer", "Desert Dental Group"), row("Employed until", "June 2022", true)] } },
+      { id: "mother", sev: "Likely fine", title: "Mother's maiden name spelling", summary: "Gonzalez vs González",
+        why: "Only an accent mark differs. This is common in Spanish names, so it is grouped as likely fine.",
+        question: "No question needed.",
+        a: { doc: "Birth certificate, certified translation", page: "p. 1", conf: "Read with high confidence", rows: [row("Mother", "Rosa Gonzalez", true)] },
+        b: { doc: "Marriage certificate, translation", page: "p. 1", conf: "Read with high confidence", rows: [row("Bride's mother", "Rosa González", true)] } }
+    ];
+    const cardBase = "display:block;width:100%;text-align:left;background:#fff;border-radius:8px;padding:14px 16px;cursor:pointer;font-family:inherit;color:#1C2530;box-sizing:border-box;line-height:1.4;";
+    const conflicts = raw.map((c, i) => ({
+      sev: c.sev, title: c.title, summary: c.summary,
+      sevStyle: sevBase + sevCss[c.sev],
+      status: S.dec[c.id] || "To review",
+      style: cardBase + (i === S.sel ? "border:2px solid #1F4B7A;" : "border:2px solid #E1DDD3;"),
+      pick: () => this.setState({ sel: i })
+    }));
+    const cur = Object.assign({}, raw[S.sel], { sevStyle: sevBase + sevCss[raw[S.sel].sev] });
+    const btnBase = "min-height:44px;padding:0 18px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;";
+    const decisions = ["Real conflict", "Explained", "Reading error"].map((label) => ({
+      label,
+      style: btnBase + (S.dec[cur.id] === label ? "background:#1F4B7A;color:#fff;border:1px solid #1F4B7A;" : "background:#fff;color:#1C2530;border:1px solid #CFCABD;"),
+      go: () => this.setState({ dec: Object.assign({}, S.dec, { [cur.id]: label }) })
+    }));
+    const tabDefs = [["conflicts", "Conflicts (6)"], ["timeline", "Timeline (8 events)"], ["questions", "Questions for client (6)"]];
+    const tabs = tabDefs.map(([key, label]) => ({
+      label,
+      style: btnBase + (S.tab === key ? "background:#1F4B7A;color:#fff;border:1px solid #1F4B7A;" : "background:#fff;color:#1C2530;border:1px solid #CFCABD;"),
+      go: () => this.setState({ tab: key })
+    }));
+    const warn = sevBase + sevCss["Medium"];
+    const gap = sevBase + "background:#E8EEF6;color:#1F4B7A;";
+    const ev = (date, event, sources, flag, style) => ({ date, event, sources, flag, hasFlag: !!flag, flagStyle: style });
+    const timeline = [
+      ev("April 3 or March 4, 1990", "Born in Mexico City", "3 documents", "Conflict: birth date", warn),
+      ev("February 12, 2018", "Enters the United States on a visitor visa", "3 documents", "Conflict: entry date", warn),
+      ev("August 2018", "Moves to 118 Alder St, Phoenix", "2 documents", "", ""),
+      ev("January 2020", "Utility service starts at 42 Pine Ave", "1 document", "Overlaps the Alder St lease", warn),
+      ev("June 14, 2021", "Marries Daniel Lopez in Phoenix", "4 documents", "Conflict: marriage month", warn),
+      ev("July 2021 to February 2022", "No address on record", "none", "Gap in history", gap),
+      ev("March 2022", "Sofia Lopez is born", "2 documents", "", ""),
+      ev("March 31, 2022", "Last day at Desert Dental Group", "2 documents", "Conflict: end date", warn)
+    ];
+    const questions = [
+      { text: "Is your date of birth April 3 or March 4, 1990? Please send a photo of your passport page.", ref: "date of birth" },
+      { text: "What was the exact date of your wedding? Your certificate and your husband's declaration differ by a month.", ref: "marriage" },
+      { text: "Which address did you live at between January 2020 and July 2021, and when did you leave the other?", ref: "address overlap" },
+      { text: "When did you first enter the United States? Do you still have your boarding pass or passport stamp?", ref: "entry date" },
+      { text: "Where did you live from July 2021 to February 2022?", ref: "gap in history" },
+      { text: "What was your last day at Desert Dental Group: March 31 or sometime in June 2022?", ref: "end of employment" }
+    ];
+    return {
+      tabs, conflicts, cur, decisions, timeline, questions,
+      decNote: S.dec[cur.id] ? "Marked: " + S.dec[cur.id] : "Not reviewed yet",
+      isConflicts: S.tab === "conflicts",
+      isTimeline: S.tab === "timeline",
+      isQuestions: S.tab === "questions"
+    };
+  }
+}
+</script>
+</body>
+</html>

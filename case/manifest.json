@@ -1,0 +1,324 @@
+[
+ {
+  "id": "D01",
+  "file": "01_birth_certificate_Elena.pdf",
+  "title": "Acta de nacimiento",
+  "lang": "es",
+  "tier": "scan150",
+  "doc_type_truth": "birth_certificate",
+  "pages": [
+   "D01_p1.jpg"
+  ]
+ },
+ {
+  "id": "D02",
+  "file": "02_passport_bio_page.jpg",
+  "title": "Pasaporte",
+  "lang": "es",
+  "tier": "photo",
+  "doc_type_truth": "passport",
+  "pages": [
+   "D02_p1.jpg"
+  ]
+ },
+ {
+  "id": "D03",
+  "file": "03_marriage_certificate.pdf",
+  "title": "Acta de matrimonio",
+  "lang": "es",
+  "tier": "scan150",
+  "doc_type_truth": "marriage_certificate",
+  "pages": [
+   "D03_p1.jpg"
+  ]
+ },
+ {
+  "id": "D04",
+  "file": "04_I-130_petition.pdf",
+  "title": "Form I-130",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "i130",
+  "pages": [
+   "D04_p1.png",
+   "D04_p2.png",
+   "D04_p3.png",
+   "D04_p4.png",
+   "D04_p5.png",
+   "D04_p6.png",
+   "D04_p7.png"
+  ]
+ },
+ {
+  "id": "D05",
+  "file": "05_I-485_application.pdf",
+  "title": "Form I-485",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "i485",
+  "pages": [
+   "D05_p1.png",
+   "D05_p2.png",
+   "D05_p3.png",
+   "D05_p4.png",
+   "D05_p5.png",
+   "D05_p6.png",
+   "D05_p7.png",
+   "D05_p8.png",
+   "D05_p9.png",
+   "D05_p10.png",
+   "D05_p11.png",
+   "D05_p12.png",
+   "D05_p13.png",
+   "D05_p14.png"
+  ]
+ },
+ {
+  "id": "D06",
+  "file": "06_I-94_record.jpg",
+  "title": "I-94",
+  "lang": "en",
+  "tier": "photo",
+  "doc_type_truth": "i94",
+  "pages": [
+   "D06_p1.jpg"
+  ]
+ },
+ {
+  "id": "D07",
+  "file": "07_declaration.pdf",
+  "title": "Declaration",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "declaration",
+  "pages": [
+   "D07_p1.png",
+   "D07_p2.png",
+   "D07_p3.png"
+  ]
+ },
+ {
+  "id": "D08",
+  "file": "08_lease_Oak_Street.pdf",
+  "title": "Lease",
+  "lang": "en",
+  "tier": "scan150",
+  "doc_type_truth": "lease",
+  "pages": [
+   "D08_p1.jpg",
+   "D08_p2.jpg",
+   "D08_p3.jpg",
+   "D08_p4.jpg",
+   "D08_p5.jpg",
+   "D08_p6.jpg",
+   "D08_p7.jpg",
+   "D08_p8.jpg"
+  ]
+ },
+ {
+  "id": "D09",
+  "file": "09_utility_bill_Pine_Ave.jpg",
+  "title": "Utility bill",
+  "lang": "en",
+  "tier": "photo",
+  "doc_type_truth": "utility_bill",
+  "pages": [
+   "D09_p1.jpg",
+   "D09_p2.jpg"
+  ]
+ },
+ {
+  "id": "D10",
+  "file": "10_birth_cert_Sofia.jpg",
+  "title": "Acta de nacimiento (hijo/a)",
+  "lang": "es",
+  "tier": "scan150",
+  "doc_type_truth": "birth_certificate",
+  "pages": [
+   "D10_p1.jpg"
+  ]
+ },
+ {
+  "id": "D11",
+  "file": "11_birth_cert_Mateo.jpg",
+  "title": "Acta de nacimiento (hijo/a)",
+  "lang": "es",
+  "tier": "photo",
+  "doc_type_truth": "birth_certificate",
+  "pages": [
+   "D11_p1.jpg"
+  ]
+ },
+ {
+  "id": "D12",
+  "file": "12_employer_letter.pdf",
+  "title": "Employer letter",
+  "lang": "en",
+  "tier": "scan150",
+  "doc_type_truth": "employment_letter",
+  "pages": [
+   "D12_p1.jpg",
+   "D12_p2.jpg"
+  ]
+ },
+ {
+  "id": "D13",
+  "file": "13_bank_statements.pdf",
+  "title": "Bank statements",
+  "lang": "en",
+  "tier": "photo",
+  "doc_type_truth": "bank_statement",
+  "pages": [
+   "D13_p1.jpg",
+   "D13_p2.jpg",
+   "D13_p3.jpg",
+   "D13_p4.jpg",
+   "D13_p5.jpg",
+   "D13_p6.jpg",
+   "D13_p7.jpg"
+  ]
+ },
+ {
+  "id": "D14",
+  "file": "14_tax_transcript_2022.pdf",
+  "title": "Tax transcript",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "tax_transcript",
+  "pages": [
+   "D14_p1.png",
+   "D14_p2.png",
+   "D14_p3.png"
+  ]
+ },
+ {
+  "id": "D15",
+  "file": "15_W2_2021.pdf",
+  "title": "W-2",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "w2",
+  "pages": [
+   "D15_p1.png"
+  ]
+ },
+ {
+  "id": "D16",
+  "file": "16_I-693_medical.pdf",
+  "title": "I-693",
+  "lang": "en",
+  "tier": "scan150",
+  "doc_type_truth": "i693",
+  "pages": [
+   "D16_p1.jpg",
+   "D16_p2.jpg"
+  ]
+ },
+ {
+  "id": "D17",
+  "file": "17_I-864_affidavit_of_support.pdf",
+  "title": "I-864",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "i864",
+  "pages": [
+   "D17_p1.png",
+   "D17_p2.png",
+   "D17_p3.png",
+   "D17_p4.png",
+   "D17_p5.png",
+   "D17_p6.png",
+   "D17_p7.png",
+   "D17_p8.png"
+  ]
+ },
+ {
+  "id": "D18",
+  "file": "18_cover_letter.pdf",
+  "title": "Cover letter",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "cover_letter",
+  "pages": [
+   "D18_p1.png"
+  ]
+ },
+ {
+  "id": "D19",
+  "file": "19_exhibit_index.pdf",
+  "title": "Exhibit index",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "index",
+  "pages": [
+   "D19_p1.png"
+  ]
+ },
+ {
+  "id": "D20",
+  "file": "20_I-797_receipt.jpg",
+  "title": "I-797",
+  "lang": "en",
+  "tier": "photo",
+  "doc_type_truth": "i797",
+  "pages": [
+   "D20_p1.jpg"
+  ]
+ },
+ {
+  "id": "D21",
+  "file": "21_EAD_card.jpg",
+  "title": "EAD",
+  "lang": "en",
+  "tier": "photo",
+  "doc_type_truth": "ead",
+  "pages": [
+   "D21_p1.jpg"
+  ]
+ },
+ {
+  "id": "D22",
+  "file": "22_driver_license.jpg",
+  "title": "Driver license",
+  "lang": "en",
+  "tier": "photo",
+  "doc_type_truth": "drivers_license",
+  "pages": [
+   "D22_p1.jpg"
+  ]
+ },
+ {
+  "id": "D23",
+  "file": "23_pay_stubs.pdf",
+  "title": "Pay stubs",
+  "lang": "en",
+  "tier": "scan150",
+  "doc_type_truth": "pay_stub",
+  "pages": [
+   "D23_p1.jpg",
+   "D23_p2.jpg"
+  ]
+ },
+ {
+  "id": "D24",
+  "file": "24_translation_birth_cert.pdf",
+  "title": "Translation",
+  "lang": "en",
+  "tier": "clean",
+  "doc_type_truth": "translation",
+  "pages": [
+   "D24_p1.png"
+  ]
+ },
+ {
+  "id": "D25",
+  "file": "25_mexican_voter_id.jpg",
+  "title": "INE",
+  "lang": "es",
+  "tier": "photo",
+  "doc_type_truth": "national_id",
+  "pages": [
+   "D25_p1.jpg"
+  ]
+ }
+]
