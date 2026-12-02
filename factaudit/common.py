@@ -76,9 +76,19 @@ def name_relation(a: str, b: str) -> str:
         return "different"
     if sorted(ta) == sorted(tb):
         return "same"
-    def covered(small, big):  # every token in small appears in big (exact or initial)
-        for t in small:
-            if not any(t == u or (len(t) == 1 and u.startswith(t)) or (len(u) == 1 and t.startswith(u)) for u in big):
+    def covered(small, big):  # every token in small appears in big (exact or initial); each token of big is used at most once
+        pool = list(big)
+        rest = []
+        for t in small:                      # exact matches first, so initials cannot steal them
+            if t in pool:
+                pool.remove(t)
+            else:
+                rest.append(t)
+        for t in rest:
+            for u in pool:
+                if (len(t) == 1 and u.startswith(t)) or (len(u) == 1 and t.startswith(u)):
+                    pool.remove(u); break
+            else:
                 return False
         return True
     if covered(ta, tb) or covered(tb, ta):
