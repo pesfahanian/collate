@@ -138,6 +138,10 @@ def main(argv=None):
     ap.add_argument("--verify", action="store_true", help="drop values that OCR cannot find on the page; cap confidence of near matches")
     ap.add_argument("--no-filename", action="store_true", help="do not tell the model the file name")
     a = ap.parse_args(argv)
+    _env = {"gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}.get(a.model.split(":")[0])
+    if _env and not os.environ.get(_env):
+        raise SystemExit(f"{_env} is not set in this shell; nothing was sent.")
+    print(f"MODEL: {a.model}   prompt={PROMPT_VERSION}   pages/call={a.pages_per_call}   out={a.out}", flush=True)
     os.makedirs(a.out, exist_ok=True)
     cache_dir = os.path.join(a.out, "cache"); os.makedirs(cache_dir, exist_ok=True)
     manifest = json.load(open(os.path.join(a.case, "manifest.json")))
@@ -172,12 +176,15 @@ def main(argv=None):
             if os.path.exists(cf):
                 rec = json.load(open(cf))
             else:
-                if a.limit and calls >= a.limit:
+                if a.limit and calls + fails >= a.limit:
                     continue
                 prompt = build_prompt(None if a.no_filename else d["file"], len(chunk), ocrs if a.ocr_hint else None)
                 t1 = time.time()
                 try:
                     text, u = providers.call(a.model, SYSTEM, prompt, imgs)
+                except providers.ModelUnavailable as e:
+                    print(f"\nSTOPPING: model '{a.model}' is unavailable or the key is rejected; every call would fail. Cached results are kept.\n{str(e)[:300]}")
+                    return finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_text, partial=True)
                 except providers.QuotaExhausted as e:
                     print(f"\nDAILY QUOTA REACHED after {calls} calls. Cached results are kept; rerun later to continue.\n{e}")
                     return finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_text, partial=True)
@@ -186,6 +193,8 @@ def main(argv=None):
                     fails += 1
                     continue
                 dt = time.time() - t1
+                if u.get("finish") not in (None, "", "STOP") or not text.strip():
+                    print(f"  ? {d['id']} {pids[0]}: finishReason={u.get('finish') or 'empty'}, thought tokens={u.get('thoughts', 0)}, output tokens={u.get('out')}  (truncated or blocked answer?)")
                 rec = dict(text=text, usage=u, latency=dt, pids=pids)
                 json.dump(rec, open(cf, "w"))
                 calls += 1

@@ -257,7 +257,7 @@ def build(rng):
         p = Page("ACTA DE NACIMIENTO", "es")
         p.row("Nombre", cn)
         p.row("Fecha de nacimiento", dob, F("date_of_birth", cn, dob))
-        p.row("Madre", E, F("child", E, cn))
+        p.row("Madre", E, F("mother_name", cn, E))
         p.row("Padre", DAN)
         doc(10 + i, fn, "birth_certificate", "es", "photo" if i else "scan150", [p], "Acta de nacimiento (hijo/a)")
 

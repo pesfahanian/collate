@@ -159,6 +159,8 @@ def find_conflicts(facts, dtype):
         for f in facts:
             if f["attribute"] == attr and f["value"]:
                 key = idx.get(f["subject"], -1) if attr != "full_name" else idx.get(f["value"], idx.get(f["subject"], -1))
+                if attr == "marriage_date":
+                    key = -2     # a marriage belongs to the couple; the model may name either spouse as subject
                 by_person[key].append(f)
         for pk, fs in by_person.items():
             cls = classes_for(attr, fs)
@@ -169,7 +171,7 @@ def find_conflicts(facts, dtype):
                     if c is main:
                         continue
                     _, kind = relate(attr, c[0], main[0])
-                    conflicts.append(mk_conflict(attr, kind, [main, c], dict(person=clusters[pk][0] if pk >= 0 else "?")))
+                    conflicts.append(mk_conflict(attr, kind, [main, c], dict(person=clusters[pk][0] if pk >= 0 else ("the couple" if pk == -2 else "?"))))
 
     # ---- residence
     res = []
@@ -246,6 +248,12 @@ def find_conflicts(facts, dtype):
 
     # ---- children omitted from a form that lists children
     child_facts = [f for f in facts if f["attribute"] == "child" and f["value"]]
+    # a child's birth certificate names the mother: derive "child of X" when X is a parent on a form that lists children
+    parents = [f["subject"] for f in child_facts if f["subject"]]
+    for f in facts:
+        if (f["attribute"] == "mother_name" and f["doc_type"] == "birth_certificate" and f["value"] and f["subject"]
+                and any(name_relation(f["value"], p) in ("same", "variant") for p in parents)):
+            child_facts.append(dict(f, attribute="child", subject=f["value"], value=f["subject"], derived=True))
     ch_clusters = []
     for f in sorted(child_facts, key=lambda f: -len(name_tokens(f["value"]))):
         for c in ch_clusters:
@@ -299,6 +307,8 @@ def build_timeline(facts, conflicts, clusters):
     for f in facts:
         who = clusters[idx[f["subject"]]][0] if f["subject"] in idx else f["subject"]
         a = f["attribute"]
+        if a == "marriage_date":
+            who = "the couple"
         if a in DATE_ATTRS:
             add({"date_of_birth": "Born", "marriage_date": "Marriage", "entry_date": "Entered the U.S."}[a], parse_date(f["value"], f["lang"]), who, f, a)
         elif a == "residence":

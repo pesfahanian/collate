@@ -957,9 +957,9 @@
      "quote": "Fecha de nacimiento: 12 de septiembre de 2015"
     },
     {
-     "attribute": "child",
-     "subject": "Elena Marisol Vargas Ortiz",
-     "value": "Sofia Whitmore Vargas",
+     "attribute": "mother_name",
+     "subject": "Sofia Whitmore Vargas",
+     "value": "Elena Marisol Vargas Ortiz",
      "start": null,
      "end": null,
      "value_printed": "Elena Marisol Vargas Ortiz",
@@ -991,9 +991,9 @@
      "quote": "Fecha de nacimiento: 20 de febrero de 2017"
     },
     {
-     "attribute": "child",
-     "subject": "Elena Marisol Vargas Ortiz",
-     "value": "Mateo Whitmore Vargas",
+     "attribute": "mother_name",
+     "subject": "Mateo Whitmore Vargas",
+     "value": "Elena Marisol Vargas Ortiz",
      "start": null,
      "end": null,
      "value_printed": "Elena Marisol Vargas Ortiz",

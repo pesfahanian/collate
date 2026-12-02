@@ -8,6 +8,9 @@ import requests
 class QuotaExhausted(Exception):
     """Daily quota is gone: stop, results so far are cached, rerun tomorrow (or switch model)."""
 
+class ModelUnavailable(Exception):
+    """Retired/unknown model (404) or bad/forbidden key (401/403): every later call would fail too, so the run must stop."""
+
 def _b64(b):
     return base64.b64encode(b).decode()
 
@@ -33,22 +36,36 @@ def _post(url, headers, body, tries=6, timeout=180):
             if k == tries - 1:
                 raise RuntimeError(f"HTTP {r.status_code}: {txt}")
             continue
+        if r.status_code in (401, 403, 404):
+            raise ModelUnavailable(f"HTTP {r.status_code}: {txt}")
         raise RuntimeError(f"HTTP {r.status_code}: {txt}")
     raise RuntimeError("retries exhausted")
 
-def call_gemini(model, system, prompt, images, max_tokens=4096):
+def call_gemini(model, system, prompt, images, max_tokens=8192):
+    """Thought tokens count against maxOutputTokens, so the cap is higher than for other providers.
+    Gemini 3.x models get thinkingLevel (env GEMINI_THINKING_LEVEL, default "minimal"; set to "" to omit).
+    Older models are left alone because they reject thinkingLevel."""
     key = os.environ["GEMINI_API_KEY"]
     parts = [{"text": prompt}] + [{"inline_data": {"mime_type": m, "data": _b64(b)}} for b, m in images]
+    gen = {"temperature": 0, "maxOutputTokens": max_tokens, "responseMimeType": "application/json"}
+    level = os.environ.get("GEMINI_THINKING_LEVEL", "minimal")
+    if level and model.startswith("gemini-3"):
+        gen["thinkingConfig"] = {"thinkingLevel": level}
     body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": parts}],
-            "generationConfig": {"temperature": 0, "maxOutputTokens": max_tokens, "responseMimeType": "application/json"}}
+            "generationConfig": gen}
     j = _post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
               {"x-goog-api-key": key, "content-type": "application/json"}, body)
+    finish = ""
     try:
-        text = "".join(p.get("text", "") for p in j["candidates"][0]["content"]["parts"])
+        cand = j["candidates"][0]
+        finish = cand.get("finishReason", "")
+        text = "".join(p.get("text", "") for p in cand["content"]["parts"])
     except (KeyError, IndexError):
         text = ""
+        finish = finish or (j.get("promptFeedback", {}).get("blockReason") or "NO_CANDIDATE")
     u = j.get("usageMetadata", {})
-    return text, {"in": u.get("promptTokenCount", 0), "out": u.get("candidatesTokenCount", 0)}
+    return text, {"in": u.get("promptTokenCount", 0), "out": u.get("candidatesTokenCount", 0),
+                  "thoughts": u.get("thoughtsTokenCount", 0), "finish": finish}
 
 def call_openrouter(model, system, prompt, images, max_tokens=4096):
     key = os.environ["OPENROUTER_API_KEY"]
