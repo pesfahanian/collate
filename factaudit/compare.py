@@ -55,12 +55,17 @@ def build_ledger(extraction, manifest):
         f["doc_type"] = dtype.get(f["doc"], "other")
     return facts, dtype, unreadable
 
+JOINT = re.compile(r"\s(?:and|&|y)\s", re.I)
+
 def cluster_people(facts):
     """Group the printed names into people (accents, case, initials, missing middle names tolerated; spelling variants kept together).
-    Order-independent: names are linked when they are the same/variant of each other and the clusters are the connected components."""
+    Order-independent: names are linked when they are the same/variant of each other and the clusters are the connected components.
+    A joint subject naming two people ("Daniel J. Whitmore and Elena Vargas") must never link them, so it is kept out of the
+    clustering and mapped to the person named first."""
     # subjects AND printed full names: a model may use a row label ("Sponsor") as the subject, so the printed name must cluster too
-    names = sorted({f["subject"] for f in facts if f["subject"]} | {f["value"] for f in facts if f["attribute"] == "full_name" and f["value"]},
-                   key=lambda n: (-len(name_tokens(n)), n))
+    allnames = {f["subject"] for f in facts if f["subject"]} | {f["value"] for f in facts if f["attribute"] == "full_name" and f["value"]}
+    joint = sorted(n for n in allnames if JOINT.search(n))
+    names = sorted((n for n in allnames if not JOINT.search(n)), key=lambda n: (-len(name_tokens(n)), n))
     parent = list(range(len(names)))
     def find(i):
         while parent[i] != i:
@@ -75,6 +80,11 @@ def cluster_people(facts):
         groups.setdefault(find(i), []).append(n)
     clusters = [groups[k] for k in sorted(groups, key=lambda k: min(i for i in range(len(names)) if find(i) == k))]
     idx = {n: i for i, c in enumerate(clusters) for n in c}
+    for jn in joint:   # attribute a joint subject to the first person it names (never merges anyone)
+        for part in JOINT.split(jn):
+            hit = next((i for i, c in enumerate(clusters) if any(name_relation(part, m) in ("same", "variant") for m in c)), None)
+            if hit is not None:
+                idx[jn] = hit; break
     return clusters, idx
 
 # ---------------- value comparison ----------------

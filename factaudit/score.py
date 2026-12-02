@@ -113,6 +113,20 @@ def score(case_dir, extraction):
         if any(x["category"] == g["category"] and x["start"] <= g["end"] and x["end"] >= g["start"] for x in rep["gaps"]):
             gf += 1
     out["gaps"] = dict(planted=len(tg), found=gf, detected=len(rep["gaps"]))
+    # ---- report quality: no person cluster may mix different real people (a clean score can hide this)
+    tfacts = [dict(attribute=f["attribute"], subject=f["subject"], value=f["value"]) for tp in truth["pages"].values() for f in tp["facts"]]
+    tclusters, _ = compare.cluster_people(tfacts)
+    def truth_person(name):
+        hits = {i for i, c in enumerate(tclusters) if any(compare.name_relation(name, m) in ("same", "variant") for m in c)}
+        return hits
+    merged = []
+    for c in rep["people"]:
+        owners = set()
+        for n in c:
+            owners |= truth_person(n)
+        if len(owners) > 1:
+            merged.append(c[:4])
+    out["people"] = dict(clusters=len(rep["people"]), truth_people=len(tclusters), merged_clusters=len(merged), merged_examples=merged[:3])
     out["pass"] = dict(conflict_recall_ge_90=out["conflicts"]["recall"] >= 0.9, false_lt_1_per_20_pages=out["conflicts"]["false_per_20_pages"] < 1.0)
     out["run"] = dict(model=extraction.get("model"), prompt=extraction.get("prompt_version"), pages_per_call=extraction.get("pages_per_call"),
                       tokens=extraction.get("usage"), median_latency_s=round(extraction.get("median_latency_s", 0), 1), partial=extraction.get("partial"), verify=extraction.get("verify"), ocr=extraction.get("ocr"), ocr_hint=extraction.get("ocr_hint"))
@@ -138,6 +152,10 @@ def render(o):
     for d in c["false_details"]:
         L.append(f"   FALSE   {d}")
     L.append(f"GAPS         planted {g['planted']}  found {g['found']}  (detected {g['detected']})")
+    pe = o["people"]
+    L.append(f"PEOPLE       clusters {pe['clusters']} (truth {pe['truth_people']} real people + role labels)   clusters mixing different real people: {pe['merged_clusters']}  (should be 0)")
+    for m in pe["merged_examples"]:
+        L.append(f"   MERGED  {m}")
     return "\n".join(L)
 
 def main():
