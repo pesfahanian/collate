@@ -11,6 +11,13 @@ class QuotaExhausted(Exception):
 class ModelUnavailable(Exception):
     """Retired/unknown model (404) or bad/forbidden key (401/403): every later call would fail too, so the run must stop."""
 
+class ZDRUnavailable(ModelUnavailable):
+    """OpenRouter has no zero-data-retention endpoint for this model/request. The run must stop: never retry without zdr."""
+
+def zdr_on(spec):
+    """Every OpenRouter request is sent with provider.zdr=true (not optional)."""
+    return spec.startswith("openrouter:")
+
 def _b64(b):
     return base64.b64encode(b).decode()
 
@@ -73,9 +80,19 @@ def call_openrouter(model, system, prompt, images, max_tokens=4096):
         {"type": "image_url", "image_url": {"url": f"data:{m};base64,{_b64(b)}"}} for b, m in images]
     body = {"model": model, "temperature": 0, "max_tokens": max_tokens,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}]}
-    j = _post("https://openrouter.ai/api/v1/chat/completions",
-              {"Authorization": f"Bearer {key}", "content-type": "application/json"}, body)
+    body["provider"] = {"zdr": True}      # route only to zero-data-retention endpoints; this is never removed or retried without
+    try:
+        j = _post("https://openrouter.ai/api/v1/chat/completions",
+                  {"Authorization": f"Bearer {key}", "content-type": "application/json"}, body)
+    except (ModelUnavailable, RuntimeError) as e:
+        low = str(e).lower()
+        if "endpoint" in low or "zdr" in low or "zero data" in low or "data policy" in low or "retention" in low:
+            raise ZDRUnavailable("no zero-data-retention endpoint for this request (provider.zdr=true): " + str(e)[:300]) from e
+        raise
     if "error" in j:
+        low = str(j["error"]).lower()
+        if "endpoint" in low or "zdr" in low or "data policy" in low:
+            raise ZDRUnavailable("no zero-data-retention endpoint for this request (provider.zdr=true): " + str(j["error"])[:300])
         raise RuntimeError(str(j["error"])[:400])
     text = j["choices"][0]["message"].get("content") or ""
     u = j.get("usage", {})

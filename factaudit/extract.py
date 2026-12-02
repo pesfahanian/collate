@@ -141,7 +141,7 @@ def main(argv=None):
     _env = {"gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY", "anthropic": "ANTHROPIC_API_KEY"}.get(a.model.split(":")[0])
     if _env and not os.environ.get(_env):
         raise SystemExit(f"{_env} is not set in this shell; nothing was sent.")
-    print(f"MODEL: {a.model}   prompt={PROMPT_VERSION}   pages/call={a.pages_per_call}   out={a.out}", flush=True)
+    print(f"MODEL: {a.model}   {'ZDR on' if providers.zdr_on(a.model) else 'ZDR n/a (direct provider)'}   prompt={PROMPT_VERSION}   pages/call={a.pages_per_call}   out={a.out}", flush=True)
     os.makedirs(a.out, exist_ok=True)
     cache_dir = os.path.join(a.out, "cache"); os.makedirs(cache_dir, exist_ok=True)
     manifest = json.load(open(os.path.join(a.case, "manifest.json")))
@@ -182,6 +182,9 @@ def main(argv=None):
                 t1 = time.time()
                 try:
                     text, u = providers.call(a.model, SYSTEM, prompt, imgs)
+                except providers.ZDRUnavailable as e:
+                    print(f"\nSTOPPING (ZDR on): '{a.model}' has no zero-data-retention endpoint, so nothing was sent without it. Cached results are kept.\n{str(e)[:400]}")
+                    return finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_text, partial=True)
                 except providers.ModelUnavailable as e:
                     print(f"\nSTOPPING: model '{a.model}' is unavailable or the key is rejected; every call would fail. Cached results are kept.\n{str(e)[:300]}")
                     return finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_text, partial=True)
@@ -223,7 +226,7 @@ def finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_tex
     if a.verify:
         json.dump(results, open(os.path.join(a.out, "extraction_raw_pages.json"), "w"), indent=1, ensure_ascii=False)
         results, vstats = verify_mod.verify_pages(results, ocr_text)
-    out = dict(model=a.model, ocr=a.ocr, ocr_hint=a.ocr_hint, verify=vstats, prompt_version=PROMPT_VERSION, pages_per_call=a.pages_per_call, partial=partial,
+    out = dict(model=a.model, zdr=providers.zdr_on(a.model), ocr=a.ocr, ocr_hint=a.ocr_hint, verify=vstats, prompt_version=PROMPT_VERSION, pages_per_call=a.pages_per_call, partial=partial,
                calls_made_now=calls, failures=fails, usage=usage_tot,
                median_latency_s=sorted(latencies)[len(latencies) // 2] if latencies else 0, pages=results)
     json.dump(out, open(os.path.join(a.out, "extraction.json"), "w"), indent=1, ensure_ascii=False)
