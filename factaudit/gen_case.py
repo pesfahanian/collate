@@ -12,7 +12,8 @@ All people, numbers and addresses are invented.
 import argparse, json, os, random
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
-FD = "/usr/share/fonts/truetype/dejavu/"
+_LOCAL_FONTS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts") + os.sep
+FD = os.environ.get("FACTAUDIT_FONT_DIR") or (_LOCAL_FONTS if os.path.exists(_LOCAL_FONTS + "DejaVuSans.ttf") else "/usr/share/fonts/truetype/dejavu/")
 def font(size, bold=False, serif=False):
     n = ("DejaVuSerif" if serif else "DejaVuSans") + ("-Bold" if bold else "") + ".ttf"
     try:

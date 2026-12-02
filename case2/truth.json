@@ -1,0 +1,1660 @@
+{
+ "pages": {
+  "D01_p1": {
+   "doc": "D01",
+   "file": "01_registro_nacimiento_Valentina.pdf",
+   "doc_type": "birth_certificate",
+   "lang": "es",
+   "tier": "scan150",
+   "text": [
+    "REGISTRO CIVIL DE NACIMIENTO",
+    "Nombre: Valentina Isabel Restrepo Cardona",
+    "Fecha de nacimiento: 12 de mayo de 1988",
+    "Lugar de nacimiento: Medellín, Antioquia",
+    "Madre: Gloria Cardona Zapata",
+    "Se hace constar que los datos asentados coinciden con los registros que obran en esta oficina."
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Nombre: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "12 de mayo de 1988",
+     "start": null,
+     "end": null,
+     "value_printed": "12 de mayo de 1988",
+     "quote": "Fecha de nacimiento: 12 de mayo de 1988"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Medellín, Antioquia",
+     "start": null,
+     "end": null,
+     "value_printed": "Medellín, Antioquia",
+     "quote": "Lugar de nacimiento: Medellín, Antioquia"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Gloria Cardona Zapata",
+     "start": null,
+     "end": null,
+     "value_printed": "Gloria Cardona Zapata",
+     "quote": "Madre: Gloria Cardona Zapata"
+    }
+   ]
+  },
+  "D02_p1": {
+   "doc": "D02",
+   "file": "02_passport_bio_page.jpg",
+   "doc_type": "passport",
+   "lang": "es",
+   "tier": "photo",
+   "text": [
+    "PASAPORTE / PASSPORT",
+    "Nombre / Name: VALENTINA ISABEL RESTREPO CARDONA",
+    "Fecha de nacimiento / Date of birth: 12 MAY 1988",
+    "Lugar de nacimiento / Place of birth: MEDELLIN, ANT.",
+    "Pasaporte No. / Passport No.: AT1204567"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "VALENTINA ISABEL RESTREPO CARDONA",
+     "start": null,
+     "end": null,
+     "value_printed": "VALENTINA ISABEL RESTREPO CARDONA",
+     "quote": "Nombre / Name: VALENTINA ISABEL RESTREPO CARDONA"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "12 MAY 1988",
+     "start": null,
+     "end": null,
+     "value_printed": "12 MAY 1988",
+     "quote": "Fecha de nacimiento / Date of birth: 12 MAY 1988"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "MEDELLIN, ANT.",
+     "start": null,
+     "end": null,
+     "value_printed": "MEDELLIN, ANT.",
+     "quote": "Lugar de nacimiento / Place of birth: MEDELLIN, ANT."
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "AT1204567",
+     "start": null,
+     "end": null,
+     "value_printed": "AT1204567",
+     "quote": "Pasaporte No. / Passport No.: AT1204567"
+    }
+   ]
+  },
+  "D03_p1": {
+   "doc": "D03",
+   "file": "03_marriage_record.pdf",
+   "doc_type": "marriage_certificate",
+   "lang": "es",
+   "tier": "scan150",
+   "text": [
+    "REGISTRO CIVIL DE MATRIMONIO",
+    "Contrayente: Valentina Isabel Restrepo Cardona",
+    "Contrayente: Gregory Alan Pierce",
+    "Fecha de matrimonio: 9 de septiembre de 2019",
+    "Este documento no es válido si presenta tachaduras o enmendaduras."
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Contrayente: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "full_name",
+     "subject": "Gregory Alan Pierce",
+     "value": "Gregory Alan Pierce",
+     "start": null,
+     "end": null,
+     "value_printed": "Gregory Alan Pierce",
+     "quote": "Contrayente: Gregory Alan Pierce"
+    },
+    {
+     "attribute": "marriage_date",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "9 de septiembre de 2019",
+     "start": null,
+     "end": null,
+     "value_printed": "9 de septiembre de 2019",
+     "quote": "Fecha de matrimonio: 9 de septiembre de 2019"
+    }
+   ]
+  },
+  "D04_p1": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Petition for Alien Relative",
+    "Petitioner name: Gregory A. Pierce",
+    "Beneficiary name: Valentina Isabel Restrepo Cardona",
+    "Beneficiary date of birth: 05/12/1988",
+    "Beneficiary place of birth: Medellín, Antioquia, Colombia"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Gregory Alan Pierce",
+     "value": "Gregory A. Pierce",
+     "start": null,
+     "end": null,
+     "value_printed": "Gregory A. Pierce",
+     "quote": "Petitioner name: Gregory A. Pierce"
+    },
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Beneficiary name: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "05/12/1988",
+     "start": null,
+     "end": null,
+     "value_printed": "05/12/1988",
+     "quote": "Beneficiary date of birth: 05/12/1988"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Medellín, Antioquia, Colombia",
+     "start": null,
+     "end": null,
+     "value_printed": "Medellín, Antioquia, Colombia",
+     "quote": "Beneficiary place of birth: Medellín, Antioquia, Colombia"
+    }
+   ]
+  },
+  "D04_p2": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 3: Marriage",
+    "Date of marriage: 09/09/2018",
+    "Beneficiary's mother: Gloria Cardona Zapata",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": [
+    {
+     "attribute": "marriage_date",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "09/09/2018",
+     "start": null,
+     "end": null,
+     "value_printed": "09/09/2018",
+     "quote": "Date of marriage: 09/09/2018"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Gloria Cardona Zapata",
+     "start": null,
+     "end": null,
+     "value_printed": "Gloria Cardona Zapata",
+     "quote": "Beneficiary's mother: Gloria Cardona Zapata"
+    }
+   ]
+  },
+  "D04_p3": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 4: Children of the Beneficiary",
+    "Child 1: Lucia Pierce Restrepo, born 08/21/2014",
+    "Child 2: Samuel Pierce Restrepo, born 03/29/2016",
+    "Child 1 date of birth: 08/21/2014",
+    "Child 2 date of birth: 03/29/2016",
+    "Physical address history: 17 Birch Road, Plano, TX 75074: from 10/2016 to 03/2018"
+   ],
+   "facts": [
+    {
+     "attribute": "child",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Lucia Pierce Restrepo",
+     "start": null,
+     "end": null,
+     "value_printed": "Lucia Pierce Restrepo, born 08/21/2014",
+     "quote": "Child 1: Lucia Pierce Restrepo, born 08/21/2014"
+    },
+    {
+     "attribute": "child",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Samuel Pierce Restrepo",
+     "start": null,
+     "end": null,
+     "value_printed": "Samuel Pierce Restrepo, born 03/29/2016",
+     "quote": "Child 2: Samuel Pierce Restrepo, born 03/29/2016"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Lucia Pierce Restrepo",
+     "value": "08/21/2014",
+     "start": null,
+     "end": null,
+     "value_printed": "08/21/2014",
+     "quote": "Child 1 date of birth: 08/21/2014"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Samuel Pierce Restrepo",
+     "value": "03/29/2016",
+     "start": null,
+     "end": null,
+     "value_printed": "03/29/2016",
+     "quote": "Child 2 date of birth: 03/29/2016"
+    },
+    {
+     "attribute": "residence",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "17 Birch Road, Plano, TX 75074",
+     "start": "10/2016",
+     "end": "03/2018",
+     "value_printed": "17 Birch Road, Plano, TX 75074: from 10/2016 to 03/2018",
+     "quote": "Physical address history: 17 Birch Road, Plano, TX 75074: from 10/2016 to 03/2018"
+    }
+   ]
+  },
+  "D04_p4": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 5",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D04_p5": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 6",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D04_p6": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 7",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D05_p1": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Application to Adjust Status",
+    "Applicant name: Valentina Isabel Restrepo Cardona",
+    "Date of birth: May 12, 1989",
+    "Place of birth: Medellin, Antioquia, Colombia",
+    "Passport number: AT1204568",
+    "Mother's name: Gloria Cardona Zapata"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Applicant name: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "May 12, 1989",
+     "start": null,
+     "end": null,
+     "value_printed": "May 12, 1989",
+     "quote": "Date of birth: May 12, 1989"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Medellin, Antioquia, Colombia",
+     "start": null,
+     "end": null,
+     "value_printed": "Medellin, Antioquia, Colombia",
+     "quote": "Place of birth: Medellin, Antioquia, Colombia"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "AT1204568",
+     "start": null,
+     "end": null,
+     "value_printed": "AT1204568",
+     "quote": "Passport number: AT1204568"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Gloria Cardona Zapata",
+     "start": null,
+     "end": null,
+     "value_printed": "Gloria Cardona Zapata",
+     "quote": "Mother's name: Gloria Cardona Zapata"
+    }
+   ]
+  },
+  "D05_p2": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 2: Arrival",
+    "Date of last arrival: 10/14/2016",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": [
+    {
+     "attribute": "entry_date",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "10/14/2016",
+     "start": null,
+     "end": null,
+     "value_printed": "10/14/2016",
+     "quote": "Date of last arrival: 10/14/2016"
+    }
+   ]
+  },
+  "D05_p3": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 3: Children",
+    "Child 1: Lucia Pierce Restrepo, born 08/21/2014",
+    "Child 2: Samuel Pierce Restrepo, born 03/09/2016",
+    "Child 1 date of birth: 08/21/2014",
+    "Child 2 date of birth: 03/09/2016"
+   ],
+   "facts": [
+    {
+     "attribute": "child",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Lucia Pierce Restrepo",
+     "start": null,
+     "end": null,
+     "value_printed": "Lucia Pierce Restrepo, born 08/21/2014",
+     "quote": "Child 1: Lucia Pierce Restrepo, born 08/21/2014"
+    },
+    {
+     "attribute": "child",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Samuel Pierce Restrepo",
+     "start": null,
+     "end": null,
+     "value_printed": "Samuel Pierce Restrepo, born 03/09/2016",
+     "quote": "Child 2: Samuel Pierce Restrepo, born 03/09/2016"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Lucia Pierce Restrepo",
+     "value": "08/21/2014",
+     "start": null,
+     "end": null,
+     "value_printed": "08/21/2014",
+     "quote": "Child 1 date of birth: 08/21/2014"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Samuel Pierce Restrepo",
+     "value": "03/09/2016",
+     "start": null,
+     "end": null,
+     "value_printed": "03/09/2016",
+     "quote": "Child 2 date of birth: 03/09/2016"
+    }
+   ]
+  },
+  "D05_p4": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 4: Address History",
+    "Address 1: 17 Birch Road, Plano, Texas 75074: 10/01/2016 to 03/31/2018",
+    "Address 2: 2210 Maple Court, Apartment 4, Dallas, Texas 75201: 09/01/2018 to 12/31/2019",
+    "Address 3: 905 Cedar Lane, Dallas, Texas 75204: 08/2019 to present"
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "17 Birch Road, Plano, Texas 75074",
+     "start": "10/01/2016",
+     "end": "03/31/2018",
+     "value_printed": "17 Birch Road, Plano, Texas 75074: 10/01/2016 to 03/31/2018",
+     "quote": "Address 1: 17 Birch Road, Plano, Texas 75074: 10/01/2016 to 03/31/2018"
+    },
+    {
+     "attribute": "residence",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "2210 Maple Court, Apartment 4, Dallas, Texas 75201",
+     "start": "09/01/2018",
+     "end": "12/31/2019",
+     "value_printed": "2210 Maple Court, Apartment 4, Dallas, Texas 75201: 09/01/2018 to 12/31/2019",
+     "quote": "Address 2: 2210 Maple Court, Apartment 4, Dallas, Texas 75201: 09/01/2018 to 12/31/2019"
+    },
+    {
+     "attribute": "residence",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "905 Cedar Lane, Dallas, Texas 75204",
+     "start": "08/2019",
+     "end": "present",
+     "value_printed": "905 Cedar Lane, Dallas, Texas 75204: 08/2019 to present",
+     "quote": "Address 3: 905 Cedar Lane, Dallas, Texas 75204: 08/2019 to present"
+    }
+   ]
+  },
+  "D05_p5": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 5: Employment History",
+    "Employer 1: Lone Star Catering, Dallas, TX: 09/05/2017 to 11/30/2021"
+   ],
+   "facts": [
+    {
+     "attribute": "employment",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Lone Star Catering",
+     "start": "09/05/2017",
+     "end": "11/30/2021",
+     "value_printed": "Lone Star Catering, Dallas, TX: 09/05/2017 to 11/30/2021",
+     "quote": "Employer 1: Lone Star Catering, Dallas, TX: 09/05/2017 to 11/30/2021"
+    }
+   ]
+  },
+  "D05_p6": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 6",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D05_p7": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 7",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D05_p8": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 8",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D05_p9": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 9",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D05_p10": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 10",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": []
+  },
+  "D05_p11": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 11",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D05_p12": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 12",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": []
+  },
+  "D06_p1": {
+   "doc": "D06",
+   "file": "06_I-94_record.jpg",
+   "doc_type": "i94",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "I-94 Arrival/Departure Record",
+    "Name: RESTREPO CARDONA, VALENTINA ISABEL",
+    "Date of entry: 10/04/2016",
+    "Passport number: AT1204567",
+    "Class of admission: B-2"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "RESTREPO CARDONA, VALENTINA ISABEL",
+     "start": null,
+     "end": null,
+     "value_printed": "RESTREPO CARDONA, VALENTINA ISABEL",
+     "quote": "Name: RESTREPO CARDONA, VALENTINA ISABEL"
+    },
+    {
+     "attribute": "entry_date",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "10/04/2016",
+     "start": null,
+     "end": null,
+     "value_printed": "10/04/2016",
+     "quote": "Date of entry: 10/04/2016"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "AT1204567",
+     "start": null,
+     "end": null,
+     "value_printed": "AT1204567",
+     "quote": "Passport number: AT1204567"
+    }
+   ]
+  },
+  "D07_p1": {
+   "doc": "D07",
+   "file": "07_declaration.pdf",
+   "doc_type": "declaration",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Declaration of Valentina Isabel Restrepo Cardona",
+    "I arrived in the United States in October 2016.",
+    "We were married on September 9, 2019.",
+    "I worked at Lone Star Catering from September 2017 until November 2021."
+   ],
+   "facts": [
+    {
+     "attribute": "entry_date",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "October 2016",
+     "start": null,
+     "end": null,
+     "quote": "I arrived in the United States in October 2016.",
+     "value_printed": "October 2016"
+    },
+    {
+     "attribute": "marriage_date",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "September 9, 2019",
+     "start": null,
+     "end": null,
+     "quote": "We were married on September 9, 2019.",
+     "value_printed": "September 9, 2019"
+    },
+    {
+     "attribute": "employment",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Lone Star Catering",
+     "start": "September 2017",
+     "end": "November 2021",
+     "quote": "I worked at Lone Star Catering from September 2017 until November 2021.",
+     "value_printed": "Lone Star Catering"
+    }
+   ]
+  },
+  "D07_p2": {
+   "doc": "D07",
+   "file": "07_declaration.pdf",
+   "doc_type": "declaration",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Declaration (continued)",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D07_p3": {
+   "doc": "D07",
+   "file": "07_declaration.pdf",
+   "doc_type": "declaration",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Declaration (continued)",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D08_p1": {
+   "doc": "D08",
+   "file": "08_lease_Maple_Court.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Residential Lease Agreement",
+    "Premises: 2210 Maple Ct., Apt. 4, Dallas, TX 75201",
+    "Lease term: September 1, 2018 to December 31, 2019",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "2210 Maple Ct., Apt. 4, Dallas, TX 75201",
+     "start": "September 1, 2018",
+     "end": "December 31, 2019",
+     "value_printed": "September 1, 2018 to December 31, 2019",
+     "quote": "Lease term: September 1, 2018 to December 31, 2019"
+    }
+   ]
+  },
+  "D08_p2": {
+   "doc": "D08",
+   "file": "08_lease_Maple_Court.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 2",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": []
+  },
+  "D08_p3": {
+   "doc": "D08",
+   "file": "08_lease_Maple_Court.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 3",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D08_p4": {
+   "doc": "D08",
+   "file": "08_lease_Maple_Court.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 4",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D08_p5": {
+   "doc": "D08",
+   "file": "08_lease_Maple_Court.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 5",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": []
+  },
+  "D08_p6": {
+   "doc": "D08",
+   "file": "08_lease_Maple_Court.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 6",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D09_p1": {
+   "doc": "D09",
+   "file": "09_lease_Cedar_Lane.jpg",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Residential Lease Agreement",
+    "Premises: 905 Cedar Lane, Dallas, TX 75204",
+    "Lease start: August 1, 2019"
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "905 Cedar Lane, Dallas, TX 75204",
+     "start": "August 1, 2019",
+     "end": null,
+     "value_printed": "August 1, 2019",
+     "quote": "Lease start: August 1, 2019"
+    }
+   ]
+  },
+  "D09_p2": {
+   "doc": "D09",
+   "file": "09_lease_Cedar_Lane.jpg",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Lease Agreement, Section 2",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D10_p1": {
+   "doc": "D10",
+   "file": "10_registro_Lucia.jpg",
+   "doc_type": "birth_certificate",
+   "lang": "es",
+   "tier": "photo",
+   "text": [
+    "REGISTRO CIVIL DE NACIMIENTO",
+    "Nombre: Lucía Pierce Restrepo",
+    "Fecha de nacimiento: 21 de agosto de 2014",
+    "Madre: Valentina Isabel Restrepo Cardona",
+    "Padre: Gregory Alan Pierce"
+   ],
+   "facts": [
+    {
+     "attribute": "date_of_birth",
+     "subject": "Lucia Pierce Restrepo",
+     "value": "21 de agosto de 2014",
+     "start": null,
+     "end": null,
+     "value_printed": "21 de agosto de 2014",
+     "quote": "Fecha de nacimiento: 21 de agosto de 2014"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Lucia Pierce Restrepo",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Madre: Valentina Isabel Restrepo Cardona"
+    }
+   ]
+  },
+  "D11_p1": {
+   "doc": "D11",
+   "file": "11_registro_Samuel.jpg",
+   "doc_type": "birth_certificate",
+   "lang": "es",
+   "tier": "scan150",
+   "text": [
+    "REGISTRO CIVIL DE NACIMIENTO",
+    "Nombre: Samuel Pierce Restrepo",
+    "Fecha de nacimiento: 9 de marzo de 2016",
+    "Madre: Valentina Isabel Restrepo Cardona",
+    "Padre: Gregory Alan Pierce"
+   ],
+   "facts": [
+    {
+     "attribute": "date_of_birth",
+     "subject": "Samuel Pierce Restrepo",
+     "value": "9 de marzo de 2016",
+     "start": null,
+     "end": null,
+     "value_printed": "9 de marzo de 2016",
+     "quote": "Fecha de nacimiento: 9 de marzo de 2016"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Samuel Pierce Restrepo",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Madre: Valentina Isabel Restrepo Cardona"
+    }
+   ]
+  },
+  "D12_p1": {
+   "doc": "D12",
+   "file": "12_employer_letter.pdf",
+   "doc_type": "employment_letter",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lone Star Catering - Employment Verification",
+    "This letter confirms that Valentina I. Restrepo was employed by Lone Star Catering from February 6, 2017 through November 30, 2021.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": [
+    {
+     "attribute": "employment",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Lone Star Catering",
+     "start": "February 6, 2017",
+     "end": "November 30, 2021",
+     "quote": "This letter confirms that Valentina I. Restrepo was employed by Lone Star Catering from February 6, 2017 through November 30, 2021.",
+     "value_printed": "Lone Star Catering"
+    }
+   ]
+  },
+  "D12_p2": {
+   "doc": "D12",
+   "file": "12_employer_letter.pdf",
+   "doc_type": "employment_letter",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lone Star Catering - Letter (continued)",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D13_p1": {
+   "doc": "D13",
+   "file": "13_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 1",
+    "Account holder: Valentina Restrepo",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D13_p2": {
+   "doc": "D13",
+   "file": "13_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 2",
+    "Account holder: Valentina Restrepo",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D13_p3": {
+   "doc": "D13",
+   "file": "13_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 3",
+    "Account holder: Valentina Restrepo",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D13_p4": {
+   "doc": "D13",
+   "file": "13_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 4",
+    "Account holder: Valentina Restrepo",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D13_p5": {
+   "doc": "D13",
+   "file": "13_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 5",
+    "Account holder: Valentina Restrepo",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D14_p1": {
+   "doc": "D14",
+   "file": "14_tax_transcript_2021.pdf",
+   "doc_type": "tax_transcript",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "IRS Tax Return Transcript, Tax Year 2021",
+    "Taxpayer: Valentina Restrepo Cardona",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Restrepo Cardona",
+     "quote": "Taxpayer: Valentina Restrepo Cardona"
+    }
+   ]
+  },
+  "D14_p2": {
+   "doc": "D14",
+   "file": "14_tax_transcript_2021.pdf",
+   "doc_type": "tax_transcript",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "IRS Tax Return Transcript, Tax Year 2021",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D14_p3": {
+   "doc": "D14",
+   "file": "14_tax_transcript_2021.pdf",
+   "doc_type": "tax_transcript",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "IRS Tax Return Transcript, Tax Year 2021",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": []
+  },
+  "D15_p1": {
+   "doc": "D15",
+   "file": "15_W2_2020.pdf",
+   "doc_type": "w2",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form W-2 Wage and Tax Statement 2020",
+    "Employee: Valentina I Restrepo Cardona",
+    "Employer: Lone Star Catering"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina I Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina I Restrepo Cardona",
+     "quote": "Employee: Valentina I Restrepo Cardona"
+    }
+   ]
+  },
+  "D16_p1": {
+   "doc": "D16",
+   "file": "16_I-693_medical.pdf",
+   "doc_type": "i693",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Form I-693, Report of Immigration Medical Examination",
+    "Applicant: Valentina Isabel Restrepo Cardona",
+    "Date of birth: May 12, 1988",
+    "Passport number: AT1204567"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Applicant: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "May 12, 1988",
+     "start": null,
+     "end": null,
+     "value_printed": "May 12, 1988",
+     "quote": "Date of birth: May 12, 1988"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "AT1204567",
+     "start": null,
+     "end": null,
+     "value_printed": "AT1204567",
+     "quote": "Passport number: AT1204567"
+    }
+   ]
+  },
+  "D16_p2": {
+   "doc": "D16",
+   "file": "16_I-693_medical.pdf",
+   "doc_type": "i693",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Form I-693, Part 2",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D17_p1": {
+   "doc": "D17",
+   "file": "17_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Affidavit of Support",
+    "Sponsor: Gregory Alan Pearce",
+    "Household member 1: Valentina Isabel Restrepo Cardona",
+    "Household member 2: Lucia Pierce Restrepo, born 08/21/2014"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Gregory Alan Pierce",
+     "value": "Gregory Alan Pearce",
+     "start": null,
+     "end": null,
+     "value_printed": "Gregory Alan Pearce",
+     "quote": "Sponsor: Gregory Alan Pearce"
+    },
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Household member 1: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "child",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Lucia Pierce Restrepo",
+     "start": null,
+     "end": null,
+     "value_printed": "Lucia Pierce Restrepo, born 08/21/2014",
+     "quote": "Household member 2: Lucia Pierce Restrepo, born 08/21/2014"
+    }
+   ]
+  },
+  "D17_p2": {
+   "doc": "D17",
+   "file": "17_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 2",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D17_p3": {
+   "doc": "D17",
+   "file": "17_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 3",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D17_p4": {
+   "doc": "D17",
+   "file": "17_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 4",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D17_p5": {
+   "doc": "D17",
+   "file": "17_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 5",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D17_p6": {
+   "doc": "D17",
+   "file": "17_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 6",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D18_p1": {
+   "doc": "D18",
+   "file": "18_cover_letter.pdf",
+   "doc_type": "cover_letter",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Cover Letter",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D19_p1": {
+   "doc": "D19",
+   "file": "19_exhibit_index.pdf",
+   "doc_type": "index",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Exhibit Index",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D20_p1": {
+   "doc": "D20",
+   "file": "20_I-797_receipt.jpg",
+   "doc_type": "i797",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Notice of Action (I-797C)",
+    "Beneficiary: Valentina Isabel Restrepo Cardona"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Beneficiary: Valentina Isabel Restrepo Cardona"
+    }
+   ]
+  },
+  "D21_p1": {
+   "doc": "D21",
+   "file": "21_EAD_card.jpg",
+   "doc_type": "ead",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Employment Authorization Card",
+    "Name: RESTREPO CARDONA, VALENTINA I",
+    "Date of birth: 12 MAY 1988"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "RESTREPO CARDONA, VALENTINA I",
+     "start": null,
+     "end": null,
+     "value_printed": "RESTREPO CARDONA, VALENTINA I",
+     "quote": "Name: RESTREPO CARDONA, VALENTINA I"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "12 MAY 1988",
+     "start": null,
+     "end": null,
+     "value_printed": "12 MAY 1988",
+     "quote": "Date of birth: 12 MAY 1988"
+    }
+   ]
+  },
+  "D22_p1": {
+   "doc": "D22",
+   "file": "22_driver_license.jpg",
+   "doc_type": "drivers_license",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Texas Driver License",
+    "Name: VALENTINA I RESTREPO CARDONA",
+    "DOB: 05/12/1988"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "VALENTINA I RESTREPO CARDONA",
+     "start": null,
+     "end": null,
+     "value_printed": "VALENTINA I RESTREPO CARDONA",
+     "quote": "Name: VALENTINA I RESTREPO CARDONA"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "05/12/1988",
+     "start": null,
+     "end": null,
+     "value_printed": "05/12/1988",
+     "quote": "DOB: 05/12/1988"
+    }
+   ]
+  },
+  "D23_p1": {
+   "doc": "D23",
+   "file": "23_pay_stubs.pdf",
+   "doc_type": "pay_stub",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Pay Statement - Lone Star Catering",
+    "Employee: Valentina Restrepo Cardona",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": []
+  },
+  "D23_p2": {
+   "doc": "D23",
+   "file": "23_pay_stubs.pdf",
+   "doc_type": "pay_stub",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Pay Statement - Lone Star Catering",
+    "Employee: Valentina Restrepo Cardona",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D24_p1": {
+   "doc": "D24",
+   "file": "24_translation_birth_record.pdf",
+   "doc_type": "translation",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Certified Translation of Birth Record",
+    "Name: Valentina Isabel Restrepo Cardona",
+    "Date of birth: May 12, 1988",
+    "Place of birth: Medellín, Antioquia"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Valentina Isabel Restrepo Cardona",
+     "start": null,
+     "end": null,
+     "value_printed": "Valentina Isabel Restrepo Cardona",
+     "quote": "Name: Valentina Isabel Restrepo Cardona"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "May 12, 1988",
+     "start": null,
+     "end": null,
+     "value_printed": "May 12, 1988",
+     "quote": "Date of birth: May 12, 1988"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "Medellín, Antioquia",
+     "start": null,
+     "end": null,
+     "value_printed": "Medellín, Antioquia",
+     "quote": "Place of birth: Medellín, Antioquia"
+    }
+   ]
+  },
+  "D25_p1": {
+   "doc": "D25",
+   "file": "25_cedula.jpg",
+   "doc_type": "national_id",
+   "lang": "es",
+   "tier": "photo",
+   "text": [
+    "REPUBLICA DE COLOMBIA - CEDULA DE CIUDADANIA",
+    "Nombre: VALENTINA ISABEL RESTREPO CARDONA",
+    "Fecha de nacimiento: 12/05/1988",
+    "Lugar de nacimiento: MEDELLIN (ANTIOQUIA)"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "VALENTINA ISABEL RESTREPO CARDONA",
+     "start": null,
+     "end": null,
+     "value_printed": "VALENTINA ISABEL RESTREPO CARDONA",
+     "quote": "Nombre: VALENTINA ISABEL RESTREPO CARDONA"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "12/05/1988",
+     "start": null,
+     "end": null,
+     "value_printed": "12/05/1988",
+     "quote": "Fecha de nacimiento: 12/05/1988"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Valentina Isabel Restrepo Cardona",
+     "value": "MEDELLIN (ANTIOQUIA)",
+     "start": null,
+     "end": null,
+     "value_printed": "MEDELLIN (ANTIOQUIA)",
+     "quote": "Lugar de nacimiento: MEDELLIN (ANTIOQUIA)"
+    }
+   ]
+  }
+ },
+ "conflicts": [
+  {
+   "id": "K1",
+   "category": "date_of_birth",
+   "desc": "Year of birth 1989 on the I-485 vs 1988 everywhere else",
+   "side_a": [
+    "D05_p1"
+   ],
+   "side_b": [
+    "D01_p1",
+    "D02_p1",
+    "D04_p1",
+    "D16_p1",
+    "D24_p1"
+   ]
+  },
+  {
+   "id": "K2",
+   "category": "marriage_date",
+   "desc": "Marriage 09/09/2018 on the I-130 vs September 9, 2019 on the certificate and declaration",
+   "side_a": [
+    "D04_p2"
+   ],
+   "side_b": [
+    "D03_p1",
+    "D07_p1"
+   ]
+  },
+  {
+   "id": "K3",
+   "category": "entry_date",
+   "desc": "Entry 10/14/2016 on the I-485 vs 10/04/2016 on the I-94 (declaration says October 2016)",
+   "side_a": [
+    "D05_p2"
+   ],
+   "side_b": [
+    "D06_p1"
+   ]
+  },
+  {
+   "id": "K4",
+   "category": "passport_number",
+   "desc": "Passport number AT1204568 on the I-485 vs AT1204567 on passport, I-94, I-693 (last digit)",
+   "side_a": [
+    "D05_p1"
+   ],
+   "side_b": [
+    "D02_p1",
+    "D06_p1",
+    "D16_p1"
+   ]
+  },
+  {
+   "id": "K5",
+   "category": "employment",
+   "desc": "Employment started Feb 6, 2017 per employer letter vs 09/05/2017 on I-485 and September 2017 in declaration",
+   "side_a": [
+    "D12_p1"
+   ],
+   "side_b": [
+    "D05_p5",
+    "D07_p1"
+   ]
+  },
+  {
+   "id": "K6",
+   "category": "residence",
+   "desc": "Cedar Lane lease starts Aug 1, 2019 while the Maple Court lease and I-485 run to Dec 31, 2019 (overlap)",
+   "side_a": [
+    "D09_p1"
+   ],
+   "side_b": [
+    "D05_p4",
+    "D08_p1"
+   ]
+  },
+  {
+   "id": "K7",
+   "category": "child",
+   "desc": "I-864 lists only Lucia; I-130, I-485 and birth certificate show Samuel as well",
+   "side_a": [
+    "D17_p1"
+   ],
+   "side_b": [
+    "D04_p3",
+    "D05_p3",
+    "D11_p1"
+   ]
+  },
+  {
+   "id": "K8",
+   "category": "date_of_birth",
+   "desc": "Samuel's date of birth 03/29/2016 on the I-130 vs 03/09/2016 on the I-485 and 9 de marzo de 2016 on the birth record",
+   "side_a": [
+    "D04_p3"
+   ],
+   "side_b": [
+    "D05_p3",
+    "D11_p1"
+   ]
+  },
+  {
+   "id": "K9",
+   "category": "full_name",
+   "desc": "Sponsor surname Pearce on the I-864 vs Pierce on the marriage record and I-130 (spouse, not the principal)",
+   "side_a": [
+    "D17_p1"
+   ],
+   "side_b": [
+    "D03_p1",
+    "D04_p1"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "G1",
+   "category": "residence",
+   "start": "2018-04-01",
+   "end": "2018-08-31",
+   "desc": "No address between the end of the Birch Road stay (03/2018) and the start of Maple Court (09/2018)"
+  }
+ ]
+}
