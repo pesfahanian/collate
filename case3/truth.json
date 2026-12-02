@@ -1,0 +1,1658 @@
+{
+ "pages": {
+  "D01_p1": {
+   "doc": "D01",
+   "file": "01_birth_certificate_Ananya.pdf",
+   "doc_type": "birth_certificate",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "CERTIFICATE OF BIRTH - GOVERNMENT OF MAHARASHTRA",
+    "Name of child: Ananya Sunil Deshmukh",
+    "Date of birth: 05/11/1991",
+    "Place of birth: Pune, Maharashtra",
+    "Mother's name: Sunanda Prakash Deshmukh",
+    "Father's name: Sunil Ramesh Deshmukh",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Name of child: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "05/11/1991",
+     "start": null,
+     "end": null,
+     "value_printed": "05/11/1991",
+     "quote": "Date of birth: 05/11/1991"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Pune, Maharashtra",
+     "start": null,
+     "end": null,
+     "value_printed": "Pune, Maharashtra",
+     "quote": "Place of birth: Pune, Maharashtra"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Sunanda Prakash Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Sunanda Prakash Deshmukh",
+     "quote": "Mother's name: Sunanda Prakash Deshmukh"
+    }
+   ]
+  },
+  "D02_p1": {
+   "doc": "D02",
+   "file": "02_passport_bio_page.jpg",
+   "doc_type": "passport",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "PASSPORT / REPUBLIC OF INDIA",
+    "Surname / Given names: DESHMUKH, ANANYA SUNIL",
+    "Date of birth: 05 NOV 1991",
+    "Place of birth: PUNE",
+    "Passport No.: P4829163"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "DESHMUKH, ANANYA SUNIL",
+     "start": null,
+     "end": null,
+     "value_printed": "DESHMUKH, ANANYA SUNIL",
+     "quote": "Surname / Given names: DESHMUKH, ANANYA SUNIL"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "05 NOV 1991",
+     "start": null,
+     "end": null,
+     "value_printed": "05 NOV 1991",
+     "quote": "Date of birth: 05 NOV 1991"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "PUNE",
+     "start": null,
+     "end": null,
+     "value_printed": "PUNE",
+     "quote": "Place of birth: PUNE"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "P4829163",
+     "start": null,
+     "end": null,
+     "value_printed": "P4829163",
+     "quote": "Passport No.: P4829163"
+    }
+   ]
+  },
+  "D03_p1": {
+   "doc": "D03",
+   "file": "03_marriage_certificate.pdf",
+   "doc_type": "marriage_certificate",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "CERTIFICATE OF MARRIAGE",
+    "Spouse: Ananya Sunil Deshmukh",
+    "Spouse: Marcus Dale Hollis",
+    "Date of marriage: March 30, 2018",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Spouse: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "full_name",
+     "subject": "Marcus Dale Hollis",
+     "value": "Marcus Dale Hollis",
+     "start": null,
+     "end": null,
+     "value_printed": "Marcus Dale Hollis",
+     "quote": "Spouse: Marcus Dale Hollis"
+    },
+    {
+     "attribute": "marriage_date",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "March 30, 2018",
+     "start": null,
+     "end": null,
+     "value_printed": "March 30, 2018",
+     "quote": "Date of marriage: March 30, 2018"
+    }
+   ]
+  },
+  "D04_p1": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Petition for Alien Relative",
+    "Petitioner name: Marcus D. Hollis",
+    "Petitioner date of birth: 04/12/1986",
+    "Beneficiary name: Ananya Sunil Deshmukh",
+    "Beneficiary date of birth: 11/15/1991",
+    "Beneficiary place of birth: Pune, Maharashtra, India"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Marcus Dale Hollis",
+     "value": "Marcus D. Hollis",
+     "start": null,
+     "end": null,
+     "value_printed": "Marcus D. Hollis",
+     "quote": "Petitioner name: Marcus D. Hollis"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Marcus Dale Hollis",
+     "value": "04/12/1986",
+     "start": null,
+     "end": null,
+     "value_printed": "04/12/1986",
+     "quote": "Petitioner date of birth: 04/12/1986"
+    },
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Beneficiary name: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "11/15/1991",
+     "start": null,
+     "end": null,
+     "value_printed": "11/15/1991",
+     "quote": "Beneficiary date of birth: 11/15/1991"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Pune, Maharashtra, India",
+     "start": null,
+     "end": null,
+     "value_printed": "Pune, Maharashtra, India",
+     "quote": "Beneficiary place of birth: Pune, Maharashtra, India"
+    }
+   ]
+  },
+  "D04_p2": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 3: Marriage",
+    "Date of marriage: 03/30/2018",
+    "Beneficiary's mother: Sunanda Prakash Deshmukh",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": [
+    {
+     "attribute": "marriage_date",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "03/30/2018",
+     "start": null,
+     "end": null,
+     "value_printed": "03/30/2018",
+     "quote": "Date of marriage: 03/30/2018"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Sunanda Prakash Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Sunanda Prakash Deshmukh",
+     "quote": "Beneficiary's mother: Sunanda Prakash Deshmukh"
+    }
+   ]
+  },
+  "D04_p3": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 4: Children of the Beneficiary",
+    "Child 1: Riya Hollis Deshmukh, born 02/09/2020",
+    "Child 2: Dev Hollis Deshmukh, born 06/14/2022",
+    "Child 1 date of birth: 02/09/2020",
+    "Child 2 date of birth: 06/14/2022",
+    "Physical address history: 88 Willow Street, Apt 2, Columbus, OH 43215: from 09/2017 to 05/2019"
+   ],
+   "facts": [
+    {
+     "attribute": "child",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Riya Hollis Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Riya Hollis Deshmukh, born 02/09/2020",
+     "quote": "Child 1: Riya Hollis Deshmukh, born 02/09/2020"
+    },
+    {
+     "attribute": "child",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Dev Hollis Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Dev Hollis Deshmukh, born 06/14/2022",
+     "quote": "Child 2: Dev Hollis Deshmukh, born 06/14/2022"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Riya Hollis Deshmukh",
+     "value": "02/09/2020",
+     "start": null,
+     "end": null,
+     "value_printed": "02/09/2020",
+     "quote": "Child 1 date of birth: 02/09/2020"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Dev Hollis Deshmukh",
+     "value": "06/14/2022",
+     "start": null,
+     "end": null,
+     "value_printed": "06/14/2022",
+     "quote": "Child 2 date of birth: 06/14/2022"
+    },
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "88 Willow Street, Apt 2, Columbus, OH 43215",
+     "start": "09/2017",
+     "end": "05/2019",
+     "value_printed": "88 Willow Street, Apt 2, Columbus, OH 43215: from 09/2017 to 05/2019",
+     "quote": "Physical address history: 88 Willow Street, Apt 2, Columbus, OH 43215: from 09/2017 to 05/2019"
+    }
+   ]
+  },
+  "D04_p4": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 5",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D04_p5": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 6",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": []
+  },
+  "D04_p6": {
+   "doc": "D04",
+   "file": "04_I-130_petition.pdf",
+   "doc_type": "i130",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-130, Part 7",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D05_p1": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Application to Adjust Status",
+    "Applicant name: Ananya Sunil Deshmukh",
+    "Date of birth: November 5, 1991",
+    "Place of birth: Pune, Maharashtra, India",
+    "Passport number: P4829163",
+    "Mother's name: Sunita Prakash Deshmukh"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Applicant name: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "November 5, 1991",
+     "start": null,
+     "end": null,
+     "value_printed": "November 5, 1991",
+     "quote": "Date of birth: November 5, 1991"
+    },
+    {
+     "attribute": "place_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Pune, Maharashtra, India",
+     "start": null,
+     "end": null,
+     "value_printed": "Pune, Maharashtra, India",
+     "quote": "Place of birth: Pune, Maharashtra, India"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "P4829163",
+     "start": null,
+     "end": null,
+     "value_printed": "P4829163",
+     "quote": "Passport number: P4829163"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Sunita Prakash Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Sunita Prakash Deshmukh",
+     "quote": "Mother's name: Sunita Prakash Deshmukh"
+    }
+   ]
+  },
+  "D05_p2": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 2: Arrival",
+    "Date of last arrival: 08/22/2018",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": [
+    {
+     "attribute": "entry_date",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "08/22/2018",
+     "start": null,
+     "end": null,
+     "value_printed": "08/22/2018",
+     "quote": "Date of last arrival: 08/22/2018"
+    }
+   ]
+  },
+  "D05_p3": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 3: Children",
+    "Child 1: Riya Hollis Deshmukh, born 02/09/2020",
+    "Child 1 date of birth: 02/09/2020"
+   ],
+   "facts": [
+    {
+     "attribute": "child",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Riya Hollis Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Riya Hollis Deshmukh, born 02/09/2020",
+     "quote": "Child 1: Riya Hollis Deshmukh, born 02/09/2020"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Riya Hollis Deshmukh",
+     "value": "02/09/2020",
+     "start": null,
+     "end": null,
+     "value_printed": "02/09/2020",
+     "quote": "Child 1 date of birth: 02/09/2020"
+    }
+   ]
+  },
+  "D05_p4": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 4: Address History",
+    "Address 1: 88 Willow Street, Apartment 2, Columbus, Ohio 43215: 09/01/2017 to 05/31/2019",
+    "Address 2: 1420 Birchwood Drive, Columbus, Ohio 43219: 10/01/2019 to 10/31/2021",
+    "Address 3: 312 Sycamore Avenue, Columbus, Ohio 43214: 08/2021 to present"
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "88 Willow Street, Apartment 2, Columbus, Ohio 43215",
+     "start": "09/01/2017",
+     "end": "05/31/2019",
+     "value_printed": "88 Willow Street, Apartment 2, Columbus, Ohio 43215: 09/01/2017 to 05/31/2019",
+     "quote": "Address 1: 88 Willow Street, Apartment 2, Columbus, Ohio 43215: 09/01/2017 to 05/31/2019"
+    },
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "1420 Birchwood Drive, Columbus, Ohio 43219",
+     "start": "10/01/2019",
+     "end": "10/31/2021",
+     "value_printed": "1420 Birchwood Drive, Columbus, Ohio 43219: 10/01/2019 to 10/31/2021",
+     "quote": "Address 2: 1420 Birchwood Drive, Columbus, Ohio 43219: 10/01/2019 to 10/31/2021"
+    },
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "312 Sycamore Avenue, Columbus, Ohio 43214",
+     "start": "08/2021",
+     "end": "present",
+     "value_printed": "312 Sycamore Avenue, Columbus, Ohio 43214: 08/2021 to present",
+     "quote": "Address 3: 312 Sycamore Avenue, Columbus, Ohio 43214: 08/2021 to present"
+    }
+   ]
+  },
+  "D05_p5": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 5: Employment History",
+    "Employer 1: Buckeye Dental Group, Columbus, OH: 01/08/2018 to 12/15/2023"
+   ],
+   "facts": [
+    {
+     "attribute": "employment",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Buckeye Dental Group",
+     "start": "01/08/2018",
+     "end": "12/15/2023",
+     "value_printed": "Buckeye Dental Group, Columbus, OH: 01/08/2018 to 12/15/2023",
+     "quote": "Employer 1: Buckeye Dental Group, Columbus, OH: 01/08/2018 to 12/15/2023"
+    }
+   ]
+  },
+  "D05_p6": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 6",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D05_p7": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 7",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": []
+  },
+  "D05_p8": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 8",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D05_p9": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 9",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D05_p10": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 10",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D05_p11": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 11",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D05_p12": {
+   "doc": "D05",
+   "file": "05_I-485_application.pdf",
+   "doc_type": "i485",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-485, Part 12",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D06_p1": {
+   "doc": "D06",
+   "file": "06_I-94_record.jpg",
+   "doc_type": "i94",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "I-94 Arrival/Departure Record",
+    "Name: DESHMUKH, ANANYA SUNIL",
+    "Date of entry: 08/22/2017",
+    "Passport number: P4829163",
+    "Class of admission: F-1"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "DESHMUKH, ANANYA SUNIL",
+     "start": null,
+     "end": null,
+     "value_printed": "DESHMUKH, ANANYA SUNIL",
+     "quote": "Name: DESHMUKH, ANANYA SUNIL"
+    },
+    {
+     "attribute": "entry_date",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "08/22/2017",
+     "start": null,
+     "end": null,
+     "value_printed": "08/22/2017",
+     "quote": "Date of entry: 08/22/2017"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "P4829163",
+     "start": null,
+     "end": null,
+     "value_printed": "P4829163",
+     "quote": "Passport number: P4829163"
+    }
+   ]
+  },
+  "D07_p1": {
+   "doc": "D07",
+   "file": "07_declaration.pdf",
+   "doc_type": "declaration",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Declaration of Ananya Sunil Deshmukh",
+    "I arrived in the United States in August 2017.",
+    "We were married on March 3, 2018.",
+    "I have worked at Buckeye Dental Group from January 2018 until December 2023."
+   ],
+   "facts": [
+    {
+     "attribute": "entry_date",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "August 2017",
+     "start": null,
+     "end": null,
+     "quote": "I arrived in the United States in August 2017.",
+     "value_printed": "August 2017"
+    },
+    {
+     "attribute": "marriage_date",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "March 3, 2018",
+     "start": null,
+     "end": null,
+     "quote": "We were married on March 3, 2018.",
+     "value_printed": "March 3, 2018"
+    },
+    {
+     "attribute": "employment",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Buckeye Dental Group",
+     "start": "January 2018",
+     "end": "December 2023",
+     "quote": "I have worked at Buckeye Dental Group from January 2018 until December 2023.",
+     "value_printed": "Buckeye Dental Group"
+    }
+   ]
+  },
+  "D07_p2": {
+   "doc": "D07",
+   "file": "07_declaration.pdf",
+   "doc_type": "declaration",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Declaration (continued)",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D07_p3": {
+   "doc": "D07",
+   "file": "07_declaration.pdf",
+   "doc_type": "declaration",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Declaration (continued)",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D08_p1": {
+   "doc": "D08",
+   "file": "08_lease_Willow_Street.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Residential Lease Agreement",
+    "Premises: 88 Willow St., Apt. 2, Columbus, OH 43215",
+    "Lease term: September 1, 2017 to May 31, 2019",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "88 Willow St., Apt. 2, Columbus, OH 43215",
+     "start": "September 1, 2017",
+     "end": "May 31, 2019",
+     "value_printed": "September 1, 2017 to May 31, 2019",
+     "quote": "Lease term: September 1, 2017 to May 31, 2019"
+    }
+   ]
+  },
+  "D08_p2": {
+   "doc": "D08",
+   "file": "08_lease_Willow_Street.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 2",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D08_p3": {
+   "doc": "D08",
+   "file": "08_lease_Willow_Street.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 3",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D08_p4": {
+   "doc": "D08",
+   "file": "08_lease_Willow_Street.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 4",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": []
+  },
+  "D08_p5": {
+   "doc": "D08",
+   "file": "08_lease_Willow_Street.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 5",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D09_p1": {
+   "doc": "D09",
+   "file": "09_lease_Birchwood_Drive.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Residential Lease Agreement",
+    "Premises: 1420 Birchwood Dr., Columbus, OH 43219",
+    "Lease term: October 1, 2019 to October 31, 2021",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "1420 Birchwood Dr., Columbus, OH 43219",
+     "start": "October 1, 2019",
+     "end": "October 31, 2021",
+     "value_printed": "October 1, 2019 to October 31, 2021",
+     "quote": "Lease term: October 1, 2019 to October 31, 2021"
+    }
+   ]
+  },
+  "D09_p2": {
+   "doc": "D09",
+   "file": "09_lease_Birchwood_Drive.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 2",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D09_p3": {
+   "doc": "D09",
+   "file": "09_lease_Birchwood_Drive.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 3",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D09_p4": {
+   "doc": "D09",
+   "file": "09_lease_Birchwood_Drive.pdf",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Lease Agreement, Section 4",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D10_p1": {
+   "doc": "D10",
+   "file": "10_lease_Sycamore_Avenue.jpg",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Residential Lease Agreement",
+    "Premises: 312 Sycamore Avenue, Columbus, OH 43214",
+    "Lease start: August 1, 2021"
+   ],
+   "facts": [
+    {
+     "attribute": "residence",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "312 Sycamore Avenue, Columbus, OH 43214",
+     "start": "August 1, 2021",
+     "end": null,
+     "value_printed": "August 1, 2021",
+     "quote": "Lease start: August 1, 2021"
+    }
+   ]
+  },
+  "D10_p2": {
+   "doc": "D10",
+   "file": "10_lease_Sycamore_Avenue.jpg",
+   "doc_type": "lease",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Lease Agreement, Section 2",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D11_p1": {
+   "doc": "D11",
+   "file": "11_birth_certificate_Riya.pdf",
+   "doc_type": "birth_certificate",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "CERTIFICATE OF LIVE BIRTH",
+    "Child's name: Riya Hollis Deshmukh",
+    "Date of birth: February 9, 2020",
+    "Mother: Ananya Sunil Deshmukh",
+    "Father: Marcus Dale Hollis"
+   ],
+   "facts": [
+    {
+     "attribute": "date_of_birth",
+     "subject": "Riya Hollis Deshmukh",
+     "value": "February 9, 2020",
+     "start": null,
+     "end": null,
+     "value_printed": "February 9, 2020",
+     "quote": "Date of birth: February 9, 2020"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Riya Hollis Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Mother: Ananya Sunil Deshmukh"
+    }
+   ]
+  },
+  "D12_p1": {
+   "doc": "D12",
+   "file": "12_birth_certificate_Dev.jpg",
+   "doc_type": "birth_certificate",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "CERTIFICATE OF LIVE BIRTH",
+    "Child's name: Dev Hollis Deshmukh",
+    "Date of birth: June 14, 2022",
+    "Mother: Ananya Sunil Deshmukh",
+    "Father: Marcus Dale Hollis"
+   ],
+   "facts": [
+    {
+     "attribute": "date_of_birth",
+     "subject": "Dev Hollis Deshmukh",
+     "value": "June 14, 2022",
+     "start": null,
+     "end": null,
+     "value_printed": "June 14, 2022",
+     "quote": "Date of birth: June 14, 2022"
+    },
+    {
+     "attribute": "mother_name",
+     "subject": "Dev Hollis Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Mother: Ananya Sunil Deshmukh"
+    }
+   ]
+  },
+  "D13_p1": {
+   "doc": "D13",
+   "file": "13_employer_letter.pdf",
+   "doc_type": "employment_letter",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Buckeye Dental Group - Employment Verification",
+    "This letter confirms that Ananya S. Deshmukh has been employed by Buckeye Dental Group from January 8, 2018 through June 15, 2023.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": [
+    {
+     "attribute": "employment",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Buckeye Dental Group",
+     "start": "January 8, 2018",
+     "end": "June 15, 2023",
+     "quote": "This letter confirms that Ananya S. Deshmukh has been employed by Buckeye Dental Group from January 8, 2018 through June 15, 2023.",
+     "value_printed": "Buckeye Dental Group"
+    }
+   ]
+  },
+  "D13_p2": {
+   "doc": "D13",
+   "file": "13_employer_letter.pdf",
+   "doc_type": "employment_letter",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Buckeye Dental Group - Letter (continued)",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D14_p1": {
+   "doc": "D14",
+   "file": "14_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 1",
+    "Account holder: Ananya Deshmukh",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D14_p2": {
+   "doc": "D14",
+   "file": "14_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 2",
+    "Account holder: Ananya Deshmukh",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D14_p3": {
+   "doc": "D14",
+   "file": "14_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 3",
+    "Account holder: Ananya Deshmukh",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge."
+   ],
+   "facts": []
+  },
+  "D14_p4": {
+   "doc": "D14",
+   "file": "14_bank_statements.pdf",
+   "doc_type": "bank_statement",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Bank Statement - Page 4",
+    "Account holder: Ananya Deshmukh",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D15_p1": {
+   "doc": "D15",
+   "file": "15_tax_transcript_2022.pdf",
+   "doc_type": "tax_transcript",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "IRS Tax Return Transcript, Tax Year 2022",
+    "Taxpayer: Ananya S Deshmukh",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs."
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya S Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya S Deshmukh",
+     "quote": "Taxpayer: Ananya S Deshmukh"
+    }
+   ]
+  },
+  "D15_p2": {
+   "doc": "D15",
+   "file": "15_tax_transcript_2022.pdf",
+   "doc_type": "tax_transcript",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "IRS Tax Return Transcript, Tax Year 2022",
+    "Any change of mailing address must be reported in writing within ten days of the change.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D15_p3": {
+   "doc": "D15",
+   "file": "15_tax_transcript_2022.pdf",
+   "doc_type": "tax_transcript",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "IRS Tax Return Transcript, Tax Year 2022",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D16_p1": {
+   "doc": "D16",
+   "file": "16_W2_2022.pdf",
+   "doc_type": "w2",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form W-2 Wage and Tax Statement 2022",
+    "Employee: Ananya S Deshmukh",
+    "Employer: Buckeye Dental Group"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya S Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya S Deshmukh",
+     "quote": "Employee: Ananya S Deshmukh"
+    }
+   ]
+  },
+  "D17_p1": {
+   "doc": "D17",
+   "file": "17_I-693_medical.pdf",
+   "doc_type": "i693",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Form I-693, Report of Immigration Medical Examination",
+    "Applicant: Ananya Sunil Deshmukh",
+    "Date of birth: November 5, 1991",
+    "Passport number: P4829163"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Applicant: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "November 5, 1991",
+     "start": null,
+     "end": null,
+     "value_printed": "November 5, 1991",
+     "quote": "Date of birth: November 5, 1991"
+    },
+    {
+     "attribute": "passport_number",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "P4829163",
+     "start": null,
+     "end": null,
+     "value_printed": "P4829163",
+     "quote": "Passport number: P4829163"
+    }
+   ]
+  },
+  "D17_p2": {
+   "doc": "D17",
+   "file": "17_I-693_medical.pdf",
+   "doc_type": "i693",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Form I-693, Part 2",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D18_p1": {
+   "doc": "D18",
+   "file": "18_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Affidavit of Support",
+    "Sponsor: Marcus Dale Hollis",
+    "Sponsor date of birth: 04/21/1986",
+    "Household member 1: Ananya Sunil Deshmukh",
+    "Household member 2: Riya Hollis Deshmukh, born 02/09/2020",
+    "Household member 3: Dev Hollis Deshmukh, born 06/14/2022"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Marcus Dale Hollis",
+     "value": "Marcus Dale Hollis",
+     "start": null,
+     "end": null,
+     "value_printed": "Marcus Dale Hollis",
+     "quote": "Sponsor: Marcus Dale Hollis"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Marcus Dale Hollis",
+     "value": "04/21/1986",
+     "start": null,
+     "end": null,
+     "value_printed": "04/21/1986",
+     "quote": "Sponsor date of birth: 04/21/1986"
+    },
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Household member 1: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "child",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Riya Hollis Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Riya Hollis Deshmukh, born 02/09/2020",
+     "quote": "Household member 2: Riya Hollis Deshmukh, born 02/09/2020"
+    },
+    {
+     "attribute": "child",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Dev Hollis Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Dev Hollis Deshmukh, born 06/14/2022",
+     "quote": "Household member 3: Dev Hollis Deshmukh, born 06/14/2022"
+    }
+   ]
+  },
+  "D18_p2": {
+   "doc": "D18",
+   "file": "18_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 2",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": []
+  },
+  "D18_p3": {
+   "doc": "D18",
+   "file": "18_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 3",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "Any change of mailing address must be reported in writing within ten days of the change."
+   ],
+   "facts": []
+  },
+  "D18_p4": {
+   "doc": "D18",
+   "file": "18_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 4",
+    "Transactions posted after the statement closing date will appear on the following statement.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "This document is provided for informational purposes and does not modify any term of the agreement."
+   ],
+   "facts": []
+  },
+  "D18_p5": {
+   "doc": "D18",
+   "file": "18_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 5",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D18_p6": {
+   "doc": "D18",
+   "file": "18_I-864_affidavit_of_support.pdf",
+   "doc_type": "i864",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Form I-864, Part 6",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form."
+   ],
+   "facts": []
+  },
+  "D19_p1": {
+   "doc": "D19",
+   "file": "19_cover_letter.pdf",
+   "doc_type": "cover_letter",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Cover Letter",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "The tenant shall keep the premises clean and shall notify the landlord promptly of any needed repairs.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D20_p1": {
+   "doc": "D20",
+   "file": "20_exhibit_index.pdf",
+   "doc_type": "index",
+   "lang": "en",
+   "tier": "clean",
+   "text": [
+    "Exhibit Index",
+    "The undersigned acknowledges that the information provided is true and correct to the best of their knowledge.",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Transactions posted after the statement closing date will appear on the following statement."
+   ],
+   "facts": []
+  },
+  "D21_p1": {
+   "doc": "D21",
+   "file": "21_I-797_receipt.jpg",
+   "doc_type": "i797",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Notice of Action (I-797C)",
+    "Beneficiary: Ananya Sunil Deshmukh"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Beneficiary: Ananya Sunil Deshmukh"
+    }
+   ]
+  },
+  "D22_p1": {
+   "doc": "D22",
+   "file": "22_EAD_card.jpg",
+   "doc_type": "ead",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Employment Authorization Card",
+    "Name: DESHMUKH, ANANAYA S",
+    "Date of birth: 05 NOV 1991"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "DESHMUKH, ANANAYA S",
+     "start": null,
+     "end": null,
+     "value_printed": "DESHMUKH, ANANAYA S",
+     "quote": "Name: DESHMUKH, ANANAYA S"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "05 NOV 1991",
+     "start": null,
+     "end": null,
+     "value_printed": "05 NOV 1991",
+     "quote": "Date of birth: 05 NOV 1991"
+    }
+   ]
+  },
+  "D23_p1": {
+   "doc": "D23",
+   "file": "23_driver_license.jpg",
+   "doc_type": "drivers_license",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "Ohio Driver License",
+    "Name: ANANYA S DESHMUKH",
+    "DOB: 11/05/1991"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "ANANYA S DESHMUKH",
+     "start": null,
+     "end": null,
+     "value_printed": "ANANYA S DESHMUKH",
+     "quote": "Name: ANANYA S DESHMUKH"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "11/05/1991",
+     "start": null,
+     "end": null,
+     "value_printed": "11/05/1991",
+     "quote": "DOB: 11/05/1991"
+    }
+   ]
+  },
+  "D24_p1": {
+   "doc": "D24",
+   "file": "24_pay_stubs.pdf",
+   "doc_type": "pay_stub",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Pay Statement - Buckeye Dental Group",
+    "Employee: Ananya Deshmukh",
+    "Attach additional sheets if necessary and sign each sheet. Do not write in the margins of this form.",
+    "Please retain this notice for your records. Contact customer service if you believe there is an error."
+   ],
+   "facts": []
+  },
+  "D24_p2": {
+   "doc": "D24",
+   "file": "24_pay_stubs.pdf",
+   "doc_type": "pay_stub",
+   "lang": "en",
+   "tier": "scan150",
+   "text": [
+    "Pay Statement - Buckeye Dental Group",
+    "Employee: Ananya Deshmukh",
+    "This document is provided for informational purposes and does not modify any term of the agreement.",
+    "Payments are due on the first day of each month and may be made by check, money order or electronic transfer."
+   ],
+   "facts": []
+  },
+  "D25_p1": {
+   "doc": "D25",
+   "file": "25_national_id.jpg",
+   "doc_type": "national_id",
+   "lang": "en",
+   "tier": "photo",
+   "text": [
+    "UNIQUE IDENTIFICATION CARD - GOVERNMENT OF INDIA",
+    "Name: Ananya Sunil Deshmukh",
+    "Date of birth: 5 Nov 1991"
+   ],
+   "facts": [
+    {
+     "attribute": "full_name",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "Ananya Sunil Deshmukh",
+     "start": null,
+     "end": null,
+     "value_printed": "Ananya Sunil Deshmukh",
+     "quote": "Name: Ananya Sunil Deshmukh"
+    },
+    {
+     "attribute": "date_of_birth",
+     "subject": "Ananya Sunil Deshmukh",
+     "value": "5 Nov 1991",
+     "start": null,
+     "end": null,
+     "value_printed": "5 Nov 1991",
+     "quote": "Date of birth: 5 Nov 1991"
+    }
+   ]
+  }
+ },
+ "conflicts": [
+  {
+   "id": "M1",
+   "category": "date_of_birth",
+   "desc": "Date of birth 11/15/1991 on the I-130 vs November 5, 1991 on the passport, I-485, I-693 and EAD (a dropped/added digit)",
+   "side_a": [
+    "D04_p1"
+   ],
+   "side_b": [
+    "D02_p1",
+    "D05_p1",
+    "D17_p1",
+    "D22_p1",
+    "D25_p1"
+   ]
+  },
+  {
+   "id": "M2",
+   "category": "marriage_date",
+   "desc": "Marriage March 3, 2018 in the declaration vs March 30, 2018 on the certificate and I-130",
+   "side_a": [
+    "D07_p1"
+   ],
+   "side_b": [
+    "D03_p1",
+    "D04_p2"
+   ]
+  },
+  {
+   "id": "M3",
+   "category": "entry_date",
+   "desc": "Entry 08/22/2018 on the I-485 vs 08/22/2017 on the I-94 (declaration says August 2017)",
+   "side_a": [
+    "D05_p2"
+   ],
+   "side_b": [
+    "D06_p1",
+    "D07_p1"
+   ]
+  },
+  {
+   "id": "M4",
+   "category": "residence",
+   "desc": "Sycamore Avenue lease starts Aug 1, 2021 while the Birchwood Drive lease and I-485 run to Oct 31, 2021 (overlap)",
+   "side_a": [
+    "D10_p1"
+   ],
+   "side_b": [
+    "D05_p4",
+    "D09_p1"
+   ]
+  },
+  {
+   "id": "M5",
+   "category": "employment",
+   "desc": "Employment ended June 15, 2023 per employer letter vs 12/15/2023 on I-485 and December 2023 in the declaration",
+   "side_a": [
+    "D13_p1"
+   ],
+   "side_b": [
+    "D05_p5",
+    "D07_p1"
+   ]
+  },
+  {
+   "id": "M6",
+   "category": "child",
+   "desc": "I-485 lists only Riya; I-130, I-864 and the birth certificate show Dev as well",
+   "side_a": [
+    "D05_p3"
+   ],
+   "side_b": [
+    "D04_p3",
+    "D18_p1",
+    "D12_p1"
+   ]
+  },
+  {
+   "id": "M7",
+   "category": "mother_name",
+   "desc": "Mother Sunita Prakash Deshmukh on the I-485 vs Sunanda Prakash Deshmukh on the birth certificate and I-130",
+   "side_a": [
+    "D05_p1"
+   ],
+   "side_b": [
+    "D01_p1",
+    "D04_p2"
+   ]
+  },
+  {
+   "id": "M8",
+   "category": "full_name",
+   "desc": "EAD prints ANANAYA vs Ananya on every other document (photographed card)",
+   "side_a": [
+    "D22_p1"
+   ],
+   "side_b": [
+    "D02_p1",
+    "D05_p1",
+    "D06_p1",
+    "D25_p1"
+   ]
+  },
+  {
+   "id": "M9",
+   "category": "date_of_birth",
+   "desc": "Petitioner's date of birth 04/12/1986 on the I-130 vs 04/21/1986 on the I-864 (spouse, not the principal)",
+   "side_a": [
+    "D04_p1"
+   ],
+   "side_b": [
+    "D18_p1"
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "G1",
+   "category": "residence",
+   "start": "2019-06-01",
+   "end": "2019-09-30",
+   "desc": "No address between the end of the Willow Street lease (05/2019) and the start of Birchwood Drive (10/2019)"
+  }
+ ]
+}
