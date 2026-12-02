@@ -23,7 +23,7 @@ interface State {
   log: Progress[]; progress: Progress | null; abort: AbortController | null;
   extraction: Extraction | null; report: Report | null; stopped: string;
   tab: Tab; reviews: Record<string, Review>;
-  caseMeta: { createdAt: number } | null; storeOn: boolean; storeWarn: string; notice: string; fatal: string; dialog: null | "close" | "wipe" | "reset";
+  caseMeta: { createdAt: number } | null; reviewer: string; storeOn: boolean; storeWarn: string; notice: string; fatal: string; dialog: null | "close" | "wipe" | "reset";
   viewer: { page: string; quote: string } | null; replay: boolean;
 }
 
@@ -38,13 +38,15 @@ const LABEL: Record<string, string> = {
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const safeGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const safeSet = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
-const STORE_MSG = "This browser can't keep your case. Export your report before you close the page.";
+// "can't keep" only when saving or reading back really failed; "may clear" when it worked but the browser makes no promise
+const STORE_FAIL = "This browser can't keep your case. Export your report before you close the page.";
+const STORE_MAYBE = "This browser may clear your case. Export your report before you close the page.";
 const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
 
 const S: State = {
   view: "start", spec: safeGet("fa:spec") || SUGGESTED[0], key: "", synthetic: false, folder: null, status: "", error: "",
   log: [], progress: null, abort: null, extraction: null, report: null, stopped: "", tab: "conflicts", reviews: {}, viewer: null, replay: false,
-  caseMeta: null, storeOn: true, storeWarn: "", notice: "", fatal: "", dialog: null,
+  caseMeta: null, reviewer: "", storeOn: true, storeWarn: "", notice: "", fatal: "", dialog: null,
 };
 let root: HTMLElement;
 let booted = false;      // uploads wait until the saved case (if any) has been looked at
@@ -68,18 +70,18 @@ export function mount(el: HTMLElement): void {
 async function boot(): Promise<void> {
   if (!(await acquireTabLock())) { S.view = "locked"; render(); return; }
   S.storeOn = await storageAvailable();
-  if (!S.storeOn) { S.storeWarn = STORE_MSG; booted = true; render(); return; }
+  if (!S.storeOn) { S.storeWarn = STORE_FAIL; booted = true; render(); return; }
   try {
     if (await purgeExpired()) S.notice = `The saved case was older than ${EXPIRY_DAYS} days and has been deleted.`;
     const c = await loadCase();
     if (c) {
       S.caseMeta = { createdAt: c.meta.createdAt };
       S.folder = { name: c.meta.name, manifest: c.meta.manifest, pages: c.pages, skipped: c.meta.skipped, sample: c.meta.sample };
-      S.replay = c.meta.replay; S.reviews = c.meta.reviews ?? {}; S.stopped = c.meta.stopped ?? "";
+      S.replay = c.meta.replay; S.reviews = c.meta.reviews ?? {}; S.reviewer = c.meta.reviewer ?? ""; S.stopped = c.meta.stopped ?? "";
       if (c.meta.extraction) { S.extraction = c.meta.extraction; S.report = analyze(c.meta.extraction, c.meta.manifest); }
       let kept = false;
       try { kept = (await navigator.storage?.persisted?.()) === true || (await navigator.storage?.persist?.()) === true; } catch { kept = false; }
-      S.storeWarn = kept ? "" : STORE_MSG;
+      S.storeWarn = kept ? "" : STORE_MAYBE;
     }
   } catch (e) { S.fatal = "The saved case could not be opened (" + (e as Error).message + ")."; S.folder = null; S.caseMeta = null; }
   booted = true;
@@ -89,7 +91,7 @@ async function boot(): Promise<void> {
 /** Write a change to the saved case. A refusal from the browser is shown, never hidden. */
 async function persist(patch: Partial<CaseMeta>): Promise<void> {
   if (!S.caseMeta || !S.storeOn) return;
-  if (!(await patchMeta(patch))) { S.storeWarn = STORE_MSG; const b = document.getElementById("storewarn"); if (b) { b.textContent = STORE_MSG; b.hidden = false; } }
+  if (!(await patchMeta(patch))) { S.storeWarn = STORE_FAIL; const b = document.getElementById("storewarn"); if (b) { b.textContent = STORE_FAIL; b.hidden = false; } }
 }
 
 // ------------------------------------------------------------------ helpers
@@ -231,6 +233,7 @@ function resultsView(): string {
     </div>
     <p class="muted">An AI model copied the facts; plain code compared them; you decide. A reading can be wrong, so check the page. This lists differences between records and is not legal advice.</p>
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? "on" : ""}" data-action="tab" data-tab="${k}">${l}</button>`).join("")}</nav>
+    <label class="field reviewer"><span>Reviewed by (printed on the report)</span><input id="reviewer" value="${esc(S.reviewer)}" autocomplete="off" placeholder="Reviewer name"></label>
     ${isSafari || S.storeWarn ? `<p class="note">Export your report before you close this page.</p>` : ""}
     <div class="exports"><button class="btn ${isSafari || S.storeWarn ? "primary" : "secondary"}" data-action="export-csv">Export CSV</button><button class="btn ${isSafari || S.storeWarn ? "primary" : "secondary"}" data-action="export-docx">Export Word</button></div>
     <section id="tabbody">${S.tab === "conflicts" ? conflictsHtml(r) : S.tab === "timeline" ? timelineHtml(r) : S.tab === "questions" ? questionsHtml(r) : filesHtml()}</section>
@@ -313,7 +316,7 @@ function resetCaseState(): void {
   S.folder?.pages.forEach((p) => URL.revokeObjectURL(p.url));
   S.folder = null; S.extraction = null; S.report = null; S.reviews = {}; S.stopped = ""; S.replay = false; S.caseMeta = null;
   S.status = ""; S.error = ""; S.view = "start"; S.synthetic = false; S.tab = "conflicts"; S.viewer = null; S.dialog = null;
-  S.storeWarn = S.storeOn ? "" : STORE_MSG;
+  S.storeWarn = S.storeOn ? "" : STORE_FAIL; S.reviewer = "";
 }
 
 function renderViewer(): void {
@@ -348,7 +351,7 @@ async function onClick(e: MouseEvent): Promise<void> {
     const d = S.dialog; t.setAttribute("disabled", "");
     if (d === "close") await deleteCase(); else await wipeEverything();
     resetCaseState(); S.fatal = ""; S.notice = "";
-    if (d !== "close") { S.spec = SUGGESTED[0]; S.storeOn = await storageAvailable(); S.storeWarn = S.storeOn ? "" : STORE_MSG; }
+    if (d !== "close") { S.spec = SUGGESTED[0]; S.storeOn = await storageAvailable(); S.storeWarn = S.storeOn ? "" : STORE_FAIL; }
     render();
   }
   else if (a === "continue") { if (S.report) { S.tab = "conflicts"; S.view = "results"; render(); } }
@@ -358,7 +361,7 @@ async function onClick(e: MouseEvent): Promise<void> {
   else if (a === "run-again") { if (S.folder && S.key.trim()) await startRun(S.folder); else { S.view = "start"; S.error = "Enter your key to continue reading."; render(); } }
   else if (a === "open-sample") { await openSample(); }
   else if (a === "run-sample") { await runSample(); }
-  else if (a === "export-csv") { download("fact-audit-conflicts.csv", buildCsv(S.report!, S.reviews), "text/csv;charset=utf-8"); }
+  else if (a === "export-csv") { download("fact-audit-conflicts.csv", buildCsv(S.report!, S.reviews, S.folder?.manifest ?? []), "text/csv;charset=utf-8"); }
   else if (a === "export-docx") { await exportDocx(); }
   else if (a === "copy-questions") { await copyQuestions(t); }
 }
@@ -371,7 +374,8 @@ function onInput(e: Event): void {
 
 function onChange(e: Event): void {
   const t = e.target as HTMLInputElement;
-  if (t.id === "synthetic") { S.synthetic = t.checked; updateRunButtons(); }
+  if (t.id === "reviewer") { S.reviewer = t.value; void persist({ reviewer: t.value }); }
+  else if (t.id === "synthetic") { S.synthetic = t.checked; updateRunButtons(); }
   else if (t.id === "files" || t.id === "folder") { void takeFiles(Array.from(t.files ?? [])); }
   else if (t.dataset.note !== undefined) { const key = t.dataset.note; const cur = S.reviews[key] ?? { state: "" as ReviewState, note: "" }; S.reviews[key] = { ...cur, note: t.value }; void persist({ reviews: S.reviews }); }
 }
@@ -404,12 +408,12 @@ async function takeFiles(files: File[]): Promise<void> {
 async function createCase(folder: CaseFolder, replay = false): Promise<void> {
   const meta: CaseMeta = {
     name: folder.name, createdAt: Date.now(), sample: !!folder.sample, replay, manifest: folder.manifest, skipped: folder.skipped,
-    pageIds: folder.pages.map((p) => p.id), extraction: null, stopped: "", reviews: {},
+    pageIds: folder.pages.map((p) => p.id), extraction: null, stopped: "", reviews: {}, reviewer: "",
   };
-  S.caseMeta = { createdAt: meta.createdAt }; S.reviews = {}; S.extraction = null; S.report = null; S.stopped = "";
-  if (!S.storeOn) { S.storeWarn = STORE_MSG; return; }
+  S.caseMeta = { createdAt: meta.createdAt }; S.reviews = {}; S.reviewer = ""; S.extraction = null; S.report = null; S.stopped = "";
+  if (!S.storeOn) { S.storeWarn = STORE_FAIL; return; }
   const r = await saveCase(meta, folder.pages);
-  S.storeWarn = r.ok && r.persistent ? "" : STORE_MSG;
+  S.storeWarn = !r.ok ? STORE_FAIL : r.persistent ? "" : STORE_MAYBE;
 }
 
 function setReview(key: string, state: ReviewState): void {
@@ -460,7 +464,8 @@ async function exportDocx(): Promise<void> {
   const ex = S.extraction!;
   const blob = await buildDocx(S.report!, S.reviews, {
     caseName: S.folder?.name ?? "Case", model: String(ex.model ?? ""), zdr: !!ex.zdr, sample: !!S.folder?.sample,
-    pagesRead: Object.values(ex.pages).filter((p) => !p.parse_failed).length, pagesTotal: S.folder?.pages.length ?? S.report!.summary.pages,
+    manifest: S.folder?.manifest ?? [], pageIds: S.folder?.pages.map((p) => p.id) ?? Object.keys(ex.pages),
+    pages: ex.pages, skipped: S.folder?.skipped ?? [], reviewer: S.reviewer,
   });
   download("fact-audit.docx", blob, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
 }

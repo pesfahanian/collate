@@ -84,11 +84,12 @@ export async function loadFiles(files: File[], onStatus?: (s: string) => void): 
     const lower = f.name.toLowerCase();
     const isPdf = f.type === "application/pdf" || lower.endsWith(".pdf");
     const isImg = /^image\/(jpeg|png|webp)$/.test(f.type) || /\.(jpe?g|png|webp)$/.test(lower);
-    if (!isPdf && !isImg) { skipped.push(`${f.name} (type not supported yet)`); continue; }
+    const isVideo = /^video\//.test(f.type) || /\.(mp4|mov|avi|mkv|webm|m4v)$/.test(lower);
+    if (!isPdf && !isImg) { skipped.push(`${f.name} (${isVideo ? "video is not supported" : "this file type is not supported yet"})`); continue; }
     onStatus?.(`Reading ${f.name}…`);
     let blobs: Blob[];
     try { blobs = isPdf ? await pdfPages(f) : [await normaliseImage(f)]; }
-    catch (e) { skipped.push(`${f.name} (could not be read: ${(e as Error).message})`); continue; }
+    catch (e) { skipped.push(`${f.name} (${(e as Error).name === "PasswordException" ? "password-protected" : "could not be read: " + (e as Error).message})`); continue; }
     if (pages.length + blobs.length > MAX_PAGES) throw new TooManyPages(pages.length + blobs.length);
     n++;
     const doc = `D${String(n).padStart(2, "0")}`;

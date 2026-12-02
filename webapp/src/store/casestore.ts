@@ -16,7 +16,7 @@ const DB = "factaudit-case", V = 1;
 export interface CaseMeta {
   name: string; createdAt: number; sample: boolean; replay: boolean;
   manifest: ManifestDoc[]; skipped: string[]; pageIds: string[];
-  extraction: Extraction | null; stopped: string; reviews: Record<string, Review>;
+  extraction: Extraction | null; stopped: string; reviews: Record<string, Review>; reviewer?: string;
 }
 interface StoredPage { id: string; doc: string; file: string; mime: string; hash: string; bytes: ArrayBuffer }
 

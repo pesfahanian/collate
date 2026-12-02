@@ -1,36 +1,80 @@
-import { AlignmentType, Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
-import type { Report } from "../core/types";
+import { Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
+import type { ManifestDoc, PageResult, Report } from "../core/types";
 import { conflictKey, REVIEW_LABEL, type Review } from "../ui/review";
+import { pageRefs, tidyCite } from "./refs";
 
-export interface DocxMeta { caseName: string; model: string; zdr: boolean; sample: boolean; pagesRead: number; pagesTotal: number }
+export interface DocxMeta {
+  caseName: string; model: string; zdr: boolean; sample: boolean;
+  manifest: ManifestDoc[]; pageIds: string[];            // every page of the case, in order
+  pages: Record<string, PageResult>;                      // what the reader returned (missing = not read)
+  skipped: string[];                                      // files that could not be turned into pages: "name (reason)"
+  reviewer: string;
+}
 
 const p = (text: string, opts: { bold?: boolean; italics?: boolean; size?: number } = {}) =>
   new Paragraph({ children: [new TextRun({ text, bold: opts.bold, italics: opts.italics, size: opts.size })], spacing: { after: 80 } });
 const cell = (text: string, w: number, bold = false) =>
   new TableCell({ width: { size: w, type: WidthType.PERCENTAGE }, children: [new Paragraph({ children: [new TextRun({ text, bold, size: 18 })] })] });
+const table = (rows: string[][], widths: number[], header = true) => new Table({
+  width: { size: 100, type: WidthType.PERCENTAGE },
+  rows: rows.map((r, i) => new TableRow({ children: r.map((t, j) => cell(t, widths[j], header && i === 0)) })),
+});
+
+type PageState = { ok: true } | { ok: false; why: string };
+function pageState(id: string, pages: Record<string, PageResult>): PageState {
+  const r = pages[id];
+  if (!r) return { ok: false, why: "not read (the run was stopped before this page)" };
+  if (r.parse_failed) return { ok: false, why: "the reader's answer could not be understood" };
+  if (r.legible === false) return { ok: false, why: "unreadable (too faint or damaged)" };
+  return { ok: true };
+}
+const splitSkipped = (s: string) => { const m = /^(.*) \((.*)\)$/.exec(s); return m ? { file: m[1], why: m[2] } : { file: s, why: "could not be read" }; };
 
 export async function buildDocx(report: Report, reviews: Record<string, Review>, meta: DocxMeta): Promise<Blob> {
   const s = report.summary;
+  const tally: Record<string, number> = { real: 0, explained: 0, reading_error: 0, "": 0 };
+  for (const c of report.conflicts) tally[reviews[conflictKey(c)]?.state ?? ""]++;
+
+  // per file: which pages were read and which were not (and why)
+  const perFile = meta.manifest.map((d) => {
+    const ids = meta.pageIds.filter((id) => id.startsWith(d.id + "_p"));
+    const bad = ids.map((id) => ({ id, st: pageState(id, meta.pages) })).filter((x): x is { id: string; st: { ok: false; why: string } } => !x.st.ok);
+    return { d, total: ids.length, bad };
+  });
+  const filesFullyRead = perFile.filter((f) => f.bad.length === 0).length;
+  const filesTotal = meta.manifest.length + meta.skipped.length;
+  const pagesTotal = meta.pageIds.length;
+  const pagesRead = pagesTotal - perFile.reduce((n, f) => n + f.bad.length, 0);
+  const notRead: string[] = [
+    ...meta.skipped.map((x) => { const k = splitSkipped(x); return `${k.file}: ${k.why}`; }),
+    ...perFile.filter((f) => f.bad.length).map((f) => `${f.d.file}, ${f.bad.length > 1 ? "pp." : "p."} ${f.bad.map((b) => b.id.split("_p")[1]).join(", ")}: ${[...new Set(f.bad.map((b) => b.st.why))].join("; ")}`),
+  ];
+
   const kids: (Paragraph | Table)[] = [
     new Paragraph({ text: "Cross-document fact audit", heading: HeadingLevel.TITLE }),
     p(`${meta.caseName}${meta.sample ? " (synthetic sample)" : ""}`, { bold: true }),
-    p(`Read by: ${meta.model}${meta.zdr ? " (zero data retention on)" : ""}. Pages read: ${meta.pagesRead} of ${meta.pagesTotal}. Generated ${new Date().toISOString().slice(0, 10)}.`, { italics: true, size: 18 }),
-    p("How to read this: an AI model copied facts from each page. Plain code then compared those facts across documents. Every difference below needs a person to check it against the page image. This document lists differences between records; it does not give legal advice or predict any outcome.", { italics: true, size: 18 }),
-    new Paragraph({ text: "Summary", heading: HeadingLevel.HEADING_1 }),
-    p(`${s.files} files, ${s.pages} pages, ${s.facts} facts read, ${s.people} people.`),
-    p(`${s.conflicts} conflicts (${s.high} high), ${s.needs_look} low-confidence readings to eyeball, ${s.gaps} timeline gaps.`),
+    p(meta.reviewer.trim() ? `Reviewed by ${meta.reviewer.trim()}` : "Reviewer not named", { bold: true }),
+    p(`Read by: ${meta.model}${meta.zdr ? " (zero data retention on)" : ""}. Generated ${new Date().toISOString().slice(0, 10)}.`, { italics: true, size: 18 }),
+    table([
+      ["Files read", `${filesFullyRead} of ${filesTotal}`],
+      ["Pages read", `${pagesRead} of ${pagesTotal}`],
+      ["Conflicts found", `${s.conflicts}${s.high ? ` (${s.high} high)` : ""}`],
+      ["Readings to eyeball", String(s.needs_look)],
+      ["Timeline gaps", String(s.gaps)],
+      ["Decision: Real conflict", String(tally.real)],
+      ["Decision: Explained", String(tally.explained)],
+      ["Decision: Reading error", String(tally.reading_error)],
+      ["Decision: Not reviewed", String(tally[""])],
+    ], [50, 50], false),
+    new Paragraph({ text: "Not read", heading: HeadingLevel.HEADING_2 }),
+    ...(notRead.length ? notRead.map((t) => p(`- ${t}`, { size: 20 })) : [p("Every file and page was read.", { size: 20 })]),
+    p("How to read this: an AI model copied facts from each page. Plain code then compared those facts across documents. Every difference below needs a person to check it against the page image. Values not flagged are not guaranteed correct. This document lists differences between records; it is not legal advice.", { italics: true, size: 18 }),
     new Paragraph({ text: "Conflicts", heading: HeadingLevel.HEADING_1 }),
   ];
   for (const c of report.conflicts) {
     const r = reviews[conflictKey(c)] ?? { state: "", note: "" };
-    kids.push(new Paragraph({ text: `${c.id}. ${c.category.replace(/_/g, " ")}  [${c.severity}${c.status === "needs_look" ? ", unverified reading" : ""}]`, heading: HeadingLevel.HEADING_2 }));
-    kids.push(new Table({
-      width: { size: 100, type: WidthType.PERCENTAGE },
-      rows: [
-        new TableRow({ children: [cell("Value", 30, true), cell("Where", 35, true), cell("Quote from the page", 35, true)] }),
-        ...c.classes.map((k) => new TableRow({ children: [cell(k.value, 30), cell(k.cites.join("; "), 35), cell(k.quote, 35)] })),
-      ],
-    }));
+    kids.push(new Paragraph({ text: `${c.id}. ${c.category.replace(/_/g, " ")}${c.person ? ` (${c.person})` : ""}  [${c.severity}${c.status === "needs_look" ? ", unverified reading" : ""}]`, heading: HeadingLevel.HEADING_2 }));
+    kids.push(table([["Value", "Where", "Quote from the page"], ...c.classes.map((k) => [k.value, k.cites.map(tidyCite).join("; "), k.quote])], [30, 35, 35]));
     kids.push(p(`Review: ${REVIEW_LABEL[r.state]}${r.note ? ` - ${r.note}` : ""}`, { bold: true, size: 20 }));
     kids.push(p(`Question for the client: ${c.question}`, { size: 20 }));
   }
@@ -38,15 +82,14 @@ export async function buildDocx(report: Report, reviews: Record<string, Review>,
   report.conflicts.filter((c) => (reviews[conflictKey(c)]?.state ?? "") !== "reading_error").forEach((c, i) => kids.push(p(`${i + 1}. ${c.question}`)));
   report.gaps.forEach((g) => kids.push(p(`- ${g.question}`)));
   kids.push(new Paragraph({ text: "Master timeline", heading: HeadingLevel.HEADING_1 }));
-  kids.push(new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
-    rows: [
-      new TableRow({ children: [cell("Date", 15, true), cell("Event", 40, true), cell("Who", 20, true), cell("Pages", 25, true)] }),
-      ...report.timeline.map((e) => new TableRow({ children: [cell(e.date + (e.disputed ? "  (disputed)" : ""), 15), cell(e.label, 40), cell(e.who, 20), cell(e.pages.join(", "), 25)] })),
-    ],
-  }));
+  kids.push(table([["Date", "Event", "Who", "Pages"], ...report.timeline.map((e) => [e.date + (e.disputed ? "  (disputed)" : ""), e.label, e.who, pageRefs(e.pages, meta.manifest)])], [15, 35, 20, 30]));
   report.gaps.forEach((g) => kids.push(p(`GAP ${g.start} to ${g.end} (${g.days} days): no documented address`, { bold: true })));
+  kids.push(new Paragraph({ text: "Source index", heading: HeadingLevel.HEADING_1 }));
+  kids.push(table([
+    ["File", "Pages", "Status"],
+    ...perFile.map((f) => [f.d.file, String(f.total), f.bad.length === 0 ? "read" : f.bad.length === f.total ? `not read: ${[...new Set(f.bad.map((b) => b.st.why))].join("; ")}` : `partly read (${f.total - f.bad.length} of ${f.total}): ${[...new Set(f.bad.map((b) => b.st.why))].join("; ")}`]),
+    ...meta.skipped.map((x) => { const k = splitSkipped(x); return [k.file, "-", `not read: ${k.why}`]; }),
+  ], [45, 10, 45]));
   const doc = new Document({ sections: [{ children: kids }], creator: "Fact Audit", title: "Cross-document fact audit" });
-  void AlignmentType;
   return Packer.toBlob(doc);
 }
