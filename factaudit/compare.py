@@ -106,7 +106,10 @@ def classes_for(attr, fs):
     classes = []
     for f in fs:
         for c in classes:
-            if any(relate(attr, f, m)[0] == "same" for m in c):
+            rels = [relate(attr, f, m)[0] for m in c]
+            # join only if it agrees with someone AND contradicts no one: a vague date ("October 2016") is "compatible"
+            # with two different exact dates and must not bridge them into one class (tuned on case 2, K3)
+            if "same" in rels and "diff" not in rels:
                 c.append(f); break
         else:
             classes.append([f])
