@@ -56,15 +56,24 @@ def build_ledger(extraction, manifest):
     return facts, dtype, unreadable
 
 def cluster_people(facts):
-    """Group the printed names into people (accents, case, initials, missing middle names tolerated; spelling variants kept together)."""
-    names = sorted({f["subject"] for f in facts if f["subject"]}, key=lambda n: -len(name_tokens(n)))
-    clusters = []  # list of lists
-    for n in names:
-        for c in clusters:
-            if any(name_relation(n, m) in ("same", "variant") for m in c):
-                c.append(n); break
-        else:
-            clusters.append([n])
+    """Group the printed names into people (accents, case, initials, missing middle names tolerated; spelling variants kept together).
+    Order-independent: names are linked when they are the same/variant of each other and the clusters are the connected components."""
+    # subjects AND printed full names: a model may use a row label ("Sponsor") as the subject, so the printed name must cluster too
+    names = sorted({f["subject"] for f in facts if f["subject"]} | {f["value"] for f in facts if f["attribute"] == "full_name" and f["value"]},
+                   key=lambda n: (-len(name_tokens(n)), n))
+    parent = list(range(len(names)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]; i = parent[i]
+        return i
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            if name_relation(names[i], names[j]) in ("same", "variant"):
+                parent[find(j)] = find(i)
+    groups = {}
+    for i, n in enumerate(names):
+        groups.setdefault(find(i), []).append(n)
+    clusters = [groups[k] for k in sorted(groups, key=lambda k: min(i for i in range(len(names)) if find(i) == k))]
     idx = {n: i for i, c in enumerate(clusters) for n in c}
     return clusters, idx
 
@@ -268,6 +277,16 @@ def find_conflicts(facts, dtype):
     for f in child_facts:
         if f["doc_type"] in LIST_DOCS:
             docs_with_children[f["doc"]].append(f)
+    # the model sometimes returns a listed child only as full_name / date_of_birth (e.g. "Household member 2: ...").
+    # If that name is a child already known from child facts, count it as listed on that form (never creates a new child).
+    for f in facts:
+        if f["doc_type"] in LIST_DOCS and f["attribute"] in ("date_of_birth", "full_name"):
+            nm = f["subject"] if f["attribute"] == "date_of_birth" else f["value"]
+            if not nm:
+                continue
+            for c in ch_clusters:
+                if any(name_relation(nm, m["value"]) in ("same", "variant") for m in c):
+                    docs_with_children[f["doc"]].append(dict(f, attribute="child", value=nm)); break
     for did, fs in docs_with_children.items():
         for c in ch_clusters:
             if not any(name_relation(f["value"], c[0]["value"]) in ("same", "variant") for f in fs):
