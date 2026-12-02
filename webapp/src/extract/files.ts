@@ -14,6 +14,11 @@ export interface PageImage {
   b64: string;       // base64 without the data: prefix
   url: string;       // object URL for display
   hash: string;      // sha256 of the base64 (cache key)
+  blob: Blob;        // the stored image (kept in the case store)
+}
+export const MAX_PAGES = 150;   // per case
+export class TooManyPages extends Error {
+  constructor(public count: number) { super(`This case has more than ${MAX_PAGES} pages. The limit is ${MAX_PAGES}. Remove some files and try again.`); }
 }
 export interface CaseFolder { name: string; manifest: ManifestDoc[]; pages: PageImage[]; skipped: string[]; sample?: boolean }
 
@@ -63,6 +68,12 @@ async function pdfPages(file: File): Promise<Blob[]> {
   return out;
 }
 
+/** Rebuild a page from stored bytes. */
+export async function pageFromStored(r: { id: string; doc: string; file: string; mime: string; hash: string; bytes: ArrayBuffer }): Promise<PageImage> {
+  const blob = new Blob([r.bytes], { type: r.mime });
+  return { id: r.id, doc: r.doc, file: r.file, mime: r.mime, hash: r.hash, blob, b64: await blobToB64(blob), url: URL.createObjectURL(blob) };
+}
+
 export async function loadFiles(files: File[], onStatus?: (s: string) => void): Promise<CaseFolder> {
   const sorted = [...files].sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
   const manifest: ManifestDoc[] = [];
@@ -78,12 +89,13 @@ export async function loadFiles(files: File[], onStatus?: (s: string) => void): 
     let blobs: Blob[];
     try { blobs = isPdf ? await pdfPages(f) : [await normaliseImage(f)]; }
     catch (e) { skipped.push(`${f.name} (could not be read: ${(e as Error).message})`); continue; }
+    if (pages.length + blobs.length > MAX_PAGES) throw new TooManyPages(pages.length + blobs.length);
     n++;
     const doc = `D${String(n).padStart(2, "0")}`;
     manifest.push({ id: doc, file: f.name, lang: "en" });
     for (let i = 0; i < blobs.length; i++) {
       const b64 = await blobToB64(blobs[i]);
-      pages.push({ id: `${doc}_p${i + 1}`, doc, file: f.name, mime: "image/jpeg", b64, url: URL.createObjectURL(blobs[i]), hash: await sha256(b64) });
+      pages.push({ id: `${doc}_p${i + 1}`, doc, file: f.name, mime: "image/jpeg", b64, url: URL.createObjectURL(blobs[i]), hash: await sha256(b64), blob: blobs[i] });
     }
   }
   return { name: "Uploaded folder", manifest, pages, skipped };
@@ -98,7 +110,7 @@ export async function loadSample(): Promise<CaseFolder> {
     for (const fn of d.pages) {
       const blob = await (await fetch(base + "pages/" + fn)).blob();
       const b64 = await blobToB64(blob);
-      pages.push({ id: fn.replace(/\.[^.]+$/, ""), doc: d.id, file: d.file, mime: blob.type || "image/jpeg", b64, url: URL.createObjectURL(blob), hash: await sha256(b64) });
+      pages.push({ id: fn.replace(/\.[^.]+$/, ""), doc: d.id, file: d.file, mime: blob.type || "image/jpeg", b64, url: URL.createObjectURL(blob), hash: await sha256(b64), blob });
     }
   }
   return { name: "Sample case (synthetic)", manifest: manifest.map((d) => ({ id: d.id, file: d.file, lang: d.lang ?? "en" })), pages, skipped: [], sample: true };

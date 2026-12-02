@@ -205,6 +205,9 @@ def main(argv=None):
                 if a.pace:
                     time.sleep(a.pace)
             usage_tot["in"] += rec["usage"]["in"]; usage_tot["out"] += rec["usage"]["out"]; latencies.append(rec["latency"])
+            if providers.zdr_on(a.model):
+                sb = rec["usage"].get("served_by") or "not logged (answer cached before logging existed)"
+                SERVED[sb] = SERVED.get(sb, 0) + 1
             obj = parse_json(rec["text"])
             if obj is None:
                 fails += 1
@@ -221,16 +224,19 @@ def main(argv=None):
                     results[pid] = dict(clean_page(item), raw="")
     return finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_text)
 
+SERVED = {}   # provider that answered each call (OpenRouter only), counted over all calls of this run incl. cached ones
+
 def finish(a, manifest, results, usage_tot, calls, fails, t0, latencies, ocr_text, partial=False):
     vstats = None
     if a.verify:
         json.dump(results, open(os.path.join(a.out, "extraction_raw_pages.json"), "w"), indent=1, ensure_ascii=False)
         results, vstats = verify_mod.verify_pages(results, ocr_text)
     out = dict(model=a.model, zdr=providers.zdr_on(a.model), ocr=a.ocr, ocr_hint=a.ocr_hint, verify=vstats, prompt_version=PROMPT_VERSION, pages_per_call=a.pages_per_call, partial=partial,
-               calls_made_now=calls, failures=fails, usage=usage_tot,
+               calls_made_now=calls, failures=fails, usage=usage_tot, served_by=SERVED,
                median_latency_s=sorted(latencies)[len(latencies) // 2] if latencies else 0, pages=results)
     json.dump(out, open(os.path.join(a.out, "extraction.json"), "w"), indent=1, ensure_ascii=False)
     n = len(results)
+    if SERVED: print("SERVED BY (zdr:true): " + ", ".join(f"{k} x{v}" for k, v in sorted(SERVED.items())))
     print(f"\nDone: {n} pages extracted ({'PARTIAL' if partial else 'complete'}), {fails} failed calls, tokens in/out {usage_tot['in']}/{usage_tot['out']}")
     if vstats:
         print(f"Verification: {vstats['verified']} values confirmed by OCR, {vstats['demoted']} near-matches demoted to 'unverified', {vstats['dropped']} dropped as not on the page")

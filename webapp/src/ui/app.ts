@@ -7,22 +7,23 @@ import { analyze } from "../core/compare";
 import type { Conflict, Extraction, Report } from "../core/types";
 import { buildCsv, download } from "../export/csv";
 import { buildDocx } from "../export/docx";
-import { sha256 } from "../extract/cache";
-import { loadFiles, loadSample, loadSampleExtraction, type CaseFolder } from "../extract/files";
+import { loadFiles, loadSample, loadSampleExtraction, TooManyPages, type CaseFolder } from "../extract/files";
 import { runExtraction, type Progress } from "../extract/pipeline";
 import { PROMPT_VERSION } from "../extract/prompt";
 import { zdrOn } from "../extract/providers";
-import { conflictKey, loadReviews, REVIEW_LABEL, saveReviews, type Review, type ReviewState } from "./review";
+import { acquireTabLock, ageText, deleteCase, EXPIRY_DAYS, loadCase, patchMeta, purgeExpired, saveCase, storageAvailable, wipeEverything, type CaseMeta } from "../store/casestore";
+import { conflictKey, REVIEW_LABEL, type Review, type ReviewState } from "./review";
 import { describeService } from "./service";
 
 type Tab = "conflicts" | "timeline" | "questions" | "files";
 interface State {
-  view: "start" | "running" | "results";
+  view: "start" | "running" | "results" | "locked";
   spec: string; key: string; synthetic: boolean;
   folder: CaseFolder | null; status: string; error: string;
   log: Progress[]; progress: Progress | null; abort: AbortController | null;
   extraction: Extraction | null; report: Report | null; stopped: string;
-  tab: Tab; reviews: Record<string, Review>; caseKey: string;
+  tab: Tab; reviews: Record<string, Review>;
+  caseMeta: { createdAt: number } | null; storeOn: boolean; storeWarn: string; notice: string; fatal: string; dialog: null | "close" | "wipe" | "reset";
   viewer: { page: string; quote: string } | null; replay: boolean;
 }
 
@@ -37,12 +38,16 @@ const LABEL: Record<string, string> = {
 const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 const safeGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const safeSet = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* ignore */ } };
+const STORE_MSG = "This browser can't keep your case. Export your report before you close the page.";
+const isSafari = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
 
 const S: State = {
   view: "start", spec: safeGet("fa:spec") || SUGGESTED[0], key: "", synthetic: false, folder: null, status: "", error: "",
-  log: [], progress: null, abort: null, extraction: null, report: null, stopped: "", tab: "conflicts", reviews: {}, caseKey: "", viewer: null, replay: false,
+  log: [], progress: null, abort: null, extraction: null, report: null, stopped: "", tab: "conflicts", reviews: {}, viewer: null, replay: false,
+  caseMeta: null, storeOn: true, storeWarn: "", notice: "", fatal: "", dialog: null,
 };
 let root: HTMLElement;
+let booted = false;      // uploads wait until the saved case (if any) has been looked at
 
 export function mount(el: HTMLElement): void {
   root = el;
@@ -51,8 +56,40 @@ export function mount(el: HTMLElement): void {
   root.addEventListener("input", onInput);
   root.addEventListener("dragover", (e) => { if ((e.target as HTMLElement).closest("[data-drop]")) e.preventDefault(); });
   root.addEventListener("drop", onDrop);
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && S.viewer) { S.viewer = null; renderViewer(); } });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (S.dialog) { S.dialog = null; renderDialog(); } else if (S.viewer) { S.viewer = null; renderViewer(); }
+  });
   render();
+  void boot();
+}
+
+/** Open the page: one tab at a time, delete a case older than 7 days, then reopen the saved case if there is one. */
+async function boot(): Promise<void> {
+  if (!(await acquireTabLock())) { S.view = "locked"; render(); return; }
+  S.storeOn = await storageAvailable();
+  if (!S.storeOn) { S.storeWarn = STORE_MSG; booted = true; render(); return; }
+  try {
+    if (await purgeExpired()) S.notice = `The saved case was older than ${EXPIRY_DAYS} days and has been deleted.`;
+    const c = await loadCase();
+    if (c) {
+      S.caseMeta = { createdAt: c.meta.createdAt };
+      S.folder = { name: c.meta.name, manifest: c.meta.manifest, pages: c.pages, skipped: c.meta.skipped, sample: c.meta.sample };
+      S.replay = c.meta.replay; S.reviews = c.meta.reviews ?? {}; S.stopped = c.meta.stopped ?? "";
+      if (c.meta.extraction) { S.extraction = c.meta.extraction; S.report = analyze(c.meta.extraction, c.meta.manifest); }
+      let kept = false;
+      try { kept = (await navigator.storage?.persisted?.()) === true || (await navigator.storage?.persist?.()) === true; } catch { kept = false; }
+      S.storeWarn = kept ? "" : STORE_MSG;
+    }
+  } catch (e) { S.fatal = "The saved case could not be opened (" + (e as Error).message + ")."; S.folder = null; S.caseMeta = null; }
+  booted = true;
+  render();
+}
+
+/** Write a change to the saved case. A refusal from the browser is shown, never hidden. */
+async function persist(patch: Partial<CaseMeta>): Promise<void> {
+  if (!S.caseMeta || !S.storeOn) return;
+  if (!(await patchMeta(patch))) { S.storeWarn = STORE_MSG; const b = document.getElementById("storewarn"); if (b) { b.textContent = STORE_MSG; b.hidden = false; } }
 }
 
 // ------------------------------------------------------------------ helpers
@@ -70,8 +107,29 @@ function canRun(): boolean { return !!(S.folder && S.folder.pages.length && S.ke
 
 // ------------------------------------------------------------------ views
 function render(): void {
-  root.innerHTML = (S.view === "start" ? startView() : S.view === "running" ? runningView() : resultsView()) + `<div id="viewer"></div>`;
-  renderViewer();
+  root.innerHTML = (S.view === "locked" ? lockedView() : S.view === "start" ? startView() : S.view === "running" ? runningView() : resultsView()) + `<div id="viewer"></div><div id="dialog"></div>`;
+  renderViewer(); renderDialog();
+}
+
+function lockedView(): string {
+  return `<main class="wrap"><h1>Fact Audit</h1><p class="card" role="alert">This case is open in another tab. Use that one, or close it first.</p>
+    <div class="actions"><button class="btn secondary" data-action="reload">Try again</button></div></main>`;
+}
+
+const storeBanner = () => `<p id="storewarn" class="warnline" role="status" ${S.storeWarn ? "" : "hidden"}>${esc(S.storeWarn)}</p>`;
+const ageLine = () => S.caseMeta ? `Case age: ${ageText(S.caseMeta.createdAt)}. Deleted when you close the case, or after ${EXPIRY_DAYS} days when you next open the page.` : "";
+
+function caseCard(): string {
+  const f = S.folder!;
+  const state = S.extraction ? (S.stopped ? "partly read" : "read") : "not read yet";
+  return `<section class="card" aria-labelledby="s2"><h2 id="s2">Your case</h2>
+    <p><strong>${esc(f.name)}</strong> · ${f.pages.length} pages from ${f.manifest.length} files · ${state}</p>
+    <p class="muted">${esc(ageLine())}</p>
+    ${S.extraction ? "" : `<label class="check"><input id="synthetic" type="checkbox" ${S.synthetic ? "checked" : ""}> These are synthetic or sample files. They are not real client documents.</label>`}
+    ${S.error ? `<p class="errline">${esc(S.error)}</p>` : ""}
+    <div class="actions">${S.extraction ? `<button class="btn primary" data-action="continue">Continue</button>` : `<button class="btn primary" id="run" data-action="run" ${canRun() ? "" : "disabled"}>Read the pages and audit</button>`}
+      <button class="btn secondary" data-action="close-case">Close and delete this case</button></div>
+  </section>`;
 }
 
 function startView(): string {
@@ -82,6 +140,10 @@ function startView(): string {
   <main class="wrap">
     <h1>Find the conflicts between documents before the government does.</h1>
     <p class="lead">Drop a case folder. An AI model copies the facts from each page, with the exact quote. Plain code then compares them across documents. You decide what is real. Every value links back to its page.</p>
+    ${S.notice ? `<p class="note" role="status">${esc(S.notice)}</p>` : ""}
+    ${storeBanner()}
+    <p class="muted">Don't use a private window. The case would disappear when you close it.</p>
+    ${S.fatal ? `<section class="card"><p class="errline">${esc(S.fatal)}</p><div class="actions"><button class="btn primary" data-action="reset">Reset and start over</button></div></section>` : ""}
 
     <section class="card" aria-labelledby="s1"><h2 id="s1">1. Who reads the pages</h2>
       <label class="field"><span>Reader (one setting)</span>
@@ -92,7 +154,7 @@ function startView(): string {
       <div id="svc" class="svc ${svc.tone}">${svcHtml()}</div>
     </section>
 
-    <section class="card" aria-labelledby="s2"><h2 id="s2">2. The files</h2>
+    ${S.folder && S.caseMeta ? caseCard() : `<section class="card" aria-labelledby="s2"><h2 id="s2">2. The files</h2>
       <div class="drop" data-drop tabindex="0">
         <p><strong>Drop images or PDFs here</strong> or choose them:</p>
         <p><label class="btn secondary">Choose files<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf" hidden></label>
@@ -110,7 +172,7 @@ function startView(): string {
       <p>A fictional 64-page folder with planted inconsistencies. No key needed to look around.</p>
       <div class="actions"><button class="btn secondary" data-action="open-sample">Open the sample results (no key)</button>
       <button class="btn secondary" id="runsample" data-action="run-sample" ${S.key.trim() && S.spec.includes(":") ? "" : "disabled"}>Run the reader live on the sample</button></div>
-    </section>
+    </section>`}
 
     <section class="card plain"><h2>What this does and does not do</h2><ul>
       <li>It lists differences between records. It does not give legal advice, cite law or score a case.</li>
@@ -154,8 +216,9 @@ function resultsView(): string {
   return `
   <header class="top"><div><span class="brand">Fact Audit</span><span class="tag">${esc(S.folder?.name ?? "")}</span></div>
     <div class="topr"><span class="badge">${esc(String(ex.model ?? "stored reading"))}${ex.zdr ? " · ZDR on" : ""}</span>
-    <button class="btn secondary" data-action="new-case">New case</button></div></header>
+    <button class="btn secondary" data-action="close-case">Close case</button></div></header>
   <main class="wrap">
+    ${storeBanner()}
     ${S.replay ? `<p class="note">Showing a stored reading of the synthetic sample (no model was called). Decisions you mark stay in this browser.</p>` : ""}
     ${S.stopped ? `<p class="warnline">${esc(S.stopped)} <button class="btn secondary" data-action="run-again">Continue reading</button></p>` : ""}
     <div class="stats">
@@ -168,7 +231,8 @@ function resultsView(): string {
     </div>
     <p class="muted">An AI model copied the facts; plain code compared them; you decide. A reading can be wrong, so check the page. This lists differences between records and is not legal advice.</p>
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button role="tab" aria-selected="${S.tab === k}" class="${S.tab === k ? "on" : ""}" data-action="tab" data-tab="${k}">${l}</button>`).join("")}</nav>
-    <div class="exports"><button class="btn secondary" data-action="export-csv">Export CSV</button><button class="btn secondary" data-action="export-docx">Export Word</button></div>
+    ${isSafari || S.storeWarn ? `<p class="note">Export your report before you close this page.</p>` : ""}
+    <div class="exports"><button class="btn ${isSafari || S.storeWarn ? "primary" : "secondary"}" data-action="export-csv">Export CSV</button><button class="btn ${isSafari || S.storeWarn ? "primary" : "secondary"}" data-action="export-docx">Export Word</button></div>
     <section id="tabbody">${S.tab === "conflicts" ? conflictsHtml(r) : S.tab === "timeline" ? timelineHtml(r) : S.tab === "questions" ? questionsHtml(r) : filesHtml()}</section>
   </main>`;
 }
@@ -217,7 +281,8 @@ function questionsHtml(r: Report): string {
 function filesHtml(): string {
   const f = S.folder, ex = S.extraction!;
   if (!f) return "";
-  return `<div class="card">${f.manifest.map((d) => {
+  return `<div class="card"><p class="muted">${esc(ageLine())}</p><div class="actions"><button class="btn secondary" data-action="wipe">Delete everything in this browser</button></div></div>
+  <div class="card">${f.manifest.map((d) => {
     const pgs = f.pages.filter((p) => p.doc === d.id);
     return `<div class="filerow"><div><strong>${esc(d.file)}</strong> <span class="muted">${pgs.length} page${pgs.length === 1 ? "" : "s"}</span></div>
       <div class="thumbs">${pgs.map((p) => {
@@ -226,6 +291,29 @@ function filesHtml(): string {
         return `<button class="thumb ${bad ? "bad" : ""}" data-action="view-page" data-page="${esc(p.id)}" data-quote="" title="${esc(p.id)}${bad ? " - " + bad : ""}"><img src="${p.url}" alt="${esc(p.id)}" loading="lazy">${bad ? `<span>${bad}</span>` : ""}</button>`;
       }).join("")}</div></div>`;
   }).join("")}</div>`;
+}
+
+function renderDialog(): void {
+  const el = document.getElementById("dialog"); if (!el) return;
+  if (!S.dialog) { el.innerHTML = ""; return; }
+  const d = S.dialog;
+  const title = d === "close" ? "Close and delete this case?" : d === "wipe" ? "Delete everything in this browser?" : "Reset and start over?";
+  const body = d === "close"
+    ? "This deletes the page images, the readings, your decisions and notes from this browser. It cannot be undone."
+    : "This deletes the saved case and everything else this page keeps in this browser. It cannot be undone.";
+  el.innerHTML = `<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dlgt" aria-describedby="dlgb"><div class="mbox dlg">
+    <h2 id="dlgt">${title}</h2><p id="dlgb">${body}</p>
+    <div class="actions">${S.report ? `<button class="btn secondary" data-action="dialog-export">Export report first</button>` : ""}
+      <button class="btn primary" data-action="dialog-confirm">${d === "close" ? "Delete the case" : d === "wipe" ? "Delete everything" : "Reset"}</button>
+      <button class="btn secondary" data-action="dialog-cancel" id="dlgcancel">Cancel</button></div></div></div>`;
+  (document.getElementById("dlgcancel") as HTMLElement | null)?.focus();
+}
+
+function resetCaseState(): void {
+  S.folder?.pages.forEach((p) => URL.revokeObjectURL(p.url));
+  S.folder = null; S.extraction = null; S.report = null; S.reviews = {}; S.stopped = ""; S.replay = false; S.caseMeta = null;
+  S.status = ""; S.error = ""; S.view = "start"; S.synthetic = false; S.tab = "conflicts"; S.viewer = null; S.dialog = null;
+  S.storeWarn = S.storeOn ? "" : STORE_MSG;
 }
 
 function renderViewer(): void {
@@ -251,7 +339,20 @@ async function onClick(e: MouseEvent): Promise<void> {
   else if (a === "view-page") { S.viewer = { page: t.dataset.page!, quote: t.dataset.quote ?? "" }; renderViewer(); }
   else if (a === "close-viewer") { S.viewer = null; renderViewer(); }
   else if (a === "review") { setReview(t.dataset.key!, t.dataset.state as ReviewState); }
-  else if (a === "new-case") { S.view = "start"; S.report = null; S.extraction = null; S.folder = null; S.status = ""; S.stopped = ""; S.replay = false; render(); }
+  else if (a === "close-case") { S.dialog = "close"; renderDialog(); }
+  else if (a === "wipe") { S.dialog = "wipe"; renderDialog(); }
+  else if (a === "reset") { S.dialog = "reset"; renderDialog(); }
+  else if (a === "dialog-cancel") { S.dialog = null; renderDialog(); }
+  else if (a === "dialog-export") { await exportDocx(); }
+  else if (a === "dialog-confirm") {
+    const d = S.dialog; t.setAttribute("disabled", "");
+    if (d === "close") await deleteCase(); else await wipeEverything();
+    resetCaseState(); S.fatal = ""; S.notice = "";
+    if (d !== "close") { S.spec = SUGGESTED[0]; S.storeOn = await storageAvailable(); S.storeWarn = S.storeOn ? "" : STORE_MSG; }
+    render();
+  }
+  else if (a === "continue") { if (S.report) { S.tab = "conflicts"; S.view = "results"; render(); } }
+  else if (a === "reload") { location.reload(); }
   else if (a === "stop") { S.abort?.abort(); }
   else if (a === "run") { if (canRun()) await startRun(S.folder!); }
   else if (a === "run-again") { if (S.folder && S.key.trim()) await startRun(S.folder); else { S.view = "start"; S.error = "Enter your key to continue reading."; render(); } }
@@ -272,7 +373,7 @@ function onChange(e: Event): void {
   const t = e.target as HTMLInputElement;
   if (t.id === "synthetic") { S.synthetic = t.checked; updateRunButtons(); }
   else if (t.id === "files" || t.id === "folder") { void takeFiles(Array.from(t.files ?? [])); }
-  else if (t.dataset.note !== undefined) { const key = t.dataset.note; const cur = S.reviews[key] ?? { state: "" as ReviewState, note: "" }; S.reviews[key] = { ...cur, note: t.value }; saveReviews(S.caseKey, S.reviews); }
+  else if (t.dataset.note !== undefined) { const key = t.dataset.note; const cur = S.reviews[key] ?? { state: "" as ReviewState, note: "" }; S.reviews[key] = { ...cur, note: t.value }; void persist({ reviews: S.reviews }); }
 }
 
 function onDrop(e: DragEvent): void {
@@ -287,21 +388,34 @@ function updateRunButtons(): void {
 }
 
 async function takeFiles(files: File[]): Promise<void> {
-  if (!files.length) return;
-  S.error = "";
+  if (!files.length || S.caseMeta || !booted) return;    // one case at a time
+  S.error = ""; S.notice = "";
   const st = document.getElementById("filestatus");
   try {
-    S.folder = await loadFiles(files, (m) => { S.status = m; if (st) st.textContent = m; });
-    S.caseKey = (await sha256(S.folder.pages.map((p) => p.hash).join(","))).slice(0, 16);
+    const folder = await loadFiles(files, (m) => { S.status = m; if (st) st.textContent = m; });
     S.status = "";
-  } catch (err) { S.error = "Could not read the files: " + (err as Error).message; }
+    await createCase(folder);
+    S.folder = folder;
+  } catch (err) { S.status = ""; S.error = err instanceof TooManyPages ? err.message : "Could not read the files: " + (err as Error).message; }
   render();
+}
+
+/** Save the new case, read it back, and ask the browser to keep it. Any failure is shown, and the case still works in memory. */
+async function createCase(folder: CaseFolder, replay = false): Promise<void> {
+  const meta: CaseMeta = {
+    name: folder.name, createdAt: Date.now(), sample: !!folder.sample, replay, manifest: folder.manifest, skipped: folder.skipped,
+    pageIds: folder.pages.map((p) => p.id), extraction: null, stopped: "", reviews: {},
+  };
+  S.caseMeta = { createdAt: meta.createdAt }; S.reviews = {}; S.extraction = null; S.report = null; S.stopped = "";
+  if (!S.storeOn) { S.storeWarn = STORE_MSG; return; }
+  const r = await saveCase(meta, folder.pages);
+  S.storeWarn = r.ok && r.persistent ? "" : STORE_MSG;
 }
 
 function setReview(key: string, state: ReviewState): void {
   const cur = S.reviews[key] ?? { state: "" as ReviewState, note: "" };
   S.reviews[key] = { ...cur, state: cur.state === state ? "" : state };   // click again to clear
-  saveReviews(S.caseKey, S.reviews);
+  void persist({ reviews: S.reviews });
   render();
 }
 
@@ -320,23 +434,25 @@ async function startRun(folder: CaseFolder): Promise<void> {
 function finishWith(folder: CaseFolder, extraction: Extraction, stopped: string): void {
   S.folder = folder; S.extraction = extraction; S.stopped = stopped;
   S.report = analyze(extraction, folder.manifest);
-  S.reviews = loadReviews(S.caseKey);
   S.tab = "conflicts"; S.view = "results";
+  void persist({ extraction, stopped, replay: S.replay });
   render();
 }
 
 async function openSample(): Promise<void> {
   try {
     S.error = ""; S.status = "Loading the sample…";
-    const folder = await loadSample(); S.caseKey = "sample";
+    const folder = await loadSample();
     const ex = await loadSampleExtraction();
+    S.notice = "";
+    await createCase(folder, true);
     S.replay = true;
     finishWith(folder, ex, "");
   } catch (err) { S.view = "start"; S.error = "Could not load the sample: " + (err as Error).message; render(); }
 }
 
 async function runSample(): Promise<void> {
-  try { S.error = ""; const folder = await loadSample(); S.caseKey = "sample"; await startRun(folder); }
+  try { S.error = ""; S.notice = ""; const folder = await loadSample(); await createCase(folder); await startRun(folder); }
   catch (err) { S.view = "start"; S.error = "Could not run the sample: " + (err as Error).message; render(); }
 }
 

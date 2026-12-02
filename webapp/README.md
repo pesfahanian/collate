@@ -46,7 +46,8 @@ If you change `compare.py` or `common.py`: regenerate the golden files, fix the 
 
 ## Keys and data handling
 
-- Keys are typed into the page and kept in memory only: never in code, files, storage or a URL.
+- Keys are typed into the page and kept in memory only: never in code, files, storage or a URL. (A planned build-time capped key must come from an untracked `.env` file; `.env*` is git-ignored.)
+- The saved case lives only in this browser's IndexedDB: one case at a time, deleted on close and after 7 days, never sent anywhere (`src/store/casestore.ts`).
 - A key used from the browser is visible to anyone with developer tools on that browser. A shared demo key must not ship in client code: use a proxy or a tightly capped key. For real use, each user brings their own key.
 - Free-tier Gemini keys may be used for training and human review. Paid Gemini and OpenRouter ZDR have their own caveats (abuse monitoring, safety retention): see `describeService` in `src/ui/service.ts` and HANDOVER.md. Re-read the providers' current terms before any real file.
 

@@ -96,7 +96,8 @@ def call_openrouter(model, system, prompt, images, max_tokens=4096):
         raise RuntimeError(str(j["error"])[:400])
     text = j["choices"][0]["message"].get("content") or ""
     u = j.get("usage", {})
-    return text, {"in": u.get("prompt_tokens", 0), "out": u.get("completion_tokens", 0)}
+    # OpenRouter names the provider that actually answered; with zdr:true it is one of the ZDR-listed endpoints.
+    return text, {"in": u.get("prompt_tokens", 0), "out": u.get("completion_tokens", 0), "served_by": j.get("provider") or "unknown"}
 
 def call_anthropic(model, system, prompt, images, max_tokens=4096):
     key = os.environ["ANTHROPIC_API_KEY"]

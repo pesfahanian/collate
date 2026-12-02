@@ -6,7 +6,7 @@
  * Mirrors factaudit/providers.py.
  */
 export interface ImageIn { mime: string; b64: string }
-export interface CallResult { text: string; usage: { in: number; out: number }; finish: string }
+export interface CallResult { text: string; usage: { in: number; out: number }; finish: string; servedBy?: string }
 
 /** Daily quota is gone: stop, keep what is cached, resume later or switch model. */
 export class QuotaExhausted extends Error {}
@@ -104,7 +104,8 @@ async function callOpenRouter(model: string, key: string, system: string, prompt
   }
   const ch = j.choices?.[0];
   const u = j.usage ?? {};
-  return { text: ch?.message?.content ?? "", usage: { in: u.prompt_tokens ?? 0, out: u.completion_tokens ?? 0 }, finish: ch?.finish_reason ?? "" };
+  // OpenRouter names the provider that actually answered; with zdr = true it is one of the ZDR-listed endpoints.
+  return { text: ch?.message?.content ?? "", usage: { in: u.prompt_tokens ?? 0, out: u.completion_tokens ?? 0 }, finish: ch?.finish_reason ?? "", servedBy: j.provider || "unknown" };
 }
 
 async function callAnthropic(model: string, key: string, system: string, prompt: string, images: ImageIn[], signal?: AbortSignal): Promise<CallResult> {
