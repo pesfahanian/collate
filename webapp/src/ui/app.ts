@@ -26,7 +26,8 @@ interface State {
   viewer: { page: string; quote: string } | null; replay: boolean;
 }
 
-const SUGGESTED = ["gemini:gemini-3.5-flash-lite", "gemini:gemini-3.6-flash", "openrouter:anthropic/claude-haiku-5.5", "openrouter:anthropic/claude-sonnet-5.5", "openrouter:google/gemini-3.5-flash-lite"];
+// The first entry is the default reader (benchmark, HANDOVER.md step 5); the second is the fallback.
+const SUGGESTED = ["openrouter:google/gemini-3.5-flash-lite", "openrouter:openai/gpt-5.4-mini", "openrouter:anthropic/claude-haiku-5.5", "gemini:gemini-3.5-flash-lite", "gemini:gemini-3.6-flash"];
 const LABEL: Record<string, string> = {
   date_of_birth: "Date of birth", marriage_date: "Marriage date", entry_date: "Entry into the U.S.", passport_number: "Passport number",
   place_of_birth: "Place of birth", mother_name: "Mother's name", full_name: "Name", child: "Children listed",
