@@ -352,7 +352,8 @@ export function findConflicts(facts: Fact[]): { conflicts: Conflict[]; clusters:
   // dedupe: same category and shared page -> merge
   const merged: Conflict[] = [];
   for (const c of conflicts) {
-    const m = merged.find((x) => x.category === c.category && x.pages.some((p) => c.pages.includes(p)));
+    // never merge conflicts of different people (a form naming both spouses carries both of their dates of birth)
+    const m = merged.find((x) => x.category === c.category && x.person === c.person && x.pages.some((p) => c.pages.includes(p)));
     if (m) {
       m.pages = sortedUnique([...m.pages, ...c.pages]);
       // Python builds the filtered list against the ORIGINAL m.classes before extending it
@@ -470,6 +471,20 @@ export function gapQuestion(g: Gap): string {
   return `We have no address on record from ${g.start} to ${g.end} (${g.days} days). Where did you live then, and do you have a lease, bill or letter for that period?`;
 }
 
+// ---------------- role labels ----------------
+// A model sometimes uses a row label ("Petitioner", "Household member 2") as a subject. Those facts still take part in the comparison,
+// but a label is not a person, so a cluster made only of labels is neither listed nor counted as a person.
+const ROLE_LABEL = new RegExp("^(the )?(petitioner|beneficiary|sponsor|joint sponsor|applicant|principal( applicant)?|derivative( beneficiary)?|spouse|husband|wife|" +
+  "child|son|daughter|mother|father|parent|self|dependent|household member|taxpayer|primary taxpayer|filer|declarant|affiant|employee|" +
+  "peticionario|beneficiario|solicitante|patrocinador|esposo|esposa|conyuge|hijo|hija|madre|padre)( \\d+)?$");
+// ...and a form heading or document title used as a subject
+const NOT_A_NAME = /\b(form|part \d|section|agreement|certificate|lease|premises|statement|declaration|affidavit|history|children of|marriage)\b/;
+export function isRoleLabel(name: string): boolean {
+  const t = normText(name);
+  return ROLE_LABEL.test(t.replace(/ name$/, "")) || NOT_A_NAME.test(t);
+}
+export const realPeople = (clusters: string[][]) => clusters.filter((c) => !c.every((n) => isRoleLabel(n)));
+
 // ---------------- main ----------------
 export function analyze(extraction: Extraction, manifest: ManifestDoc[]): Report {
   const { facts, unreadable } = buildLedger(extraction, manifest);
@@ -478,12 +493,13 @@ export function analyze(extraction: Extraction, manifest: ManifestDoc[]): Report
   for (const c of conflicts) c.question = questionFor(c);
   for (const g of gaps) g.question = gapQuestion(g);
   const sure = conflicts.filter((c) => c.status === "conflict");
+  const people = realPeople(clusters);
   return {
     summary: {
-      files: manifest.length, pages: Object.keys(extraction.pages).length, facts: facts.length, people: clusters.length,
+      files: manifest.length, pages: Object.keys(extraction.pages).length, facts: facts.length, people: people.length,
       unreadable_pages: unreadable.length, conflicts: sure.length, needs_look: conflicts.filter((c) => c.status === "needs_look").length,
       high: sure.filter((c) => c.severity === "high").length, gaps: gaps.length, timeline_events: events.length,
     },
-    conflicts, gaps, timeline: events, people: clusters,
+    conflicts, gaps, timeline: events, people,
   };
 }

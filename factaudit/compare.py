@@ -305,7 +305,8 @@ def find_conflicts(facts, dtype):
     merged = []
     for c in conflicts:
         for m in merged:
-            if m["category"] == c["category"] and set(m["pages"]) & set(c["pages"]):
+            # never merge conflicts of different people (a form that names both spouses carries both of their dates of birth)
+            if m["category"] == c["category"] and m.get("person") == c.get("person") and set(m["pages"]) & set(c["pages"]):
                 m["pages"] = sorted(set(m["pages"]) | set(c["pages"]))
                 m["classes"] += [k for k in c["classes"] if k not in m["classes"]]
                 m["kind"] = m["kind"] if c["kind"] in m["kind"] else m["kind"] + "+" + c["kind"]
@@ -409,6 +410,23 @@ def question_for(c):
 def gap_question(g):
     return f"We have no address on record from {g['start']} to {g['end']} ({g['days']} days). Where did you live then, and do you have a lease, bill or letter for that period?"
 
+# ---------------- role labels ----------------
+# A model sometimes uses a row label ("Petitioner", "Household member 2") as a subject. Those facts still take part in the comparison,
+# but a label is not a person, so a cluster made only of labels is neither listed nor counted as a person.
+ROLE_LABEL = re.compile(r"^(the )?(petitioner|beneficiary|sponsor|joint sponsor|applicant|principal( applicant)?|derivative( beneficiary)?|spouse|husband|wife|"
+                        r"child|son|daughter|mother|father|parent|self|dependent|household member|taxpayer|primary taxpayer|filer|declarant|affiant|employee|"
+                        r"peticionario|beneficiario|solicitante|patrocinador|esposo|esposa|conyuge|hijo|hija|madre|padre)( \d+)?$")
+
+# ...and a form heading or document title used as a subject ("Form I-130, Part 4: Children", "Residential Lease Agreement", "Premises")
+NOT_A_NAME = re.compile(r"\b(form|part \d|section|agreement|certificate|lease|premises|statement|declaration|affidavit|history|children of|marriage)\b")
+
+def is_role_label(name):
+    t = norm_text(name)
+    return bool(ROLE_LABEL.match(re.sub(r" name$", "", t)) or NOT_A_NAME.search(t))
+
+def real_people(clusters):
+    return [c for c in clusters if not all(is_role_label(n) for n in c)]
+
 # ---------------- main ----------------
 def analyze(extraction, manifest):
     facts, dtype, unreadable = build_ledger(extraction, manifest)
@@ -418,10 +436,11 @@ def analyze(extraction, manifest):
         c["question"] = question_for(c)
     for g in gaps:
         g["question"] = gap_question(g)
-    summary = dict(files=len(manifest), pages=len(extraction["pages"]), facts=len(facts), people=len(clusters), unreadable_pages=len(unreadable),
+    people = real_people(clusters)
+    summary = dict(files=len(manifest), pages=len(extraction["pages"]), facts=len(facts), people=len(people), unreadable_pages=len(unreadable),
                    conflicts=sum(c["status"] == "conflict" for c in conflicts), needs_look=sum(c["status"] == "needs_look" for c in conflicts),
                    high=sum(c["severity"] == "high" and c["status"] == "conflict" for c in conflicts), gaps=len(gaps), timeline_events=len(events))
-    return dict(summary=summary, conflicts=conflicts, gaps=gaps, timeline=events, people=clusters)
+    return dict(summary=summary, conflicts=conflicts, gaps=gaps, timeline=events, people=people)
 
 def write_reports(rep, out):
     os.makedirs(out, exist_ok=True)

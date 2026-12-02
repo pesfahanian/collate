@@ -39,7 +39,7 @@ scripts/       make_golden.py sync-sample.mjs
 
 ```bash
 npm run golden     # Python writes tests/golden/* from the stored extractions
-npm test           # TypeScript must match, byte for byte, on 11 stored runs, the prompt text and the JSON repair
+npm test           # TypeScript must match, byte for byte, on 15 stored runs, the prompt text and the JSON repair
 ```
 
 If you change `compare.py` or `common.py`: regenerate the golden files, fix the TS port until the tests pass, and commit both.

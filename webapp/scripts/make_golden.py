@@ -19,6 +19,8 @@ RUNS = [  # name, case dir, run dir (all synthetic)
     ("p1_case1", "case", "runs/p1_ocr"), ("gem_ocr_case1", "case", "runs/gem_ocr"),
     ("gem_ocr_case2", "case2", "runs2/gem_ocr"), ("gem_plain_case2", "case2", "runs2/gem_plain"),
     ("gem_plain_case3", "case3", "runs3/gem_plain"),
+    ("or_gemini_case3", "case3", "runs3/or_google_gemini-3_5-flash-lite"), ("or_gpt_case3", "case3", "runs3/or_openai_gpt-5_4-mini"),
+    ("or_gemini_case2", "case2", "runs2/or_google_gemini-3_5-flash-lite"), ("or_gpt_case2", "case2", "runs2/or_openai_gpt-5_4-mini"),
 ]
 
 def main():
