@@ -1,6 +1,6 @@
 import { Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
 import type { ManifestDoc, PageResult, Report } from "../core/types";
-import { conflictKey, REVIEW_LABEL, type Review } from "../ui/review";
+import { conflictKey, REVIEW_LABEL, type Correction, type Review } from "../ui/review";
 import { pageRefs, tidyCite } from "./refs";
 
 export interface DocxMeta {
@@ -9,6 +9,10 @@ export interface DocxMeta {
   pages: Record<string, PageResult>;                      // what the reader returned (missing = not read)
   skipped: string[];                                      // files that could not be turned into pages: "name (reason)"
   reviewer: string;
+  appName?: string;                                       // shown in the title
+  sections?: { conflicts: boolean; timeline: boolean; index: boolean; notes: boolean };   // the cover summary is always included
+  corrections?: Correction[];                             // values the reviewer corrected: marked as hers
+  gapsAndOverlaps?: string[];                             // plain lines for the cover and the timeline section
 }
 
 const p = (text: string, opts: { bold?: boolean; italics?: boolean; size?: number } = {}) =>
@@ -51,7 +55,7 @@ export async function buildDocx(report: Report, reviews: Record<string, Review>,
   ];
 
   const kids: (Paragraph | Table)[] = [
-    new Paragraph({ text: "Cross-document fact audit", heading: HeadingLevel.TITLE }),
+    new Paragraph({ text: `${meta.appName ?? "Collate"} report`, heading: HeadingLevel.TITLE }),
     p(`${meta.caseName}${meta.sample ? " (synthetic sample)" : ""}`, { bold: true }),
     p(meta.reviewer.trim() ? `Reviewed by ${meta.reviewer.trim()}` : "Reviewer not named", { bold: true }),
     p(`Read by: ${meta.model}${meta.zdr ? " (zero data retention on)" : ""}. Generated ${new Date().toISOString().slice(0, 10)}.`, { italics: true, size: 18 }),
@@ -69,27 +73,44 @@ export async function buildDocx(report: Report, reviews: Record<string, Review>,
     new Paragraph({ text: "Not read", heading: HeadingLevel.HEADING_2 }),
     ...(notRead.length ? notRead.map((t) => p(`- ${t}`, { size: 20 })) : [p("Every file and page was read.", { size: 20 })]),
     p("How to read this: an AI model copied facts from each page. Plain code then compared those facts across documents. Every difference below needs a person to check it against the page image. Values not flagged are not guaranteed correct. This document lists differences between records; it is not legal advice.", { italics: true, size: 18 }),
-    new Paragraph({ text: "Conflicts", heading: HeadingLevel.HEADING_1 }),
   ];
+  const sec = meta.sections ?? { conflicts: true, timeline: true, index: true, notes: true };
+  if (meta.corrections?.length) {
+    kids.push(new Paragraph({ text: "Corrections by the reviewer", heading: HeadingLevel.HEADING_2 }));
+    for (const c of meta.corrections) kids.push(p(`${pageRefs([c.page], meta.manifest)}: the reader had ${c.from}; the reviewer entered ${c.to}.`, { size: 20 }));
+  }
+  if (sec.conflicts) {
+  kids.push(new Paragraph({ text: "Conflicts", heading: HeadingLevel.HEADING_1 }));
   for (const c of report.conflicts) {
     const r = reviews[conflictKey(c)] ?? { state: "", note: "" };
     kids.push(new Paragraph({ text: `${c.id}. ${c.category.replace(/_/g, " ")}${c.person ? ` (${c.person})` : ""}  [${c.severity}${c.status === "needs_look" ? ", unverified reading" : ""}]`, heading: HeadingLevel.HEADING_2 }));
     kids.push(table([["Value", "Where", "Quote from the page"], ...c.classes.map((k) => [k.value, k.cites.map(tidyCite).join("; "), k.quote])], [30, 35, 35]));
-    kids.push(p(`Review: ${REVIEW_LABEL[r.state]}${r.note ? ` - ${r.note}` : ""}`, { bold: true, size: 20 }));
+    kids.push(p(`Review: ${REVIEW_LABEL[r.state]}${r.note && sec.notes ? ` - ${r.note}` : ""}`, { bold: true, size: 20 }));
     kids.push(p(`Question for the client: ${c.question}`, { size: 20 }));
   }
   kids.push(new Paragraph({ text: "Questions for the client", heading: HeadingLevel.HEADING_1 }));
-  report.conflicts.filter((c) => (reviews[conflictKey(c)]?.state ?? "") !== "reading_error").forEach((c, i) => kids.push(p(`${i + 1}. ${c.question}`)));
+  report.conflicts.filter((c) => (reviews[conflictKey(c)]?.state ?? "") !== "reading_error" && (reviews[conflictKey(c)]?.state ?? "") !== "explained").forEach((c, i) => kids.push(p(`${i + 1}. ${c.question}`)));
   report.gaps.forEach((g) => kids.push(p(`- ${g.question}`)));
+  }
+  if (sec.timeline) {
   kids.push(new Paragraph({ text: "Master timeline", heading: HeadingLevel.HEADING_1 }));
   kids.push(table([["Date", "Event", "Who", "Pages"], ...report.timeline.map((e) => [e.date + (e.disputed ? "  (disputed)" : ""), e.label, e.who, pageRefs(e.pages, meta.manifest)])], [15, 35, 20, 30]));
   report.gaps.forEach((g) => kids.push(p(`GAP ${g.start} to ${g.end} (${g.days} days): no documented address`, { bold: true })));
+  }
+  if (sec.index) {
   kids.push(new Paragraph({ text: "Source index", heading: HeadingLevel.HEADING_1 }));
   kids.push(table([
     ["File", "Pages", "Status"],
     ...perFile.map((f) => [f.d.file, String(f.total), f.bad.length === 0 ? "read" : f.bad.length === f.total ? `not read: ${[...new Set(f.bad.map((b) => b.st.why))].join("; ")}` : `partly read (${f.total - f.bad.length} of ${f.total}): ${[...new Set(f.bad.map((b) => b.st.why))].join("; ")}`]),
     ...meta.skipped.map((x) => { const k = splitSkipped(x); return [k.file, "-", `not read: ${k.why}`]; }),
   ], [45, 10, 45]));
-  const doc = new Document({ sections: [{ children: kids }], creator: "Fact Audit", title: "Cross-document fact audit" });
+  }
+  const doc = new Document({ sections: [{ children: kids }], creator: meta.appName ?? "Collate", title: `${meta.appName ?? "Collate"} report` });
   return Packer.toBlob(doc);
+}
+
+/** The questions the reviewer included, as a letter the client can read. */
+export async function buildQuestionsDocx(greeting: string, intro: string, questions: string[], appName = "Collate"): Promise<Blob> {
+  const kids: Paragraph[] = [p(greeting), p(intro), ...questions.map((q, i) => p(`${i + 1}. ${q}`)), p("Thank you.")];
+  return Packer.toBlob(new Document({ sections: [{ children: kids }], creator: appName, title: "Questions for the client" }));
 }

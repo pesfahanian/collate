@@ -186,3 +186,19 @@ textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
 .tbl { width: 100%; border-collapse: collapse; }
 .tbl th { text-align: left; font-size: 13px; color: var(--slate); padding: 10px 14px; border-bottom: 1px solid var(--hair); background: var(--graphite-50); }
 .tbl td { padding: 10px 14px; border-bottom: 1px solid var(--graphite-100); vertical-align: top; }
+
+/* ---- questions */
+.q { flex: 1; display: flex; flex-wrap: wrap; align-items: flex-start; }
+.q-main { flex: 1 1 560px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 14px; max-width: 880px; }
+.q-side { flex: 0 0 420px; padding: 24px 24px 24px 0; }
+.letter { background: #fff; border: 1px solid var(--hair); border-radius: 12px; box-shadow: var(--shadow-lg); padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; font: 16px/24px var(--serif); }
+.letter .eyebrow { font-family: var(--sans); }
+
+/* ---- export */
+.ex { flex: 1; display: flex; flex-wrap: wrap; align-items: stretch; }
+.ex-side { flex: 0 0 380px; border-right: 1px solid var(--hair); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.ex-main { flex: 1 1 520px; min-width: 0; padding: 24px; display: flex; flex-direction: column; gap: 12px; background: var(--graphite-100); }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; cursor: pointer; background: #fff; border: 1px solid var(--ctl); }
+.opt.on { background: var(--indigo-100); border: 2px solid var(--indigo-700); padding: 9px 11px; }
+.sheet { background: #fff; border-radius: 8px; box-shadow: var(--shadow-lg); padding: 40px 44px; min-height: 480px; display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+.kv { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; max-width: 360px; }

@@ -5,8 +5,6 @@
 import { analyze } from "../core/compare";
 import type { Extraction } from "../core/types";
 import { APP_NAME, ALLOW_REAL_FILES, READ_KEY, READER } from "../config";
-import { buildCsv, download } from "../export/csv";
-import { buildDocx } from "../export/docx";
 import { loadFiles, loadSample, loadSampleExtraction, TooManyPages, type CaseFolder } from "../extract/files";
 import { runExtraction } from "../extract/pipeline";
 import { acquireTabLock, deleteCase, EXPIRY_DAYS, loadCase, patchMeta, purgeExpired, saveCase, storageAvailable, wipeEverything, type CaseMeta } from "../store/casestore";
@@ -14,9 +12,9 @@ import { ctl } from "./ctl";
 import { applyCorrections } from "./derive";
 import { esc, installTips } from "./dom";
 import { conflictsHtml, conflictsKey, conflictsAction, conflictsChange } from "./screens/conflicts";
-import { exportHtml, exportAction } from "./screens/exportscr";
+import { exportHtml, exportAction, exportChange, runExport } from "./screens/exportscr";
 import { filesHtml } from "./screens/files";
-import { peopleHtml } from "./screens/people";
+import { peopleHtml, peopleAction, valuesHtml } from "./screens/people";
 import { questionsHtml, questionsAction, questionsChange } from "./screens/questions";
 import { DIALOGS, startHtml, storeBand } from "./screens/start";
 import { timelineHtml, timelineAction, timelineChange } from "./screens/timeline";
@@ -118,7 +116,7 @@ function caseHtml(): string {
   ];
   const langs = langsLine();
   const screen = S.tab === "conflicts" ? conflictsHtml() : S.tab === "timeline" ? timelineHtml() : S.tab === "questions" ? questionsHtml()
-    : S.tab === "people" ? peopleHtml() : S.tab === "export" ? exportHtml() : S.tab === "files" ? filesHtml() : conflictsHtml();
+    : S.tab === "people" ? peopleHtml() : S.tab === "values" ? valuesHtml() : S.tab === "export" ? exportHtml() : S.tab === "files" ? filesHtml() : conflictsHtml();
   const still = S.reading && S.tab !== "files" && S.progress?.at ? (() => { const a = S.progress!.at!; return `<div class="band ok" role="status"><b>Still reading</b><span class="mono small">File ${a.fileIndex} of ${a.fileCount} · ${esc(a.file)} · page ${a.page} of ${a.filePages}</span>
     <span class="grow small muted">Conflicts from finished files are ready. New ones will be added to the list.</span><button class="link" data-action="go" data-tab="files">See progress</button></div>`; })() : "";
   return `<header class="hdr"><button class="brand link" style="text-decoration:none;color:inherit;font:600 20px/24px var(--serif)" data-action="home" aria-label="${APP_NAME}, start page">${APP_NAME}</button><span class="sep" aria-hidden="true"></span>
@@ -171,7 +169,7 @@ async function onClick(e: MouseEvent): Promise<void> {
   else if (a === "choose") { /* the label opens the file chooser */ }
   else if (await conflictsAction(t, e)) return;
   else if (await questionsAction(t)) return;
-  else if (timelineAction(t)) return;
+  else if (timelineAction(t) || peopleAction(t)) return;
   else await exportAction(t);
 }
 
@@ -181,7 +179,7 @@ function onChange(e: Event): void {
   else if (t.id === "folder") { if (ALLOW_REAL_FILES) void takeFiles(Array.from(t.files ?? [])); }
   else if (t.id === "reviewer") { S.reviewer = t.value; void persist({ reviewer: t.value }); }
   else if (conflictsChange(t)) return;
-  else if (timelineChange(t)) return;
+  else if (timelineChange(t) || exportChange(t)) return;
   else questionsChange(t);
 }
 
@@ -285,20 +283,6 @@ export async function read(): Promise<void> {
 }
 
 // ------------------------------------------------------------------ exports
-async function exportDocx(): Promise<void> {
-  if (!S.report || !S.extraction) return;
-  const ex = S.extraction;
-  const blob = await buildDocx(S.report, S.reviews, {
-    caseName: S.name || "Case", model: String(ex.model ?? READER), zdr: !!ex.zdr, sample: !!S.folder?.sample,
-    manifest: S.folder?.manifest ?? [], pageIds: S.folder?.pages.map((p) => p.id) ?? Object.keys(ex.pages),
-    pages: ex.pages, skipped: S.folder?.skipped ?? [], reviewer: S.reviewer,
-  });
-  download(`${APP_NAME.toLowerCase()}-report.docx`, blob, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
-}
-function exportCsv(): void {
-  if (!S.report) return;
-  download(`${APP_NAME.toLowerCase()}-values.csv`, buildCsv(S.report, S.reviews, S.folder?.manifest ?? []), "text/csv;charset=utf-8");
-}
-async function exportQuestions(): Promise<void> { /* filled in with the Questions screen */ }
-
-
+async function exportDocx(): Promise<void> { await runExport("word", true); }
+function exportCsv(): void { void runExport("csv"); }
+async function exportQuestions(): Promise<void> { await runExport("questions"); }
