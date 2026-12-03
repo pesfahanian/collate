@@ -1,0 +1,1 @@
+{ "version": "0.0.1", "configurations": [ { "name": "collate", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "webapp", "run", "dev", "--", "--port", "4791", "--strictPort"], "port": 4791 } ] }

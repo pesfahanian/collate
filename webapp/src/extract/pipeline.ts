@@ -21,6 +21,10 @@ export interface RunOptions {
 export interface Progress {
   callsDone: number; callsTotal: number; pagesDone: number; pagesTotal: number;
   line: string; kind: "info" | "ok" | "warn" | "error";
+  /** the group being read: file name, 1-based file index, first page number in the file, pages in the file */
+  /** pages read so far (the same object the run keeps filling) so the screens can show conflicts from finished files */
+  partial?: Record<string, PageResult>;
+  at?: { file: string; fileIndex: number; fileCount: number; page: number; filePages: number };
 }
 export interface RunResult { extraction: Extraction; stopped?: string }
 
@@ -37,8 +41,9 @@ export async function runExtraction(folder: CaseFolder, o: RunOptions): Promise<
   const usage = { in: 0, out: 0 };
   const served: Record<string, number> = {};
   let calls = 0, fails = 0, pagesDone = 0, stopped: string | undefined;
+  let cur: Progress["at"];
   const emit = (line: string, kind: Progress["kind"], done: number) =>
-    o.onProgress?.({ callsDone: done, callsTotal: groups.length, pagesDone, pagesTotal: folder.pages.length, line, kind });
+    o.onProgress?.({ callsDone: done, callsTotal: groups.length, pagesDone, pagesTotal: folder.pages.length, line, kind, at: cur, partial: pages });
 
   let done = 0;
   setWaitHook((m) => emit(m, "warn", done));
@@ -47,6 +52,8 @@ export async function runExtraction(folder: CaseFolder, o: RunOptions): Promise<
     if (o.signal?.aborted) { stopped = "Stopped by you. Pages read so far are kept; run again to continue (answers are cached)."; break; }
     const pids = g.map((p) => p.id);
     const file = g[0].file;
+    cur = { file, fileIndex: folder.manifest.findIndex((d) => d.id === g[0].doc) + 1, fileCount: folder.manifest.length,
+      page: Number(g[0].id.split("_p")[1]), filePages: folder.pages.filter((p) => p.doc === g[0].doc).length };
     const key = await sha256([o.spec, PROMPT_VERSION, ...g.map((p) => p.hash)].join("|"));
     let rec = await cacheGet<Cached>(key);
     if (!rec) {

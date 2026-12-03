@@ -7,7 +7,7 @@
 import type { Extraction, ManifestDoc } from "../core/types";
 import { cacheWipe } from "../extract/cache";
 import { pageFromStored, type PageImage } from "../extract/files";
-import type { Review } from "../ui/review";
+import type { Correction, QEdit, Resolved, Review } from "../ui/review";
 
 export const EXPIRY_DAYS = 7;
 const DAY = 86_400_000;
@@ -17,6 +17,7 @@ export interface CaseMeta {
   name: string; createdAt: number; sample: boolean; replay: boolean;
   manifest: ManifestDoc[]; skipped: string[]; pageIds: string[];
   extraction: Extraction | null; stopped: string; reviews: Record<string, Review>; reviewer?: string;
+  corrections?: Correction[]; resolved?: Resolved[]; qedits?: Record<string, QEdit>; qgreet?: { open: string; close: string };
 }
 interface StoredPage { id: string; doc: string; file: string; mime: string; hash: string; bytes: ArrayBuffer }
 
