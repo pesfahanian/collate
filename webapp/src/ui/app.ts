@@ -30,6 +30,7 @@ export function mount(el: HTMLElement): void {
   root.addEventListener("dragover", (e) => { if (!ALLOW_REAL_FILES) return; if ((e.target as HTMLElement).closest("[data-drop]")) e.preventDefault(); });
   root.addEventListener("drop", onDrop);
   document.addEventListener("keydown", onKey);
+  if (import.meta.env.DEV) void import("./devhook").then((m) => m.installDevHook());
   Object.assign(ctl, { render, persist, recompute, go, read, exportDocx, exportCsv, exportQuestions });
   render();
   void boot();
@@ -230,6 +231,8 @@ async function takeFiles(files: File[]): Promise<void> {
   try {
     const folder = await loadFiles(files, (m) => { S.status = m; const st = document.getElementById("filestatus"); if (st) st.textContent = m; });
     S.status = "";
+    if (!folder.pages.length) { S.noRead = folder.skipped; render(); return; }
+    S.noRead = [];
     await createCase(folder);
     await read();
     return;
@@ -276,7 +279,7 @@ export async function read(): Promise<void> {
     onProgress: (p) => { S.progress = p; S.extraction = { pages: p.partial ?? {} } as Extraction; recompute(); softRender(); },
   });
   S.abort = null; S.reading = false; S.extraction = res.extraction; S.stopped = res.stopped ?? "";
-  S.limit = /Daily quota/.test(S.stopped) ? "quota" : /unavailable|rejected|ZDR/.test(S.stopped) ? "down" : "";
+  S.limit = /Daily quota/.test(S.stopped) ? "quota" : /unavailable|rejected|ZDR|not answering/.test(S.stopped) ? "down" : "";
   recompute();
   void persist({ extraction: res.extraction, stopped: S.stopped, replay: false });
   render();

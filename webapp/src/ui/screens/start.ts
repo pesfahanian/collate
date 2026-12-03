@@ -44,6 +44,13 @@ export function startHtml(): string {
       ${isSafari && S.report ? `<button class="btn big" data-action="go" data-tab="export">Export report</button>` : ""}
       <button class="btn big" data-action="ask" data-dlg="close">Close and delete this case</button></div></section>`);
   else {
+    if (S.noRead.length) {
+      const count = (re: RegExp) => S.noRead.filter((x) => re.test(x)).length;
+      const word = count(/\.docx?\b/i), heic = count(/\.hei[cf]\b/i), other = S.noRead.length - word - heic;
+      const found = [word ? `${word} Word file${word === 1 ? "" : "s"}` : "", heic ? `${heic} HEIC photo${heic === 1 ? "" : "s"}` : "", other ? `${other} other file${other === 1 ? "" : "s"}` : ""].filter(Boolean).join(" and ");
+      body.push(`<section class="card" aria-label="No readable files"><h2 class="h-title">Nothing in this folder can be read</h2><p>Found ${found}. ${APP_NAME} reads PDF, JPG and PNG.</p>
+        <p>Save Word files as PDF and convert HEIC photos to JPG, then drop the folder again.</p></section>`);
+    }
     if (S.error) body.push(`<div class="card err" role="alert"><div class="title-row">${SHAPE.err()}<span>${esc(S.error)}</span></div></div>`);
     body.push(`<div class="card" data-drop ${demo ? 'aria-disabled="true" style="background:var(--n75);border:2px dashed var(--ctl);border-radius:16px;align-items:center;text-align:center;padding:44px 32px"' : 'style="border:2px dashed var(--ctl);border-radius:16px;align-items:center;text-align:center;padding:44px 32px"'}>
       <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 30V10m0 0-8 8m8-8 8 8M8 33h24" fill="none" stroke="${demo ? "#878683" : "#3A4FD1"}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>

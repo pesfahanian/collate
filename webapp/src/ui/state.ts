@@ -45,6 +45,7 @@ export interface State {
   tlPerson: string; tlView: "chart" | "table"; tlZoom: "all" | "close"; tlOff: Record<string, boolean>; tlSel: string;
   qEditing: string; qDraft: string; copied: boolean;
   exFmt: "word" | "csv" | "questions"; exSec: { conflicts: boolean; timeline: boolean; index: boolean; notes: boolean }; exSaved: string;
+  noRead: string[];
   pageView: { page: string; quote: string } | null;
   allShown: boolean;
 }
@@ -54,7 +55,7 @@ export const S: State = {
   qedits: {}, qgreet: { open: "", close: "" }, reviewer: "", stopped: "", replay: false, reading: false, progress: null, abort: null, limit: "",
   tab: "conflicts", dialog: null, storeOn: true, storeWarn: "", notice: "", deleted: "", error: "", fatal: "", status: "",
   sel: "", srcSel: 0, mode: "image", zoom: 100, rot: {}, editing: false, draft: "", placed: { left: 0, right: 1 }, hist: [], summary: false, allShown: false,
-  tlPerson: "", tlView: "chart", tlZoom: "all", tlOff: {}, tlSel: "", pageView: null, exFmt: "word", exSec: { conflicts: true, timeline: true, index: true, notes: true }, exSaved: "", qEditing: "", qDraft: "", copied: false,
+  tlPerson: "", tlView: "chart", tlZoom: "all", tlOff: {}, tlSel: "", pageView: null, noRead: [], exFmt: "word", exSec: { conflicts: true, timeline: true, index: true, notes: true }, exSaved: "", qEditing: "", qDraft: "", copied: false,
 };
 
 export const manifest = (): ManifestDoc[] => S.folder?.manifest ?? [];

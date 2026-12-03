@@ -8,7 +8,7 @@ import { cacheGet, cachePut, sha256 } from "./cache";
 import type { CaseFolder, PageImage } from "./files";
 import { pagesFromAnswer } from "./parse";
 import { buildPrompt, PROMPT_VERSION, SYSTEM } from "./prompt";
-import { callModel, ModelUnavailable, QuotaExhausted, setWaitHook, zdrOn, ZDRUnavailable } from "./providers";
+import { callModel, ModelUnavailable, QuotaExhausted, ServiceDown, setWaitHook, zdrOn, ZDRUnavailable } from "./providers";
 
 export interface RunOptions {
   spec: string;
@@ -70,6 +70,7 @@ export async function runExtraction(folder: CaseFolder, o: RunOptions): Promise<
         if ((e as Error).name === "AbortError") { stopped = "Stopped by you. Pages read so far are kept."; break; }
         if (e instanceof ZDRUnavailable) { stopped = `Stopped (ZDR on): ${(e as Error).message}`; break; }
         if (e instanceof ModelUnavailable) { stopped = `Stopped: the model is unavailable or the key was rejected. ${(e as Error).message}`; break; }
+        if (e instanceof ServiceDown) { stopped = "Stopped: the reading service is not answering. What was read is kept. " + (e as Error).message.slice(0, 160); break; }
         if (e instanceof QuotaExhausted) { stopped = "Daily quota reached. What was read is kept; run again later to continue (answers are cached)."; break; }
         fails++;
         emit(`${file} ${pids[0]}: ${(e as Error).message.slice(0, 200)}`, "error", done + 1);

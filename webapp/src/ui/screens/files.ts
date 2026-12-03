@@ -55,18 +55,24 @@ export function filesHtml(): string {
   const at = S.progress?.at;
   const nConf = S.report?.conflicts.length ?? 0;
   const badPages = rows.filter((r) => r.status === "bad").reduce((n, r) => n + r.pages, 0);
+  const nRead = nDone;
   let head = "";
   if (S.reading) head = `<h1 class="h-display">Reading page ${Math.min(pagesDone + 1, total)} of ${total}</h1>
     <span class="mono small muted">${at ? `File ${at.fileIndex} of ${at.fileCount} · ${esc(at.file)} · page ${at.page} of ${at.filePages}` : "Starting"}</span>`;
+  else if (S.limit === "down" && S.extraction) head = `<h1 class="h-display">The reading service is not answering</h1>
+    <span>Reading stopped at page ${Math.min(pagesDone + 1, total)} of ${total}. Nothing is lost: the ${nRead} files already read are saved, with their conflicts.</span>`;
+  else if (S.limit === "quota" && S.extraction) head = `<h1 class="h-display">Reading limit reached</h1>
+    <span>The reading service’s limit was reached. ${nRead} of ${rows.length} files were read. You can review them now. Try reading the rest later.</span>`;
   else if (finished) head = `<h1 class="h-display">All ${f.manifest.length - nBadFiles} files read</h1><span class="muted">${total} pages.</span>`;
   else if (stopped) head = `<h1 class="h-display">Reading stopped at page ${pagesDone} of ${total}</h1>
     <span class="muted">${nDone} files are read and kept. ${nWait + nNow} files were not read. You can review what is done or read the rest later.</span>`;
   else head = `<h1 class="h-display">${f.manifest.length} files, ${total} pages</h1><span class="muted">Not read yet.</span>`;
-  const bar = S.reading || stopped ? `<span class="progress" aria-hidden="true"><span style="width:${total ? Math.round((pagesDone / total) * 100) : 0}%"></span></span>
+  const bar = S.reading || stopped || S.limit ? `<span class="progress" aria-hidden="true"><span style="width:${total ? Math.round((pagesDone / total) * 100) : 0}%"></span></span>
     <div class="foot small muted" style="gap:16px"><span>${nDone} done</span><span>${S.reading ? nNow : 0} reading</span><span>${nWait + (stopped ? nNow : 0)} ${stopped ? "not read" : "waiting"}</span><span>${nBad} could not be read</span>${nBad ? tip("pages", "About the page count", `${badPages} of the ${total} pages are in files that could not be read.`) : ""}</div>` : "";
   const reviewLabel = nConf ? `Review the ${nConf} conflicts${S.reading ? " found so far" : ""}` : "Open Conflicts (none found)";
-  const primary = S.reading ? "" : unread ? `<button class="btn primary big" data-action="read">Read the pages</button>` : stopped ? `<button class="btn primary big" data-action="read">Read the remaining ${nWait + nNow} files</button>` : "";
-  const review = S.extraction ? `<button class="${nConf && !primary ? "btn primary big" : "link"}" data-action="go" data-tab="conflicts">${reviewLabel}</button>` : "";
+  const primary = S.reading ? "" : unread ? `<button class="btn primary big" data-action="read">Read the pages</button>` : S.limit === "down" ? `<button class="btn primary big" data-action="read">Try again</button>` : S.limit === "quota" ? "" : stopped ? `<button class="btn primary big" data-action="read">Read the remaining ${nWait + nNow} files</button>` : "";
+  const reviewText = S.limit && S.extraction ? `Review the ${nRead} files` : reviewLabel;
+  const review = S.extraction ? `<button class="${(nConf || S.limit === "quota") && !primary ? "btn primary big" : S.limit ? "btn big" : "link"}" data-action="go" data-tab="conflicts">${reviewText}</button>` : "";
   const confirm = S.dialog === "stop" ? `<div role="alertdialog" aria-label="Stop reading?" class="card" style="border:2px solid var(--ctl)"><b>Stop reading?</b>
     <span>The ${nDone} files already read are kept, with their conflicts. The other files will not be read until you start again.</span>
     <div class="foot"><button class="btn" data-action="stop-now">Stop reading</button><button class="btn primary" data-action="keep-reading" id="keepbtn">Keep reading</button></div></div>` : "";
@@ -84,14 +90,8 @@ export function filesHtml(): string {
   return `<main class="page wide" style="flex-direction:row;gap:24px;align-items:flex-start"><section style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
     <div style="display:flex;flex-direction:column;gap:6px">${head}${S.replay ? `<span class="muted small">This is a stored reading of the sample case. No pages were sent anywhere.</span>` : ""}</div>${bar}
     <div class="foot">${primary}${review}${S.reading ? `<button class="btn" data-action="ask" data-dlg="stop">Stop reading</button>` : ""}</div>${confirm}
-    ${S.limit ? limitBox() : ""}
     ${tbl}
     <div class="foot small muted"><span>${esc(ageLine())}</span><button class="btn sm" data-action="ask" data-dlg="delete-all">Delete everything in this browser</button></div>
     ${AMBER}</section>${side}</main>`;
 }
 
-function limitBox(): string {
-  return S.limit === "quota"
-    ? `<div class="card err" role="alert"><div class="title-row">${SHAPE.err()}<b>The reading limit for this demo is reached</b></div><span>What was read is kept. Reading can continue when the limit is raised.</span></div>`
-    : `<div class="card err" role="alert"><div class="title-row">${SHAPE.err()}<b>The reading service is not answering</b></div><span>What was read is kept. Try again in a few minutes.</span></div>`;
-}

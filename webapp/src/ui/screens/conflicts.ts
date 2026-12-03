@@ -5,6 +5,8 @@ import { buildItems, ITEM_LABEL, type Item, type Src } from "../derive";
 import { AMBER, esc, markChip, markIcon, SHAPE, tip } from "../dom";
 import { conflictKey, REVIEW_LABEL, type Correction, type ReviewState } from "../review";
 import { S, unreadCount } from "../state";
+import { problems } from "./files";
+import { oneSource } from "./people";
 
 const DECISIONS: { k: ReviewState; key: string; label: string; help: string }[] = [
   { k: "real", key: "1", label: "Real conflict", help: "The documents truly differ. Ask the client." },
@@ -45,7 +47,8 @@ function noneHtml(items: Item[]): string {
     ${nUn ? `<div class="title-row">${SHAPE.unver()}<b>${nUn} value${nUn === 1 ? " is" : "s are"} unverified</b><span class="muted">Check ${nUn === 1 ? "it" : "them"} in the list.</span></div>` : ""}</div>` : "";
   return `<section aria-labelledby="none-title" class="card" style="max-width:680px;padding:40px 44px;gap:16px">
     ${nGap || nUn ? "" : SHAPE.conf(40)}<h1 class="h-display" id="none-title">No conflicts found</h1>
-    <p>Collate compared ${r.summary.facts} facts across ${f.manifest.length} files (${f.pages.length} pages) and found no values that disagree.</p>${extra}
+    <p>Collate compared ${r.summary.facts} facts across ${f.manifest.length} files (${f.pages.length} pages) and found no values that disagree.</p>
+    <div class="title-row" style="align-items:flex-start;gap:10px">${SHAPE.note(18)}<span>This does not mean every value is right. <b>${oneSource().length} values appear in only one document</b>, so there was nothing to compare them with.</span></div>${extra}
     <div class="amber" role="note">${SHAPE.note()}<span>Values not flagged are not guaranteed correct.</span></div>
     <div class="foot"><button class="btn primary big" data-action="go" data-tab="export">Export report</button><button class="btn big" data-action="go" data-tab="timeline">Open the timeline</button>
     <button class="btn big" data-action="go" data-tab="questions">Questions for the client</button><button class="btn big" data-action="go" data-tab="values">See values with one source</button></div></section>`;
@@ -127,7 +130,9 @@ export function conflictsHtml(): string {
   const allDone = items.length > 0 && items.every((i) => i.decision || i.unverified && false);
   const none = showNone(items);
   const mid = none ? noneHtml(items) : S.summary && allDone ? summaryHtml(items) : cur ? viewerHtml(cur) : "";
-  return `<div class="cf">${listHtml(items, cur)}<main class="cf-main">${mid}</main>${!none && cur && !(S.summary && allDone) ? detailHtml(cur) : none ? "" : cur ? detailHtml(cur) : ""}</div>`;
+  const nBad = problems().length;
+  const partial = nBad && !S.reading ? `<div class="band" role="status" style="width:100%">${SHAPE.warn()}<b>${nBad} file${nBad === 1 ? "" : "s"} could not be read.</b><span class="grow">The conflicts below come from the other ${(S.folder?.manifest.length ?? 0) - nBad} files.</span><button class="link" data-action="go" data-tab="files">See the ${nBad} file${nBad === 1 ? "" : "s"}</button></div>` : "";
+  return `<div style="flex:1;display:flex;flex-direction:column">${partial}<div class="cf" style="flex:1">${listHtml(items, cur)}<main class="cf-main">${mid}</main>${!none && cur && !(S.summary && allDone) ? detailHtml(cur) : none ? "" : cur ? detailHtml(cur) : ""}</div></div>`;
 }
 
 // ------------------------------------------------------------------ actions

@@ -12,6 +12,8 @@ export interface CallResult { text: string; usage: { in: number; out: number }; 
 export class QuotaExhausted extends Error {}
 /** Retired/unknown model (404), or the key is rejected (401/403): every later call would fail too, so the run stops. */
 export class ModelUnavailable extends Error {}
+/** The service did not answer after the retries (network down, or 5xx / rate limit that did not clear). */
+export class ServiceDown extends Error {}
 /** OpenRouter has no zero-data-retention endpoint for this model: stop. Never retried without zdr. */
 export class ZDRUnavailable extends ModelUnavailable {}
 
@@ -38,13 +40,14 @@ async function post(url: string, headers: Record<string, string>, body: unknown,
       r = await fetch(url, { method: "POST", headers, body: JSON.stringify(body), signal });
     } catch (e) {
       if ((e as Error).name === "AbortError") throw e;
-      if (k === tries - 1) throw new Error("Network error (a blocked request or CORS problem looks like this): " + String(e));
+      if (k === tries - 1) throw new ServiceDown("Network error (a blocked request or CORS problem looks like this): " + String(e));
       waitHook?.(`Network problem, retrying in ${Math.round(delay / 1000)}s…`);
       await sleep(delay, signal); delay = Math.min(delay * 2, 90000); continue;
     }
     if (r.status === 200) return r.json();
     const txt = (await r.text()).slice(0, 600);
     const low = txt.toLowerCase();
+    if (r.status === 402) throw new QuotaExhausted(txt);          // credit limit reached
     if ([429, 500, 502, 503].includes(r.status)) {
       if (low.includes("per day") || low.includes("daily") || low.includes("free-models-per-day") || low.replace(/ /g, "").includes("perday")) {
         throw new QuotaExhausted(txt);
@@ -53,7 +56,7 @@ async function post(url: string, headers: Record<string, string>, body: unknown,
       const wait = Math.min(Number.isFinite(ra) && ra > 0 ? ra * 1000 : delay, 120000);
       waitHook?.(`The service answered HTTP ${r.status} (busy or rate limit). Waiting ${Math.round(wait / 1000)}s, then retrying (attempt ${k + 2} of ${tries})…`);
       await sleep(wait, signal); delay = Math.min(delay * 2, 90000);
-      if (k === tries - 1) throw new Error(`HTTP ${r.status}: ${txt}`);
+      if (k === tries - 1) throw new ServiceDown(`HTTP ${r.status}: ${txt}`);
       continue;
     }
     if ([401, 403, 404].includes(r.status)) throw new ModelUnavailable(`HTTP ${r.status}: ${txt}`);
