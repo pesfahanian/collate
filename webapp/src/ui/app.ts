@@ -19,7 +19,7 @@ import { filesHtml } from "./screens/files";
 import { peopleHtml } from "./screens/people";
 import { questionsHtml, questionsAction, questionsChange } from "./screens/questions";
 import { DIALOGS, startHtml, storeBand } from "./screens/start";
-import { timelineHtml, timelineAction } from "./screens/timeline";
+import { timelineHtml, timelineAction, timelineChange } from "./screens/timeline";
 import { langsLine, S, unreadCount, type Tab } from "./state";
 
 let root: HTMLElement;
@@ -104,7 +104,7 @@ function render(): void {
     const el = [...root.querySelectorAll<HTMLElement>("[data-action],[id]")].find((x) => fid(x) === want);
     el?.focus({ preventScroll: true });
   }
-  const dlg = root.querySelector<HTMLElement>(".dlg-cancel"); if (dlg && S.dialog && S.dialog !== "stop") dlg.focus();
+  const dlg = root.querySelector<HTMLElement>(".dlg-cancel"); if (dlg && (S.pageView || (S.dialog && S.dialog !== "stop"))) dlg.focus();
 }
 
 function caseHtml(): string {
@@ -132,6 +132,14 @@ function caseHtml(): string {
 }
 
 function dialogHtml(): string {
+  if (S.pageView) {
+    const pg = S.folder?.pages.find((p) => p.id === S.pageView!.page);
+    const id = S.pageView.page, doc = S.folder?.manifest.find((d) => d.id === id.split("_p")[0]);
+    return `<div class="scrim" data-scrim><div class="dlg" style="width:760px;max-height:92vh" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+      <div class="title-row" style="justify-content:space-between"><h2 class="h-section mono" id="dlg-title" style="font-family:var(--mono);font-size:15px">${esc(doc?.file ?? id)} · page ${id.split("_p")[1]}</h2><button class="btn dlg-cancel" data-action="close-page">Close</button></div>
+      ${S.pageView.quote ? `<span class="small">Quote: <span class="mono">“${esc(S.pageView.quote)}”</span></span>` : ""}
+      <div class="well" style="max-height:70vh">${pg ? `<img src="${pg.url}" alt="${esc(doc?.file ?? id)}, page ${id.split("_p")[1]}" style="width:100%">` : `<span class="muted">Page image not available.</span>`}</div></div></div>`;
+  }
   if (!S.dialog || S.dialog === "stop") return "";
   const d = DIALOGS[S.dialog];
   return `<div class="scrim" data-scrim><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title" aria-describedby="dlg-text">
@@ -143,13 +151,14 @@ function dialogHtml(): string {
 // ------------------------------------------------------------------ events
 async function onClick(e: MouseEvent): Promise<void> {
   const el = e.target as HTMLElement;
-  if (el.hasAttribute("data-scrim") && S.dialog) { S.dialog = null; render(); return; }
+  if (el.hasAttribute("data-scrim") && (S.dialog || S.pageView)) { S.dialog = null; S.pageView = null; render(); return; }
   const t = el.closest<HTMLElement>("[data-action]");
   if (!t || t.hasAttribute("disabled") || t.getAttribute("aria-disabled") === "true") return;
   const a = t.dataset.action!;
   if (a === "go") go(t.dataset.tab as Tab);
   else if (a === "home") { S.screen = "start"; S.deleted = ""; render(); }
   else if (a === "ask") { S.dialog = t.dataset.dlg as typeof S.dialog; render(); }
+  else if (a === "close-page") { S.pageView = null; render(); }
   else if (a === "dialog-cancel") { S.dialog = null; render(); }
   else if (a === "dialog-export") { await exportDocx(); }
   else if (a === "dialog-confirm") await confirmDialog(t);
@@ -172,6 +181,7 @@ function onChange(e: Event): void {
   else if (t.id === "folder") { if (ALLOW_REAL_FILES) void takeFiles(Array.from(t.files ?? [])); }
   else if (t.id === "reviewer") { S.reviewer = t.value; void persist({ reviewer: t.value }); }
   else if (conflictsChange(t)) return;
+  else if (timelineChange(t)) return;
   else questionsChange(t);
 }
 
@@ -182,9 +192,10 @@ function onDrop(e: DragEvent): void {
 }
 
 function onKey(e: KeyboardEvent): void {
+  if (e.key === "Escape" && S.pageView) { S.pageView = null; render(); return; }
   if (e.key === "Escape" && S.dialog && S.dialog !== "stop") { S.dialog = null; render(); return; }
-  if (e.key === "Tab" && S.dialog && S.dialog !== "stop") { trapFocus(e); return; }
-  if (S.dialog || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === "Tab" && (S.pageView || (S.dialog && S.dialog !== "stop"))) { trapFocus(e); return; }
+  if (S.dialog || S.pageView || e.metaKey || e.ctrlKey || e.altKey) return;
   const tag = (e.target as HTMLElement).tagName;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
   if (S.tab === "conflicts" && S.screen === "case") conflictsKey(e);
