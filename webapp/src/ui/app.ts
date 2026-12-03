@@ -159,7 +159,7 @@ async function onClick(e: MouseEvent): Promise<void> {
   else if (a === "stop-now") { S.dialog = null; S.abort?.abort(); }
   else if (a === "keep-reading") { S.dialog = null; render(); }
   else if (a === "open-sample") await openSample();
-  else if (a === "pick") { /* the label opens the file chooser */ }
+  else if (a === "choose") { /* the label opens the file chooser */ }
   else if (await conflictsAction(t, e)) return;
   else if (await questionsAction(t)) return;
   else if (timelineAction(t)) return;
@@ -208,7 +208,7 @@ async function confirmDialog(btn: HTMLElement): Promise<void> {
   Object.assign(S, {
     folder: null, caseAt: null, name: "", extraction: null, report: null, reviews: {}, corrections: [], resolved: [], qedits: {}, qgreet: { open: "", close: "" },
     reviewer: "", stopped: "", replay: false, reading: false, progress: null, abort: null, limit: "", tab: "conflicts", screen: "start", dialog: null,
-    sel: "", srcSel: 0, undo: null, editing: false, fatal: "", notice: "", error: "", status: "", storeOn: store, storeWarn: store ? "" : "fail",
+    sel: "", srcSel: 0, hist: [], summary: false, editing: false, fatal: "", notice: "", error: "", status: "", storeOn: store, storeWarn: store ? "" : "fail",
     deleted: d === "reset" ? "The saved case was deleted. You can start a new one." : d === "close" ? "The case was deleted from this browser." : "Everything was deleted from this browser.",
   });
   render();

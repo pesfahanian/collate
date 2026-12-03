@@ -51,7 +51,7 @@ export function startHtml(): string {
       <p class="muted">${demo ? "This demo reads the sample case only." : "PDF, JPG and PNG. Scans and phone photos work."}</p>
       <div class="foot" style="justify-content:center">
         ${demo ? `<button class="btn primary big" data-action="open-sample">Use the sample case</button>`
-               : `<label class="btn primary big" tabindex="0" data-action="pick">Choose a folder<input id="folder" type="file" webkitdirectory multiple hidden></label>
+               : `<label class="btn primary big" tabindex="0" data-action="choose">Choose a folder<input id="folder" type="file" webkitdirectory multiple hidden></label>
                   <button class="btn big" data-action="open-sample">Use the sample case</button>`}
       </div><p class="muted small">The sample case is fictional.</p>${S.status ? `<p role="status" class="muted" id="filestatus">${esc(S.status)}</p>` : ""}
     </div>`);
