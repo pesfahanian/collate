@@ -7,28 +7,28 @@ const chipCls = (q: Q) => (q.kind === "dec" ? "dec" : q.kind === "unver" ? "unve
 const chipIcon = (q: Q) => (q.kind === "dec" ? markIcon("dec") : q.kind === "unver" ? markIcon("unver") : q.kind === "gap" ? SHAPE.gap() : q.kind === "overlap" ? SHAPE.overlap() : q.kind === "conflict" ? markIcon("conflict") : "");
 
 export function questionsHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
   const qs = questions();
   const inc = qs.filter((q) => q.include);
-  const card = (q: Q) => `<article class="card" style="${q.include ? "" : "background:var(--n75);box-shadow:none"}"><div class="foot" style="gap:12px"><span class="chip ${chipCls(q)}">${chipIcon(q)}${esc(q.chip)}</span>
+  const card = (q: Q) => `<article class="qitem${q.include ? "" : " off"}"><div class="foot" style="gap:4px 12px"><span class="chip ${chipCls(q)}">${chipIcon(q)}${esc(q.chip)}</span>
     ${q.sel ? `<button class="link" style="min-height:0" data-action="q-open" data-tab="${q.tab}" data-id="${esc(q.sel)}">${esc(q.topic)}</button>` : `<b>${esc(q.topic)}</b>`}
-    <span class="mono small muted">${q.cites.map(esc).join(" · ")}</span><span class="grow"></span>
-    <label class="title-row" style="gap:6px"><input type="checkbox" data-qkey="${esc(q.key)}" ${q.include ? "checked" : ""} style="width:18px;height:18px">Include</label></div>
+    <span class="mono muted" style="font-size:12px">${q.cites.map(esc).join(" · ")}</span><span class="grow"></span>
+    <label><input type="checkbox" data-qkey="${esc(q.key)}" ${q.include ? "checked" : ""}>Include</label></div>
     ${S.qEditing === q.key ? `<label class="lab" for="qw">Wording</label><textarea class="input" id="qw" rows="3">${esc(S.qDraft)}</textarea>
-      <div class="foot"><button class="btn primary" data-action="q-save">Save wording</button><button class="btn" data-action="q-cancel">Cancel</button></div>`
-    : `<p style="font:17px/26px var(--serif);${q.include ? "" : "color:var(--slate)"}">${esc(q.text)}</p>
-      <div class="foot small"><button class="link" data-action="q-edit" data-key="${esc(q.key)}">Edit wording</button>${q.edited ? `<span class="muted">Edited by you</span><button class="link" data-action="q-reset" data-key="${esc(q.key)}">Use original wording</button>` : ""}${q.note ? `<span class="muted">${esc(q.note)}</span>` : ""}</div>`}</article>`;
-  const empty = `<div class="card"><p>No questions yet. Questions appear when Collate finds conflicts, gaps or overlaps, or when you add your own.</p></div>`;
+      <div class="foot"><button class="btn primary sm" data-action="q-save">Save wording</button><button class="btn sm" data-action="q-cancel">Cancel</button></div>`
+    : `<p class="qtext">${esc(q.text)}</p>
+      <div class="foot small" style="gap:4px 12px"><button class="link small" style="font-size:13px" data-action="q-edit" data-key="${esc(q.key)}">Edit wording</button>${q.edited ? `<span class="muted">Edited by you</span><button class="link small" style="font-size:13px" data-action="q-reset" data-key="${esc(q.key)}">Use original wording</button>` : ""}${q.note ? `<span class="muted">${esc(q.note)}</span>` : ""}</div>`}</article>`;
+  const empty = `<div class="qitem"><p>No questions yet. Questions appear when Collate finds conflicts, gaps or overlaps, or when you add your own.</p></div>`;
   return `<div class="q"><main class="q-main"><div class="foot" style="justify-content:space-between"><div class="title-row"><h1 class="h-display">Questions for the client</h1>
     ${tip("intro", "About these questions", "Each question is a plain template filled with values from the pages. It names no law and gives no advice. You choose which to send and can change any wording.")}
-    ${qs.length ? `<span class="muted">${inc.length} of ${qs.length} included</span>` : ""}</div>
+    ${qs.length ? `<span class="muted small">${inc.length} of ${qs.length} included</span>` : ""}</div>
     <div class="foot"><button class="btn ${inc.length ? "primary" : ""}" data-action="q-copy" ${inc.length ? "" : "disabled"}>${inc.length ? (S.copied ? "Copied" : "Copy all as text") : "Copy all as text (no questions included)"}</button>
     ${qs.length ? `<button class="btn" data-action="go" data-tab="export">Export as Word</button>` : ""}</div></div>
     ${S.copied ? `<span role="status" class="small muted">${inc.length} question${inc.length === 1 ? "" : "s"} copied. Paste them into an email or letter.</span>` : ""}
-    ${qs.length ? qs.map(card).join("") : empty}
-    <div class="foot"><button class="link" data-action="q-add">Add a question</button></div>${S.qEditing.startsWith("custom:") && !qs.some((q) => q.key === S.qEditing) ? `<article class="card"><label class="lab" for="qw">Your question</label><textarea class="input" id="qw" rows="3">${esc(S.qDraft)}</textarea><div class="foot"><button class="btn primary" data-action="q-save">Save question</button><button class="btn" data-action="q-cancel">Cancel</button></div></article>` : ""}${AMBER}</main>
-    <aside class="q-side" aria-label="Letter preview"><div class="letter"><span class="eyebrow title-row">Preview · as the client will read it ${tip("preview", "About the letter", "Only the questions are written for you. The greeting and closing are plain templates you can change in Word.", true)}</span>
-    ${inc.length ? `<p>${esc(greeting())}</p><p>${esc(LETTER_INTRO)}</p><ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px">${inc.map((q) => `<li>${esc(q.text)}</li>`).join("")}</ol><p>Thank you.</p>` : `<p class="muted">Nothing to preview yet.</p>`}</div></aside></div>`;
+    <div class="qlist">${qs.length ? qs.map(card).join("") : empty}</div>
+    <div class="foot"><button class="link" data-action="q-add">Add a question</button></div>${S.qEditing.startsWith("custom:") && !qs.some((q) => q.key === S.qEditing) ? `<article class="qitem ruled"><label class="lab" for="qw">Your question</label><textarea class="input" id="qw" rows="3">${esc(S.qDraft)}</textarea><div class="foot"><button class="btn primary sm" data-action="q-save">Save question</button><button class="btn sm" data-action="q-cancel">Cancel</button></div></article>` : ""}${AMBER}</main>
+    <aside class="q-side" aria-label="Letter preview"><div class="letter"><span class="eyebrow title-row" style="gap:2px;padding-bottom:8px;border-bottom:1px solid var(--rule)">Preview · as the client will read it ${tip("preview", "About the letter", "Only the questions are written for you. The greeting and closing are plain templates you can change in Word.", true)}</span>
+    ${inc.length ? `<p>${esc(greeting())}</p><p>${esc(LETTER_INTRO)}</p><ol>${inc.map((q) => `<li>${esc(q.text)}</li>`).join("")}</ol><p>Thank you.</p>` : `<p class="muted">Nothing to preview yet.</p>`}</div></aside></div>`;
 }
 
 export async function questionsAction(t: HTMLElement): Promise<boolean> {
