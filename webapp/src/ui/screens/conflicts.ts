@@ -73,7 +73,7 @@ const STAT: Record<string, string> = { conflict: "Conflict", unver: "Unverified"
 function textHtml(s: Src): string {
   const facts = (S.extraction?.pages[s.page]?.facts ?? []) as Fact[];
   return `<div class="well text"><div class="eyebrow" style="padding:0 6px 6px">Facts read from this page</div>
-    ${facts.length ? facts.map((f) => `<div class="factline${f.value === s.value || f.quote === s.quote ? " hit" : ""}">${esc(f.attribute.replace(/_/g, " "))}: ${esc(f.value)}${f.start || f.end ? ` (${esc(f.start ?? "")} to ${esc(f.end ?? "")})` : ""}</div>`).join("") : `<span class="muted">No facts read from this page.</span>`}</div>`;
+    ${facts.length ? facts.map((f) => `<div class="factline${f.value === s.printed || f.quote === s.quote ? " hit" : ""}">${esc(f.attribute.replace(/_/g, " "))}: ${esc(f.value)}${f.start || f.end ? ` (${esc(f.start ?? "")} to ${esc(f.end ?? "")})` : ""}</div>`).join("") : `<span class="muted">No facts read from this page.</span>`}</div>`;
 }
 
 function editHtml(cur: Src): string {
@@ -93,13 +93,14 @@ function groupsHtml(it: Item): string {
     const idx = it.sources.map((_, i) => i).filter((i) => it.sources[i].cls === c);
     const first = it.sources[idx[0]];
     const n = idx.length;
-    const sub = n > 1 && first.mark === "conf" ? ` · Confirmed: same value in another document` : "";
+    const wordings = new Set(idx.map((i) => it.sources[i].printed.trim().toLowerCase()));
+    const sub = (n > 1 && first.mark === "conf" ? ` · Confirmed: same value in another document` : "") + (wordings.size > 1 ? ` · Written differently on the pages` : "");
     const rows = idx.map((i) => {
       const s = it.sources[i], on = i === sel;
       const stat = s.mark === "dec" ? s.note : STAT[s.mark] ?? "";
       return `<button class="doc-row${on ? " on" : ""}" data-action="src" data-i="${i}" aria-pressed="${on}" aria-label="Show ${esc(s.file)}, ${esc(s.typeLine)}">${markIcon(s.mark)}
         <span class="dn"><span class="mono">${esc(s.file)}</span><span class="small muted">${esc(s.typeLine)}${s.corrected ? " · " + esc(s.note) : ""}${s.mark === "unver" ? " · Check the page" : ""}</span></span>
-        <span class="dr">${on ? `<span class="shown">Showing</span>` : ""}${stat ? `<span class="st s-${s.mark}">${esc(stat)}</span>` : ""}</span></button>`;
+        <span class="dr"><span class="pv mono">${esc(s.printed)}</span>${on ? `<span class="shown">Showing</span>` : ""}${stat ? `<span class="st s-${s.mark}">${esc(stat)}</span>` : ""}</span></button>`;
     }).join("");
     return `<section class="grp" aria-label="Documents that say ${esc(first.value)}"><header class="gh"><span class="v">${segsHtml(first)}</span><span class="c">${markIcon(first.mark)}Found in ${n} document${n === 1 ? "" : "s"}${sub}</span></header>${rows}</section>`;
   }).join("");
@@ -189,8 +190,8 @@ function rawFact(page: string, c: Conflict, value: string): Fact | undefined {
 function startFix(): void {
   const { cur } = cache; if (!cur) return;
   const s = cur.sources[Math.min(S.srcSel, cur.sources.length - 1)];
-  const f = rawFact(s.page, cur.conflict, s.value);
-  S.draft = f ? (S.corrections.find((x) => x.page === s.page && x.attribute === cur.conflict.category)?.to ?? f.value) : s.value;
+  const f = rawFact(s.page, cur.conflict, s.origValue);
+  S.draft = f ? (S.corrections.find((x) => x.page === s.page && x.attribute === cur.conflict.category)?.to ?? f.value) : s.printed;
   S.editing = true; ctl.render();
   (document.getElementById("fa-fix") as HTMLInputElement | null)?.select();
 }
@@ -198,9 +199,9 @@ function startFix(): void {
 function saveFix(): void {
   const { cur } = cache; if (!cur) return;
   const s = cur.sources[Math.min(S.srcSel, cur.sources.length - 1)];
-  const f = rawFact(s.page, cur.conflict, s.value);
+  const f = rawFact(s.page, cur.conflict, s.origValue);
   const to = S.draft.trim();
-  if (!f || !to || to === s.value) { S.editing = false; ctl.render(); return; }
+  if (!f || !to || to === s.printed) { S.editing = false; ctl.render(); return; }
   const before = snap(`Corrected ${s.file} from ${s.origValue} to ${to}.`);
   const corr: Correction = { page: s.page, attribute: cur.conflict.category, subject: f.subject, from: f.value, to, quote: f.quote, at: Date.now() };
   const prev = S.report?.conflicts ?? [];

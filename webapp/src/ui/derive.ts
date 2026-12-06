@@ -1,4 +1,5 @@
 /** Everything the screens derive from the reading + corrections. Plain functions; the comparison itself stays in core/. */
+import { compareDates, nameRelation, normText, parseDate } from "../core/common";
 import type { BaseFact, Extraction } from "../core/types";
 import type { Correction } from "./review";
 
@@ -46,7 +47,7 @@ export const langOf = (pageId: string) => { const l = S.extraction?.pages[pageId
 const docOf = (pageId: string) => pageId.split("_p")[0];
 
 export interface Src {
-  file: string; page: string; pages: string[]; value: string; origValue: string; quote: string; typeLine: string; lang: string; pageOf: number;
+  file: string; page: string; pages: string[]; value: string; printed: string; origValue: string; quote: string; typeLine: string; lang: string; pageOf: number;
   mark: Mark; note: string; segs: { t: string; d: boolean }[]; corrected: boolean; cls: number; name: string;
 }
 export interface Item {
@@ -74,10 +75,19 @@ export function diffSegs(value: string, other: string | null): { t: string; d: b
   return [{ t: a.slice(0, i).join(""), d: false }, { t: mid, d: true }, { t: a.slice(a.length - j).join(""), d: false }].filter((x) => x.t);
 }
 
-function quoteFor(pageId: string, c: Conflict, value: string, ex: Extraction | null, fallback: string): string {
-  const facts = ex?.pages[pageId]?.facts ?? [];
-  const f = facts.find((x) => x.attribute === c.category && (x.value === value || x.quote.includes(value))) ?? facts.find((x) => x.attribute === c.category);
-  return f?.quote || fallback;
+const DATE_ATTRS = new Set(["date_of_birth", "marriage_date", "entry_date"]);
+function sameValue(attr: string, a: string, b: string, lang: string): boolean {
+  if (a === b) return true;
+  if (DATE_ATTRS.has(attr)) { const da = parseDate(a, lang), db = parseDate(b, lang); if (da && db) { const r = compareDates(da, db); return r === "same" || r === "compatible"; } }
+  if (attr === "full_name" || attr === "mother_name") return nameRelation(a, b) === "same";
+  return normText(a) === normText(b);
+}
+
+/** The fact this page itself printed for the conflict: the one that agrees with the group's value, so each document shows its own wording and quote. */
+function ownFact(pageId: string, c: Conflict, groupValue: string, ex: Extraction | null): { value: string; quote: string } | undefined {
+  const pg = ex?.pages[pageId]; if (!pg) return undefined;
+  const facts = pg.facts.filter((x) => x.attribute === c.category);
+  return facts.find((x) => sameValue(c.category, x.value, groupValue, pg.language || "en")) ?? facts[0];
 }
 
 /** The question for the client: plain template, names no law, always ends "Which is correct?". */
@@ -118,13 +128,15 @@ function buildItem(c: Conflict, ex: Extraction | null, corr: Corr | undefined, r
       const page = pages[0];
       const isFix = !!corr && corr.page === page;
       const value = isFix ? corr!.to : k.value;
+      const own = isFix ? undefined : ownFact(page, c, k.value, ex);
+      const printed = isFix ? corr!.to : own?.value ?? k.value;
       const sameDocs = docs.length > 1 && !isFix;
       const unsure = k.min_confidence < 0.6;
       const mark: Mark = unsure && !isFix ? "unver" : sameDocs || (resolved && !isFix) ? "conf" : resolved && isFix ? "conf" : "conflict";
       const dec = S.reviews[key]?.state;
       const m2: Mark = mark === "conflict" && dec ? "dec" : mark;
       sources.push({
-        file: fileOf(page), page, pages, value, origValue: isFix ? corr!.from : k.value, quote: isFix ? corr!.quote : quoteFor(page, c, k.value, ex, k.quote),
+        file: fileOf(page), page, pages, value, printed, origValue: isFix ? corr!.from : printed, quote: isFix ? corr!.quote : own?.quote || k.quote,
         typeLine: typeLine(page), lang: langOf(page), pageOf: S.folder?.pages.filter((p) => p.doc === d).length ?? 0,
         mark: m2, corrected: isFix, cls: ci, name: docName(page),
         note: isFix ? `Corrected by you. The app read ${corr!.from}.` : m2 === "unver" ? "Unverified. Check the page" : m2 === "conf" ? "Confirmed: same value in another document" : m2 === "dec" ? DEC_LABEL[dec!] : "Conflict",
