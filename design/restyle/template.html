@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Collate — {{title}}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Plex Mono";src:url(fonts/ibm-plex-mono-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"IBM Plex Sans";src:url(fonts/ibm-plex-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-600-normal.woff2);font-weight:600}
+:root{--bg:{{bg}};--paper:{{paper}};--ink:{{ink}};--slate:{{slate}};--rule:{{rule}};--acc:{{acc}};--acc2:{{acc2}};--accbg:{{accbg}};--sel:{{sel}};--desk:{{desk}};
+--brick:#A02B1E;--ochre:#8A5A00;--moss:#2D6A3E;--mono:"Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 {{ui}};font-feature-settings:"tnum" 1}
+button{font:inherit;color:inherit}
+.top{display:flex;align-items:center;height:48px;padding:0 20px;background:var(--paper);border-bottom:1px solid var(--rule);gap:22px}
+.brand{font-weight:600;letter-spacing:.02em;font-size:15px;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;border:2px solid var(--acc);border-radius:2px;display:inline-block;position:relative}
+.brand i:after{content:"";position:absolute;left:2px;right:2px;top:5px;height:2px;background:var(--acc)}
+.matter{color:var(--slate);padding-left:22px;border-left:1px solid var(--rule)}
+.nav{display:flex;gap:2px;margin-left:12px;height:100%}
+.nav a{display:flex;align-items:center;padding:0 12px;color:var(--slate);text-decoration:none;border-bottom:2px solid transparent;margin-top:2px}
+.nav a.on{color:var(--ink);border-color:var(--acc);font-weight:600}
+.nav .n{font-family:var(--mono);font-size:11px;margin-left:6px;color:var(--slate)}
+.sp{flex:1}
+.notice{font-size:12px;color:{{noteink}};background:{{note}};padding:4px 10px;border-radius:3px}
+.btn{border:1px solid var(--ink);background:var(--paper);border-radius:4px;height:32px;padding:0 14px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:focus-visible,a:focus-visible,.dec:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - 48px);min-height:660px}
+.ledger{background:var(--paper);border-right:1px solid var(--rule);display:flex;flex-direction:column;min-height:0}
+.lh{padding:14px 16px 10px;border-bottom:1px solid var(--rule)}
+.lh h2{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:600}
+.prog{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.prog b{font-family:var(--mono);font-size:22px;font-weight:500}.prog span{color:var(--slate)}
+.bar{height:3px;background:var(--rule);margin-top:8px;border-radius:2px}.bar i{display:block;height:100%;width:33%;background:var(--acc);border-radius:2px}
+.rows{overflow:auto;flex:1}
+.row{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:start;padding:10px 16px;border-bottom:1px solid var(--rule);cursor:pointer}
+.row.sel{background:var(--sel);box-shadow:inset 3px 0 0 var(--acc)}
+.row .t{font-weight:600}.row .s{color:var(--slate);font-size:12.5px;margin-top:1px}
+.row .p{font-family:var(--mono);font-size:11px;color:var(--slate);margin-top:3px}
+.mk{width:11px;height:11px;margin-top:5px;display:block}
+.m-c{background:var(--brick);transform:rotate(45deg) scale(.82)}
+.m-u{border:2px dotted var(--ochre);border-radius:50%}
+.m-d{background:var(--acc);border-radius:1px;transform:scale(.85)}
+.m-k{border-radius:50%;box-sizing:border-box;border:2px solid var(--moss);position:relative}
+.stat{font-size:11.5px;font-weight:600;white-space:nowrap}
+.stat.c{color:var(--brick)}.stat.u{color:var(--ochre)}.stat.d{color:var(--acc)}
+.keys{padding:10px 16px;border-top:1px solid var(--rule);color:var(--slate);font-size:12px;display:flex;gap:12px;flex-wrap:wrap}
+kbd{font-family:var(--mono);font-size:11px;border:1px solid #9aa39f;border-bottom-width:2px;border-radius:3px;padding:0 5px;background:var(--paper);color:var(--ink)}
+.main{padding:22px 28px 28px;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:28px;align-content:start}
+.crumb{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}
+.crumb h1{margin:0;font-size:22px;font-weight:{{head}};letter-spacing:-.01em}
+.crumb .pg{font-family:var(--mono);font-size:12px;color:var(--slate)}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:var(--paper);border-radius:6px}
+.side{padding:16px 18px}.side+.side{border-left:1px solid var(--rule)}
+.doc{font-size:12px;color:var(--slate);display:flex;justify-content:space-between}
+.doc b{color:var(--ink);font-weight:600}
+.val{font-family:var(--mono);font-size:26px;letter-spacing:.01em;margin:12px 0 10px;font-weight:500}
+.val em{font-style:normal;color:var(--brick);font-weight:500;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.q{font-family:var(--mono);font-size:12px;color:var(--slate);border-top:1px dashed var(--rule);padding-top:8px}
+.q q{color:var(--ink);quotes:"“" "”"}
+.cap{grid-column:1/-1;font-size:12px;color:var(--slate);margin-top:-14px}
+.found{grid-column:1/-1;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 18px}
+.found h3,.dechead{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}
+td,th{padding:7px 10px 7px 0;border-top:1px solid var(--rule);text-align:left;vertical-align:top}th{font-size:11.5px;color:var(--slate);font-weight:600;border-top:0}
+td.mono{font-family:var(--mono);font-size:12.5px}
+.decide{grid-column:1/-1;display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.dec{flex:1;min-width:150px;background:var(--paper);border:1px solid #8c9692;border-radius:5px;padding:10px 12px;display:flex;gap:10px;align-items:center;cursor:pointer;text-align:left}
+.dec span.t{font-weight:600}.dec small{display:block;color:var(--slate);font-weight:400;font-size:12px}
+.dec.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--accbg)}
+.note{grid-column:1/-1}
+.note textarea{width:100%;height:64px;border:1px solid #8c9692;border-radius:5px;padding:8px 10px;font:inherit;background:var(--paper);resize:vertical}
+.note label{display:block;font-size:12px;color:var(--slate);margin-bottom:4px}
+.viewer{position:sticky;top:0;align-self:start}
+.vh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:var(--slate)}
+.vh .tabs{display:flex;gap:0;border:1px solid var(--rule);border-radius:4px;overflow:hidden}
+.vh .tabs span{padding:3px 10px;background:var(--paper)}.vh .tabs .on{background:var(--ink);color:#fff}
+.desk{background:var(--desk);border-radius:6px;padding:18px;display:flex;justify-content:center}
+.page{width:100%;max-width:340px;aspect-ratio:8.5/11;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);padding:20px 22px;position:relative;font-family:var(--mono);font-size:8.5px;color:#3a3a3a;line-height:1.9;overflow:hidden}
+.page .h{font-size:10px;letter-spacing:.14em;text-align:center;margin-bottom:10px;color:#222}
+.page .ln{display:flex;justify-content:space-between;border-bottom:1px solid #ececec}
+.page .hit{background:rgba(160,43,30,.14);outline:1.5px solid var(--brick);outline-offset:1px;margin:3px -4px;padding:0 4px;color:#111}
+.page .photo{float:left;width:58px;height:72px;border:1px solid #ddd;margin:0 12px 8px 0;background:repeating-linear-gradient(45deg,#f3f3f3,#f3f3f3 4px,#eaeaea 4px,#eaeaea 8px)}
+.thumbs{display:flex;gap:8px;margin-top:10px;align-items:center;font-size:11.5px;color:var(--slate)}
+.thumbs i{width:26px;height:34px;background:#fff;border:1px solid var(--rule);display:block}.thumbs i.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
+.foot{grid-column:1/-1;color:var(--slate);font-size:12px;border-top:1px solid var(--rule);padding-top:10px}
+@media(max-width:1180px){.main{grid-template-columns:minmax(0,1fr)}.viewer{position:static}.notice{display:none}.wrap{grid-template-columns:260px 1fr}}
+{{extra}}
+</style></head><body>
+<header class="top">
+ <div class="brand"><i></i>Collate</div><div class="matter">Rivera Castillo</div>
+ <nav class="nav"><a class="on" href="#">Conflicts<span class="n">9</span></a><a href="#">Timeline</a><a href="#">Questions</a><a href="#">People</a><a href="#">Files</a></nav>
+ <div class="sp"></div>
+ <div class="notice">Values not flagged are not guaranteed correct.</div>
+ <button class="btn">Export</button>
+</header>
+<div class="wrap">
+ <aside class="ledger">
+  <div class="lh"><h2>Conflicts</h2><div class="prog"><b>3</b><span>of 9 reviewed</span></div><div class="bar"><i></i></div></div>
+  <div class="rows">
+   <div class="row"><i class="mk m-d"></i><div><div class="t">Date of birth</div><div class="s">Ananya R. Castillo</div></div><span class="stat d">Real</span></div>
+   <div class="row"><i class="mk m-d"></i><div><div class="t">Marriage date</div><div class="s">Ananya &amp; Marcus</div></div><span class="stat d">Explained</span></div>
+   <div class="row sel"><i class="mk m-c"></i><div><div class="t">Passport number</div><div class="s">Ananya R. Castillo</div><div class="p">PASSPORT p.2 · I-94 p.1</div></div><span class="stat c">Conflict</span></div>
+   <div class="row"><i class="mk m-c"></i><div><div class="t">Date of entry</div><div class="s">Ananya R. Castillo</div><div class="p">I-94 p.1 · I-485 p.3</div></div><span class="stat c">Conflict</span></div>
+   <div class="row"><i class="mk m-c"></i><div><div class="t">Address overlap</div><div class="s">412 Alder St · 90 Pine Ave</div><div class="p">LEASE p.1 · UTILITY p.2</div></div><span class="stat c">Conflict</span></div>
+   <div class="row"><i class="mk m-u"></i><div><div class="t">Birthplace</div><div class="s">Marcus Castillo</div><div class="p">Check the page</div></div><span class="stat u">Unverified</span></div>
+   <div class="row"><i class="mk m-c"></i><div><div class="t">Given name</div><div class="s">Elena / Helena</div></div><span class="stat c">Conflict</span></div>
+   <div class="row"><i class="mk m-c"></i><div><div class="t">Employment end</div><div class="s">Harbor Freight Co.</div></div><span class="stat c">Conflict</span></div>
+   <div class="row"><i class="mk m-c"></i><div><div class="t">Children listed</div><div class="s">I-485 vs birth record</div></div><span class="stat c">Conflict</span></div>
+  </div>
+  <div class="keys"><span><kbd>J</kbd> <kbd>K</kbd> move</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> decide</span><span><kbd>E</kbd> correct</span><span><kbd>U</kbd> undo</span></div>
+ </aside>
+ <main class="main">
+  <div class="crumb"><h1>Passport number</h1><span class="pg">3 of 9 · Ananya R. Castillo</span></div>
+  <div style="min-width:0;display:grid;gap:18px">
+   <div class="pair">
+    <div class="side"><div class="doc"><b>PASSPORT</b><span>page 2</span></div><div class="val">C0918<em>27</em>34</div><div class="q"><q>Passport No. C09182734</q></div></div>
+    <div class="side"><div class="doc"><b>I-94 record</b><span>page 1</span></div><div class="val">C0918<em>23</em>74</div><div class="q"><q>Passport number: C09182374</q></div></div>
+   </div>
+   <div class="found"><h3>Values found</h3>
+    <table><tr><th>Document</th><th>Page</th><th>Value as printed</th><th></th></tr>
+     <tr><td>PASSPORT</td><td class="mono">2</td><td class="mono">C09182734</td><td></td></tr>
+     <tr><td>I-94 record</td><td class="mono">1</td><td class="mono">C09182374</td><td></td></tr>
+     <tr><td>Visa application</td><td class="mono">4</td><td class="mono">C09182734</td><td style="color:var(--moss);font-weight:600">Same as PASSPORT</td></tr></table></div>
+   <div><div class="dechead">Your decision</div>
+    <div class="decide">
+     <button class="dec"><kbd>1</kbd><span class="t">Real conflict<small>The documents disagree</small></span></button>
+     <button class="dec"><kbd>2</kbd><span class="t">Explained<small>There is a reason</small></span></button>
+     <button class="dec"><kbd>3</kbd><span class="t">Reading error<small>The page was misread</small></span></button>
+    </div></div>
+   <div class="note"><label>Note, in your words</label><textarea placeholder="Optional"></textarea></div>
+  </div>
+  <div class="viewer">
+   <div class="vh"><span><b style="color:var(--ink)">I-94 record</b> · page 1</span><div class="tabs"><span class="on">Page</span><span>Text read</span></div></div>
+   <div class="desk"><div class="page"><div class="h">ARRIVAL / DEPARTURE RECORD</div><div class="photo"></div>
+    <div class="ln"><span>Family name</span><span>CASTILLO</span></div><div class="ln"><span>Given name</span><span>ANANYA R</span></div><div class="ln"><span>Birth date</span><span>04 MAR 1990</span></div><div class="ln"><span>Country</span><span>MEXICO</span></div>
+    <div class="ln hit"><span>Passport number</span><span>C09182374</span></div><div class="ln"><span>Class of admission</span><span>B2</span></div><div class="ln"><span>Admit until</span><span>09 SEP 2019</span></div><div class="ln"><span>Port</span><span>SAN YSIDRO</span></div></div></div>
+   <div class="thumbs"><span>Page</span><i class="on"></i><i></i><i></i><span>1 of 3</span></div>
+  </div>
+  <div class="foot">Compared 128 facts across 25 files. Page images are kept only in this browser.</div>
+ </main>
+</div></body></html>
