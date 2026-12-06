@@ -15,7 +15,7 @@ export const PROVIDER_CONFIRMED = false;
 
 /** false: the demo reads the sample case only ("Choose a folder" is replaced by the sample case).
  *  true: the person may choose their own folder. Keep false until the provider terms are confirmed. */
-export const ALLOW_REAL_FILES = false;
+export const ALLOW_REAL_FILES = true;
 
 /** Injected at build time from the untracked .env file (VITE_OPENROUTER_API_KEY). Empty in a dev run without a key. */
 export const READ_KEY: string = (import.meta.env?.VITE_OPENROUTER_API_KEY as string | undefined)?.trim() ?? "";

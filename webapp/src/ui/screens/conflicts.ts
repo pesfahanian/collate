@@ -2,7 +2,7 @@
 import type { Conflict, Fact } from "../../core/types";
 import { ctl } from "../ctl";
 import { buildItems, defaultSource, ITEM_LABEL, type Item, type Src } from "../derive";
-import { AMBER, esc, markChip, markIcon, SHAPE, tip } from "../dom";
+import { esc, markChip, markIcon, SHAPE, tip } from "../dom";
 import { conflictKey, REVIEW_LABEL, type Correction, type ReviewState } from "../review";
 import { S, unreadCount } from "../state";
 import { problems } from "./files";
@@ -36,7 +36,7 @@ function listHtml(items: Item[], cur: Item | null): string {
     <div class="cf-prog"><b>${nDone}</b><span>of ${nAll} reviewed</span></div>
     <span class="progress" aria-hidden="true"><span style="width:${nAll ? Math.round((nDone / nAll) * 100) : 0}%"></span></span></div>
     <div class="cf-items" data-scroll="list">${rows || `<p class="muted" style="padding:16px">No conflicts in the pages read so far.</p>`}</div>
-    <div class="cf-listfoot">${AMBER}${tip("flag", "About unflagged values", "Check anything that matters against the page.")}</div></aside>`;
+    </aside>`;
 }
 
 const showNone = (items: Item[]) => !S.sel && !items.some((i) => !i.unverified && !i.resolved);
@@ -143,14 +143,14 @@ function workHtml(items: Item[], it: Item): string {
 }
 
 export function conflictsHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
   const { items, cur } = model();
   const allDone = items.length > 0 && items.every((i) => i.decision || i.unverified && false);
   const none = showNone(items);
   const mid = none ? noneHtml(items) : S.summary && allDone ? summaryHtml(items) : cur ? workHtml(items, cur) : "";
   const nBad = problems().length;
   const partial = nBad && !S.reading ? `<div class="band" role="status" style="width:100%">${SHAPE.warn()}<b>${nBad} file${nBad === 1 ? "" : "s"} could not be read.</b><span class="grow">The conflicts below come from the other ${(S.folder?.manifest.length ?? 0) - nBad} files.</span><button class="link" style="min-height:28px;font-size:13px" data-action="go" data-tab="files">See the ${nBad} file${nBad === 1 ? "" : "s"}</button></div>` : "";
-  return `<div style="flex:1;display:flex;flex-direction:column">${partial}<div class="cf" style="flex:1"><div class="cf-listwrap">${listHtml(items, cur)}</div><main class="cf-main">${mid}</main></div></div>`;
+  return `<div style="flex:1 1 0;min-height:0;display:flex;flex-direction:column">${partial}<div class="cf" style="flex:1 1 0;min-height:0;overflow:hidden"><div class="cf-listwrap">${listHtml(items, cur)}</div><main class="cf-main">${mid}</main></div></div>`;
 }
 
 // ------------------------------------------------------------------ actions

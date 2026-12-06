@@ -5,7 +5,7 @@ import { buildDocx, buildQuestionsDocx } from "../../export/docx";
 import { buildValuesCsv, valueRows } from "../../export/valuescsv";
 import { ctl } from "../ctl";
 import { applyCorrections, buildItems } from "../derive";
-import { AMBER, esc, SHAPE, tip } from "../dom";
+import { esc, SHAPE, tip } from "../dom";
 import { greeting, LETTER_INTRO, questions } from "../qmodel";
 import { REVIEW_LABEL } from "../review";
 import { S, unreadCount } from "../state";
@@ -98,7 +98,7 @@ function preview(): string {
 }
 
 export function exportHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
   const nOpen = unreadCount();
   const label = { word: "Download Word report", csv: "Download values (.csv)", questions: "Download questions (.docx)" }[S.exFmt];
   const nq = questions().filter((q) => q.include).length;
@@ -112,7 +112,7 @@ export function exportHtml(): string {
       <input class="input" id="reviewer" value="${esc(S.reviewer)}" placeholder="Your name, as it should appear" autocomplete="off"></div>` : ""}
     ${nOpen && S.exFmt !== "questions" ? `<div class="notebox warn">${SHAPE.warn()}<span><b>${nOpen} conflict${nOpen === 1 ? " is" : "s are"} not decided yet.</b> ${nOpen === 1 ? "It" : "They"} will be listed as Not reviewed. <button class="link" style="min-height:0;display:inline" data-action="go" data-tab="conflicts">Review ${nOpen === 1 ? "it" : "them"} first</button></span></div>` : ""}
     <button class="btn primary big" data-action="ex-download" ${blocked ? "disabled" : ""}>${blocked ? "Download questions (no questions included)" : label}</button>
-    <span role="status" class="small muted">${S.exSaved ? `Saved ${esc(S.exSaved)} to your Downloads folder.` : ""}</span><div class="grow"></div>${AMBER}</aside>
+    <span role="status" class="small muted">${S.exSaved ? `Saved ${esc(S.exSaved)} to your Downloads folder.` : ""}</span><div class="grow"></div></aside>
     <main class="ex-main" aria-label="Preview"><div class="eyebrow">Preview · ${S.exFmt === "word" ? "Word report, first 3 pages" : S.exFmt === "csv" ? "values table" : "questions letter"}</div>${preview()}</main></div>`;
 }
 

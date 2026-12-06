@@ -1,4 +1,4 @@
-import { AMBER, esc, SHAPE, tip } from "../dom";
+import { esc, SHAPE, tip } from "../dom";
 import { langName, S } from "../state";
 import { ageLine } from "./start";
 
@@ -92,6 +92,6 @@ export function filesHtml(): string {
     <div class="foot">${primary}${review}${S.reading ? `<button class="btn" data-action="ask" data-dlg="stop">Stop reading</button>` : ""}</div>${confirm}
     ${tbl}
     <div class="foot small muted"><span>${esc(ageLine())}</span><button class="btn sm" data-action="ask" data-dlg="delete-all">Delete everything in this browser</button></div>
-    ${AMBER}</section>${side}</main>`;
+    </section>${side}</main>`;
 }
 

@@ -1,5 +1,5 @@
 import { ctl } from "../ctl";
-import { AMBER, esc, SHAPE, tip } from "../dom";
+import { esc, SHAPE, tip } from "../dom";
 import { S } from "../state";
 import { buildMarks, timelinePeople, type Facet, type TMark } from "../tlmodel";
 
@@ -78,18 +78,18 @@ function aside(m: TMark | undefined): string {
 }
 
 export function timelineHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
   const ms = model();
   const shown = ms.marks.filter((m) => !S.tlOff[m.facet]);
   const sel = ms.marks.find((m) => m.id === S.tlSel) ?? ms.marks.find((m) => m.status !== "ok" && m.status !== "one") ?? ms.marks[0];
-  if (!ms.marks.length) return `<main class="page"><div class="title-row"><h1 class="h-display">Timeline</h1></div><p class="muted">No dated residences, jobs, entries or marriages were read.</p>${AMBER}</main>`;
+  if (!ms.marks.length) return `<main class="page"><div class="title-row"><h1 class="h-display">Timeline</h1></div><p class="muted">No dated residences, jobs, entries or marriages were read.</p></main>`;
   const seg = (name: string, label: string, on: boolean, a: string) => `<button data-action="${a}" data-state="${name}" aria-pressed="${on}">${label}</button>`;
   return `<div class="tl"><main class="tl-main"><div class="foot" style="justify-content:space-between"><div class="title-row"><h1 class="h-display">Timeline for ${ms.people.length > 1 ? `<select class="input" id="tl-person" aria-label="Person" style="width:auto;font:600 20px var(--sans);height:36px">${ms.people.map((p) => `<option ${p === ms.person ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>` : esc(ms.person)}</h1>
     ${tip("intro", "About the timeline", "Built from the dates on the pages. Each mark shows its sources. Gaps are stretches with no address on record. Nothing is guessed.")}</div>
     <div class="foot"><span class="seg" role="group" aria-label="View">${seg("chart", "Timeline", S.tlView === "chart", "tl-view")}${seg("table", "Table", S.tlView === "table", "tl-view")}</span>
     ${ms.close ? `<span class="seg" role="group" aria-label="Zoom">${seg("all", `${ms.y0} to ${ms.y1 - 1}`, S.tlZoom === "all", "tl-zoom")}${seg("close", `${ms.y1 - 5} to ${ms.y1 - 1}`, S.tlZoom === "close", "tl-zoom")}</span>` : ""}</div></div>
     <div class="foot small facets" style="gap:6px 16px" role="group" aria-label="Facets shown"><span class="eyebrow">Show</span>${FACETS.map((f) => `<label><input type="checkbox" data-facet="${f}" ${S.tlOff[f] ? "" : "checked"}>${f}</label>`).join("")}</div>
-    ${S.tlView === "chart" ? chart(ms, shown) : table(shown)}${AMBER}</main>${aside(sel)}</div>`;
+    ${S.tlView === "chart" ? chart(ms, shown) : table(shown)}</main>${aside(sel)}</div>`;
 }
 
 export function timelineAction(t: HTMLElement): boolean {

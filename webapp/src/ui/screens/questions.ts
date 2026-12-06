@@ -1,6 +1,6 @@
 import { ctl } from "../ctl";
 import { buildItems, defaultSource } from "../derive";
-import { AMBER, esc, markIcon, SHAPE, tip } from "../dom";
+import { esc, markIcon, SHAPE, tip } from "../dom";
 import { greeting, letterText, LETTER_INTRO, questions, type Q } from "../qmodel";
 import { S } from "../state";
 
@@ -8,7 +8,7 @@ const chipCls = (q: Q) => (q.kind === "dec" ? "dec" : q.kind === "unver" ? "unve
 const chipIcon = (q: Q) => (q.kind === "dec" ? markIcon("dec") : q.kind === "unver" ? markIcon("unver") : q.kind === "gap" ? SHAPE.gap() : q.kind === "overlap" ? SHAPE.overlap() : q.kind === "conflict" ? markIcon("conflict") : "");
 
 export function questionsHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
   const qs = questions();
   const inc = qs.filter((q) => q.include);
   const card = (q: Q) => `<article class="qitem${q.include ? "" : " off"}"><div class="foot" style="gap:4px 12px"><span class="chip ${chipCls(q)}">${chipIcon(q)}${esc(q.chip)}</span>
@@ -27,7 +27,7 @@ export function questionsHtml(): string {
     ${qs.length ? `<button class="btn" data-action="go" data-tab="export">Export as Word</button>` : ""}</div></div>
     ${S.copied ? `<span role="status" class="small muted">${inc.length} question${inc.length === 1 ? "" : "s"} copied. Paste them into an email or letter.</span>` : ""}
     <div class="qlist">${qs.length ? qs.map(card).join("") : empty}</div>
-    <div class="foot"><button class="link" data-action="q-add">Add a question</button></div>${S.qEditing.startsWith("custom:") && !qs.some((q) => q.key === S.qEditing) ? `<article class="qitem ruled"><label class="lab" for="qw">Your question</label><textarea class="input" id="qw" rows="3">${esc(S.qDraft)}</textarea><div class="foot"><button class="btn primary sm" data-action="q-save">Save question</button><button class="btn sm" data-action="q-cancel">Cancel</button></div></article>` : ""}${AMBER}</main>
+    <div class="foot"><button class="link" data-action="q-add">Add a question</button></div>${S.qEditing.startsWith("custom:") && !qs.some((q) => q.key === S.qEditing) ? `<article class="qitem ruled"><label class="lab" for="qw">Your question</label><textarea class="input" id="qw" rows="3">${esc(S.qDraft)}</textarea><div class="foot"><button class="btn primary sm" data-action="q-save">Save question</button><button class="btn sm" data-action="q-cancel">Cancel</button></div></article>` : ""}</main>
     <aside class="q-side" aria-label="Letter preview"><div class="letter"><span class="eyebrow title-row" style="gap:2px;padding-bottom:8px;border-bottom:1px solid var(--rule)">Preview · as the client will read it ${tip("preview", "About the letter", "Only the questions are written for you. The greeting and closing are plain templates you can change in Word.", true)}</span>
     ${inc.length ? `<p>${esc(greeting())}</p><p>${esc(LETTER_INTRO)}</p><ol>${inc.map((q) => `<li>${esc(q.text)}</li>`).join("")}</ol><p>Thank you.</p>` : `<p class="muted">Nothing to preview yet.</p>`}</div></aside></div>`;
 }

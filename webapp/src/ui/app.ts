@@ -10,7 +10,7 @@ import { runExtraction } from "../extract/pipeline";
 import { acquireTabLock, deleteCase, EXPIRY_DAYS, loadCase, patchMeta, purgeExpired, saveCase, storageAvailable, wipeEverything, type CaseMeta } from "../store/casestore";
 import { ctl } from "./ctl";
 import { applyCorrections } from "./derive";
-import { esc, installTips, tip } from "./dom";
+import { AMBER, esc, installTips, tip } from "./dom";
 import { conflictsHtml, conflictsAction, conflictsChange } from "./screens/conflicts";
 import { exportHtml, exportAction, exportChange, runExport } from "./screens/exportscr";
 import { filesHtml } from "./screens/files";
@@ -127,7 +127,7 @@ function caseHtml(): string {
     <span class="small muted mono">${f.manifest.length} files · ${pages} pages${langs ? `</span><span class="small muted">${esc(langs)}` : ""}</span>
     ${finished ? `<button class="btn" data-action="go" data-tab="export" ${S.tab === "export" ? 'aria-current="page"' : ""}>Export</button>` : `<span class="btn" aria-disabled="true">Export after reading</span>`}
     <button class="btn" data-action="ask" data-dlg="close">Close case</button></header>
-    <nav class="tabs" aria-label="Case sections">${tabs.map(([k, l, n]) => `<button class="tab" data-action="go" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${l}${n ? ` <span class="n">${n}</span>` : ""}</button>`).join("")}</nav>
+    <nav class="tabs" aria-label="Case sections">${tabs.map(([k, l, n]) => `<button class="tab" data-action="go" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${l}${n ? ` <span class="n">${n}</span>` : ""}</button>`).join("")}<span class="grow"></span><span class="tabnote">${AMBER}${tip("flag", "About unflagged values", "Check anything that matters against the page.", true)}</span></nav>
     ${S.storeWarn === "fail" ? storeBand() : ""}${still}${screen}`;
 }
 
