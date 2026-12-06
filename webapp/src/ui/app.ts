@@ -10,7 +10,7 @@ import { runExtraction } from "../extract/pipeline";
 import { acquireTabLock, deleteCase, EXPIRY_DAYS, loadCase, patchMeta, purgeExpired, saveCase, storageAvailable, wipeEverything, type CaseMeta } from "../store/casestore";
 import { ctl } from "./ctl";
 import { applyCorrections } from "./derive";
-import { esc, installTips } from "./dom";
+import { esc, installTips, tip } from "./dom";
 import { conflictsHtml, conflictsKey, conflictsAction, conflictsChange } from "./screens/conflicts";
 import { exportHtml, exportAction, exportChange, runExport } from "./screens/exportscr";
 import { filesHtml } from "./screens/files";
@@ -18,7 +18,7 @@ import { peopleHtml, peopleAction, valuesHtml } from "./screens/people";
 import { questionsHtml, questionsAction, questionsChange } from "./screens/questions";
 import { DIALOGS, startHtml, storeBand } from "./screens/start";
 import { timelineHtml, timelineAction, timelineChange } from "./screens/timeline";
-import { langsLine, S, unreadCount, type Tab } from "./state";
+import { isSafari, langsLine, S, unreadCount, type Tab } from "./state";
 
 let root: HTMLElement;
 
@@ -123,11 +123,12 @@ function caseHtml(): string {
   return `<header class="hdr"><button class="brand" data-action="home" aria-label="${APP_NAME}, start page"><span class="brand-mk" aria-hidden="true"></span>${APP_NAME}</button><span class="sep" aria-hidden="true"></span>
     <input class="casename" id="casename" aria-label="Case name, from the folder name" value="${esc(S.name)}">
     ${f.sample ? `<span class="tag">Sample case, fictional</span>` : ""}<span class="grow"></span>
+    ${S.storeWarn === "maybe" || isSafari ? `<span class="small muted keep">Kept in this browser only</span>${tip("keep", "About saving this case", "This browser has not promised to keep the case. It can clear it if space runs low or you clear site data. Export your report before you close the page. Closing the case deletes it.", true)}` : ""}
     <span class="small muted mono">${f.manifest.length} files · ${pages} pages${langs ? `</span><span class="small muted">${esc(langs)}` : ""}</span>
     ${finished ? `<button class="btn" data-action="go" data-tab="export" ${S.tab === "export" ? 'aria-current="page"' : ""}>Export</button>` : `<span class="btn" aria-disabled="true">Export after reading</span>`}
     <button class="btn" data-action="ask" data-dlg="close">Close case</button></header>
     <nav class="tabs" aria-label="Case sections">${tabs.map(([k, l, n]) => `<button class="tab" data-action="go" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${l}${n ? ` <span class="n">${n}</span>` : ""}</button>`).join("")}</nav>
-    ${storeBand()}${still}${screen}`;
+    ${S.storeWarn === "fail" ? storeBand() : ""}${still}${screen}`;
 }
 
 function dialogHtml(): string {

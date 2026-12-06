@@ -38,7 +38,7 @@ export function startHtml(): string {
   else if (hasCase) body.push(`<section class="card" aria-label="Case in this browser">
     <div class="title-row" style="justify-content:space-between"><h2 class="h-title">${esc(S.name)}</h2><span class="chip ${read ? "conf" : "plain"}">${read ? SHAPE.conf() : `<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#5B616B" stroke-width="1.5"/></svg>`}${status}</span></div>
     <span class="muted mono small">${S.folder!.manifest.length} files · ${total} pages</span>
-    <p class="muted small">${esc(ageLine())}</p>
+    <p class="muted small">${esc(ageLine())}${S.storeWarn === "maybe" || isSafari ? " Kept in this browser only: export your report before you close the page." : ""}</p>
     ${isSafari ? `<p class="small">Export your report before you close this page.</p>` : ""}
     <div class="foot" style="padding-top:4px">${S.extraction ? `<button class="btn primary big" data-action="go" data-tab="${S.reading ? "files" : "conflicts"}">Continue</button>` : `<button class="btn primary big" data-action="read">Read the pages</button>`}
       ${isSafari && S.report ? `<button class="btn big" data-action="go" data-tab="export">Export report</button>` : ""}
@@ -67,7 +67,7 @@ export function startHtml(): string {
     <span>Each page is sent from your browser to an online service, <b>${esc(PROVIDER_NAME)}</b>, for reading, with routine storage switched off. A provider may keep flagged requests to check for misuse. Your decisions, notes and reports stay in this browser.</span>
     <span class="muted">Only use files you are allowed to send to an outside service. If unsure, use the sample case.</span></section>`);
   return `<header class="hdr" style="border-bottom-color:var(--ink)"><span class="brand" style="cursor:default"><span class="brand-mk" aria-hidden="true"></span>${APP_NAME}</span><span class="grow"></span><span class="mode ${demo ? "demo" : ""}">${demo ? "Demo: sample case only" : "Reads with an online service"}</span></header>
-    ${hasCase ? storeBand() : ""}
+    ${hasCase && S.storeWarn === "fail" ? storeBand() : ""}
     <main class="page narrow"><div><div class="title-row"><h1 class="h-display">Check a client folder</h1>${tip("how", `How ${APP_NAME} works`, "It reads every page, including Spanish and phone photos. Each value keeps its quote and page. Code compares. Plain rules find values that differ, gaps in dates and overlaps. No guessing. You decide. " + APP_NAME + " gives no legal advice and writes no citations.")}</div>
     <p class="lede" style="margin-top:4px">Each value is shown with its exact words and page. You decide where documents disagree.</p></div>
     ${body.join("")}
