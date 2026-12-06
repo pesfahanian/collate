@@ -3,19 +3,21 @@ export const esc = (s: unknown) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
 
 const svg = (inner: string, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 14 14" aria-hidden="true" focusable="false">${inner}</svg>`;
 export const SHAPE = {
-  conflict: (s = 14) => svg(`<path d="M7 1 13 7 7 13 1 7Z" fill="#9B2C1F"/>`, s),
-  unver: (s = 14) => svg(`<circle cx="7" cy="7" r="5.5" fill="none" stroke="#7A4F00" stroke-width="1.8" stroke-dasharray="1.6 2.2" stroke-linecap="round"/>`, s),
-  conf: (s = 14) => svg(`<circle cx="7" cy="7" r="6" fill="#285E36"/><path d="m4 7.2 2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`, s),
-  dec: (s = 14) => svg(`<rect x="2" y="2" width="10" height="10" rx="1.5" fill="#3245AC"/>`, s),
-  gap: (s = 14) => svg(`<rect x="1.5" y="1.5" width="11" height="11" fill="none" stroke="#4F5359" stroke-width="1.2"/><path d="M3 11 11 3M3 7l4-4M7 11l4-4" stroke="#4F5359" stroke-width="1.2"/>`, s),
-  overlap: (s = 14) => svg(`<rect x="1.5" y="3" width="11" height="8" rx="1.5" fill="none" stroke="#9B2C1F" stroke-width="1.8"/>`, s),
-  disputed: (s = 14) => svg(`<rect x="1.5" y="3" width="11" height="8" rx="1.5" fill="none" stroke="#9B2C1F" stroke-width="1.6" stroke-dasharray="3 2"/>`, s),
-  event: (s = 14) => svg(`<path d="M7 1.5 13 12H1Z" fill="#1F1E1C"/>`, s),
-  warn: (s = 16) => svg(`<path d="M7 1.2 13.2 12.4H.8Z" fill="none" stroke="#7A4F00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5.4v3.2" stroke="#7A4F00" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="10.4" r=".9" fill="#7A4F00"/>`, s),
-  err: (s = 16) => svg(`<circle cx="7" cy="7" r="6" fill="none" stroke="#9B2C1F" stroke-width="1.6"/><path d="M7 3.8v4" stroke="#9B2C1F" stroke-width="1.7" stroke-linecap="round"/><circle cx="7" cy="10.3" r=".95" fill="#9B2C1F"/>`, s),
-  note: (s = 16) => svg(`<circle cx="7" cy="7" r="6" fill="none" stroke="#7A4F00" stroke-width="1.5"/><path d="M7 6.2v4" stroke="#7A4F00" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="3.9" r=".95" fill="#7A4F00"/>`, s),
-  file: (s = 16) => svg(`<path d="M3 1.5h5.5L11.5 4.5v8h-8.5Z" fill="none" stroke="#4F5359" stroke-width="1.3" stroke-linejoin="round"/>`, s),
+  conflict: (s = 14) => svg(`<path d="M7 1 13 7 7 13 1 7Z" fill="#B42318"/>`, s),
+  unver: (s = 14) => svg(`<circle cx="7" cy="7" r="5.5" fill="none" stroke="#8A5A00" stroke-width="1.8" stroke-dasharray="1.6 2.2" stroke-linecap="round"/>`, s),
+  conf: (s = 14) => svg(`<circle cx="7" cy="7" r="6" fill="#1E6B3A"/><path d="m4 7.2 2 2 4-4.4" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`, s),
+  dec: (s = 14) => svg(`<rect x="2" y="2" width="10" height="10" rx="1.5" fill="#33415C"/>`, s),
+  gap: (s = 14) => svg(`<rect x="1.5" y="1.5" width="11" height="11" fill="none" stroke="#5B616B" stroke-width="1.2"/><path d="M3 11 11 3M3 7l4-4M7 11l4-4" stroke="#5B616B" stroke-width="1.2"/>`, s),
+  overlap: (s = 14) => svg(`<rect x="1.5" y="3" width="11" height="8" rx="1.5" fill="none" stroke="#B42318" stroke-width="1.8"/>`, s),
+  disputed: (s = 14) => svg(`<rect x="1.5" y="3" width="11" height="8" rx="1.5" fill="none" stroke="#B42318" stroke-width="1.6" stroke-dasharray="3 2"/>`, s),
+  event: (s = 14) => svg(`<path d="M7 1.5 13 12H1Z" fill="#16181D"/>`, s),
+  warn: (s = 16) => svg(`<path d="M7 1.2 13.2 12.4H.8Z" fill="none" stroke="#8A5A00" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 5.4v3.2" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="10.4" r=".9" fill="#8A5A00"/>`, s),
+  err: (s = 16) => svg(`<circle cx="7" cy="7" r="6" fill="none" stroke="#8A5A00" stroke-width="1.6"/><path d="M7 3.8v4" stroke="#8A5A00" stroke-width="1.7" stroke-linecap="round"/><circle cx="7" cy="10.3" r=".95" fill="#8A5A00"/>`, s),
+  note: (s = 16) => svg(`<circle cx="7" cy="7" r="6" fill="none" stroke="#8A5A00" stroke-width="1.5"/><path d="M7 6.2v4" stroke="#8A5A00" stroke-width="1.6" stroke-linecap="round"/><circle cx="7" cy="3.9" r=".95" fill="#8A5A00"/>`, s),
+  file: (s = 16) => svg(`<path d="M3 1.5h5.5L11.5 4.5v8h-8.5Z" fill="none" stroke="#5B616B" stroke-width="1.3" stroke-linejoin="round"/>`, s),
   done: (s = 16) => SHAPE.conf(s),
+  rotL: (s = 16) => svg(`<path d="M3.2 6.2A4.6 4.6 0 1 1 4 10.4" fill="none" stroke="#16181D" stroke-width="1.3" stroke-linecap="round"/><path d="M1.6 3.6 3.2 6.4 6 4.8" fill="none" stroke="#16181D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`, s),
+  rotR: (s = 16) => svg(`<path d="M10.8 6.2A4.6 4.6 0 1 0 10 10.4" fill="none" stroke="#16181D" stroke-width="1.3" stroke-linecap="round"/><path d="M12.4 3.6 10.8 6.4 8 4.8" fill="none" stroke="#16181D" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`, s),
 };
 export type Mark = "conflict" | "unver" | "conf" | "dec";
 export const markChip = (m: Mark, label: string) => `<span class="chip ${m}">${SHAPE[m]()}${esc(label)}</span>`;
