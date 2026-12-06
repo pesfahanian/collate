@@ -31,12 +31,12 @@ function listHtml(items: Item[], cur: Item | null): string {
     <span class="li-mk">${markIcon(it.mark)}</span><span class="li-body"><span class="li-t">${esc(it.title)}</span><span class="li-s">${esc(it.sub)}</span><span class="li-p">${it.nDocs} doc${it.nDocs === 1 ? "" : "s"}</span></span>
     <span class="li-stat s-${it.mark}">${esc(it.chip)}</span></button>`).join("");
   return `<aside class="cf-list" aria-label="Conflicts list"><div class="cf-listhead"><div class="title-row" style="justify-content:space-between">
-    <h2 class="eyebrow">Conflicts</h2>${tip("keys", "Keyboard shortcuts", "Keyboard J and K: next and previous conflict. 1, 2, 3: decide. E: correct a reading. U: undo.", true)}</div>
+    <h2 class="eyebrow">Conflicts</h2>${tip("keys", "Keyboard shortcuts", "Keyboard J and K: next and previous conflict. 1, 2, 3: decide. E: correct a reading. U: undo.")}</div>
     <div class="cf-prog"><b>${nDone}</b><span>of ${nAll} reviewed</span></div>
     <span class="progress" aria-hidden="true"><span style="width:${nAll ? Math.round((nDone / nAll) * 100) : 0}%"></span></span></div>
     <div class="cf-items" data-scroll="list">${rows || `<p class="muted" style="padding:16px">No conflicts in the pages read so far.</p>`}</div>
     <div class="cf-keys" aria-hidden="true"><span><kbd>J</kbd> <kbd>K</kbd> move</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> decide</span><span><kbd>E</kbd> correct</span><span><kbd>U</kbd> undo</span></div>
-    <div class="cf-listfoot">${AMBER}${tip("flag", "About unflagged values", "Check anything that matters against the page.", true)}</div></aside>`;
+    <div class="cf-listfoot">${AMBER}${tip("flag", "About unflagged values", "Check anything that matters against the page.")}</div></aside>`;
 }
 
 const showNone = (items: Item[]) => !S.sel && !items.some((i) => !i.unverified && !i.resolved);
