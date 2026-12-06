@@ -118,12 +118,12 @@ function caseHtml(): string {
   const langs = langsLine();
   const screen = S.tab === "conflicts" ? conflictsHtml() : S.tab === "timeline" ? timelineHtml() : S.tab === "questions" ? questionsHtml()
     : S.tab === "people" ? peopleHtml() : S.tab === "values" ? valuesHtml() : S.tab === "export" ? exportHtml() : S.tab === "files" ? filesHtml() : conflictsHtml();
-  const still = S.reading && S.tab !== "files" && S.progress?.at ? (() => { const a = S.progress!.at!; return `<div class="band ok" role="status"><b>Still reading</b><span class="mono small">File ${a.fileIndex} of ${a.fileCount} · ${esc(a.file)} · page ${a.page} of ${a.filePages}</span>
-    <span class="grow small muted">Conflicts from finished files are ready. New ones will be added to the list.</span><button class="link" data-action="go" data-tab="files">See progress</button></div>`; })() : "";
-  return `<header class="hdr"><button class="brand link" style="text-decoration:none;color:inherit;font:600 20px/24px var(--serif)" data-action="home" aria-label="${APP_NAME}, start page">${APP_NAME}</button><span class="sep" aria-hidden="true"></span>
+  const still = S.reading && S.tab !== "files" && S.progress?.at ? (() => { const a = S.progress!.at!; return `<div class="band ok" role="status"><b>Still reading</b><span class="mono small muted">File ${a.fileIndex} of ${a.fileCount} · ${esc(a.file)} · page ${a.page} of ${a.filePages}</span>
+    <span class="grow">Conflicts from finished files are ready. New ones will be added to the list.</span><button class="link small" style="min-height:28px;font-size:13px" data-action="go" data-tab="files">See progress</button></div>`; })() : "";
+  return `<header class="hdr"><button class="brand" data-action="home" aria-label="${APP_NAME}, start page"><span class="brand-mk" aria-hidden="true"></span>${APP_NAME}</button><span class="sep" aria-hidden="true"></span>
     <input class="casename" id="casename" aria-label="Case name, from the folder name" value="${esc(S.name)}">
     ${f.sample ? `<span class="tag">Sample case, fictional</span>` : ""}<span class="grow"></span>
-    <span class="small muted">${f.manifest.length} files · ${pages} pages${langs ? " · " + esc(langs) : ""}</span>
+    <span class="small muted mono">${f.manifest.length} files · ${pages} pages${langs ? `</span><span class="small muted">${esc(langs)}` : ""}</span>
     ${finished ? `<button class="btn" data-action="go" data-tab="export" ${S.tab === "export" ? 'aria-current="page"' : ""}>Export</button>` : `<span class="btn" aria-disabled="true">Export after reading</span>`}
     <button class="btn" data-action="ask" data-dlg="close">Close case</button></header>
     <nav class="tabs" aria-label="Case sections">${tabs.map(([k, l, n]) => `<button class="tab" data-action="go" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${l}${n ? ` <span class="n">${n}</span>` : ""}</button>`).join("")}</nav>
@@ -135,8 +135,8 @@ function dialogHtml(): string {
     const pg = S.folder?.pages.find((p) => p.id === S.pageView!.page);
     const id = S.pageView.page, doc = S.folder?.manifest.find((d) => d.id === id.split("_p")[0]);
     return `<div class="scrim" data-scrim><div class="dlg" style="width:760px;max-height:92vh" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
-      <div class="title-row" style="justify-content:space-between"><h2 class="h-section mono" id="dlg-title" style="font-family:var(--mono);font-size:15px">${esc(doc?.file ?? id)} · page ${id.split("_p")[1]}</h2><button class="btn dlg-cancel" data-action="close-page">Close</button></div>
-      ${S.pageView.quote ? `<span class="small">Quote: <span class="mono">“${esc(S.pageView.quote)}”</span></span>` : ""}
+      <div class="dlg-head"><h2 class="h-section" id="dlg-title"><span class="mono" style="font-weight:500">${esc(doc?.file ?? id)}</span> <span class="muted" style="font-weight:400">· page <span class="mono">${id.split("_p")[1]}</span></span></h2><button class="btn sm dlg-cancel" data-action="close-page">Close</button></div>
+      ${S.pageView.quote ? `<div class="quote" style="border-top:0;padding-top:0">Quote: <q>${esc(S.pageView.quote)}</q></div>` : ""}
       <div class="well" style="max-height:70vh">${pg ? `<img src="${pg.url}" alt="${esc(doc?.file ?? id)}, page ${id.split("_p")[1]}" style="width:100%">` : `<span class="muted">Page image not available.</span>`}</div></div></div>`;
   }
   if (!S.dialog || S.dialog === "stop") return "";
