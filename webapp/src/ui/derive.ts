@@ -128,7 +128,7 @@ function buildItem(c: Conflict, ex: Extraction | null, corr: Corr | undefined, r
         typeLine: typeLine(page), lang: langOf(page), pageOf: S.folder?.pages.filter((p) => p.doc === d).length ?? 0,
         mark: m2, corrected: isFix, cls: ci, name: docName(page),
         note: isFix ? `Corrected by you. The app read ${corr!.from}.` : m2 === "unver" ? "Unverified. Check the page" : m2 === "conf" ? "Confirmed: same value in another document" : m2 === "dec" ? DEC_LABEL[dec!] : "Conflict",
-        segs: resolved ? [{ t: value, d: false }] : diffSegs(k.value, otherCls?.value ?? null),
+        segs: resolved || m2 === "conf" ? [{ t: value, d: false }] : diffSegs(k.value, otherCls?.value ?? null),
       });
     }
   });
@@ -142,6 +142,13 @@ function buildItem(c: Conflict, ex: Extraction | null, corr: Corr | undefined, r
     nDocs: sources.length, mark, chip, sources, question: clientQuestion(c, pieces),
     fixNote: resolved && corr ? `You corrected the reading of ${fileOf(corr.page)}. The values now match.` : "", conflict: c, resolved, decision, unverified, correction: corr,
   };
+}
+
+/** Which two sources to show first: the first one, and the first one from a different value group, so the pair actually differs. */
+export function defaultPair(it: Item | undefined): { left: number; right: number } {
+  if (!it || it.sources.length < 2) return { left: 0, right: 1 };
+  const right = it.sources.findIndex((x) => x.cls !== it.sources[0].cls);
+  return { left: 0, right: right > 0 ? right : 1 };
 }
 
 /** The conflicts list: what the comparison finds now, plus conflicts that disappeared because the lawyer corrected a reading. */

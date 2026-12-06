@@ -1,4 +1,5 @@
 import { ctl } from "../ctl";
+import { buildItems, defaultPair } from "../derive";
 import { AMBER, esc, markIcon, SHAPE, tip } from "../dom";
 import { greeting, letterText, LETTER_INTRO, questions, type Q } from "../qmodel";
 import { S } from "../state";
@@ -46,7 +47,7 @@ export async function questionsAction(t: HTMLElement): Promise<boolean> {
     try { await navigator.clipboard.writeText(letterText(questions())); S.copied = true; } catch { S.copied = false; }
     ctl.render();
   }
-  else if (a === "q-open") { if (t.dataset.tab === "conflicts") { S.sel = t.dataset.id!; S.srcSel = 0; S.placed = { left: 0, right: 1 }; S.summary = false; } else S.tlSel = t.dataset.id!; ctl.go(t.dataset.tab as "conflicts" | "timeline"); }
+  else if (a === "q-open") { if (t.dataset.tab === "conflicts") { S.sel = t.dataset.id!; S.srcSel = 0; S.placed = defaultPair(buildItems().find((i) => i.key === t.dataset.id)); S.summary = false; } else S.tlSel = t.dataset.id!; ctl.go(t.dataset.tab as "conflicts" | "timeline"); }
   else return false;
   return true;
 }

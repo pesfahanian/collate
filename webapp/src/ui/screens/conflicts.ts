@@ -1,7 +1,7 @@
 /** Conflicts: ledger list on the left; the value pair, values found, decision and the two pages on the right. */
 import type { Conflict, Fact } from "../../core/types";
 import { ctl } from "../ctl";
-import { buildItems, ITEM_LABEL, type Item, type Src } from "../derive";
+import { buildItems, defaultPair, ITEM_LABEL, type Item, type Src } from "../derive";
 import { AMBER, esc, markChip, markIcon, SHAPE, tip } from "../dom";
 import { conflictKey, REVIEW_LABEL, type Correction, type ReviewState } from "../review";
 import { S, unreadCount } from "../state";
@@ -18,6 +18,7 @@ let cache: { items: Item[]; cur: Item | null } = { items: [], cur: null };
 function model(): { items: Item[]; cur: Item | null } {
   const items = buildItems();
   const cur = items.find((i) => i.key === S.sel) ?? items.find((i) => !i.decision && !i.resolved) ?? items[0] ?? null;
+  if (cur && S.sel !== cur.key) { S.sel = cur.key; S.srcSel = 0; S.placed = defaultPair(cur); }
   cache = { items, cur };
   return cache;
 }
@@ -155,7 +156,7 @@ export function conflictsHtml(): string {
 const snap = (label: string) => ({ label, reviews: JSON.parse(JSON.stringify(S.reviews)), corrections: [...S.corrections], resolved: [...S.resolved] });
 const saveAll = () => ctl.persist({ reviews: S.reviews, corrections: S.corrections, resolved: S.resolved });
 
-function select(key: string): void { S.sel = key; S.srcSel = 0; S.placed = { left: 0, right: 1 }; S.rot = {}; S.editing = false; S.summary = false; }
+function select(key: string): void { S.sel = key; S.srcSel = 0; S.placed = defaultPair(cache.items.find((i) => i.key === key)); S.rot = {}; S.editing = false; S.summary = false; }
 
 function decide(k: ReviewState): void {
   const { cur, items } = cache; if (!cur || cur.decision === k) return;
