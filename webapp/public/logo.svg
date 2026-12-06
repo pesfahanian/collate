@@ -1,0 +1,6 @@
+<!-- PLACEHOLDER LOGO. Replace this file (keep the name logo.svg) with the real mark; it is used in the header and as the tab icon. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect x="4" y="8" width="16" height="20" rx="2" fill="#fff" stroke="#16181D" stroke-width="2.4"/>
+  <rect x="12" y="3" width="16" height="20" rx="2" fill="#fff" stroke="#16181D" stroke-width="2.4"/>
+  <path d="M16 10h8M16 15h8M16 19h5" stroke="#16181D" stroke-width="2" stroke-linecap="round"/>
+</svg>

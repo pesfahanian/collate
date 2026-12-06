@@ -36,8 +36,9 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--ink); margin: 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
 .hdr { background: var(--paper); border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 16px; padding: 0 20px; min-height: 48px; }
 .brand { display: inline-flex; align-items: center; gap: 8px; font: 600 15px/1 var(--sans); letter-spacing: .02em; color: var(--ink); background: none; border: 0; padding: 4px 2px; cursor: pointer; text-decoration: none; }
-.brand-mk { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 2px; display: inline-block; position: relative; flex: none; }
-.brand-mk::after { content: ""; position: absolute; left: 2px; right: 2px; top: 4px; height: 2px; background: var(--ink); }
+.brand-mk { width: 22px; height: 22px; display: block; flex: none; }
+.brand.lg { font-size: 18px; gap: 10px; }
+.brand.lg .brand-mk { width: 28px; height: 28px; }
 .hdr .sep { width: 1px; height: 22px; background: var(--rule); }
 .hdr .casename { width: 260px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid transparent; border-radius: 2px; background: transparent; color: var(--slate); }
 .hdr .casename:hover { border-color: var(--ctl); } .hdr .casename:focus { border-color: var(--ctl); background: var(--paper); color: var(--ink); }
@@ -317,3 +318,12 @@ select.input { padding-right: 4px; }
 .kv > * { padding: 4px 0; border-bottom: 1px solid var(--rule); }
 .kv b { font-family: var(--mono); font-weight: 500; text-align: right; padding-left: 24px; }
 @media (max-width: 1180px) { .q-side { flex: 1 1 100%; padding: 0 28px 28px; } .ex-side { flex: 1 1 100%; border-right: 0; border-bottom: 1px solid var(--rule); } .ex-side > .btn.primary { align-self: flex-start; } }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; }
+.steps li { border-top: 1px solid var(--ink); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; line-height: 1.45; }
+.steps .n { font: 500 12px/1 var(--mono); color: var(--slate); }
+.steps b { font-weight: 600; }
+.eg { font-size: 13px; color: var(--slate); max-width: 640px; }
+.eg .mono { color: var(--ink); }
+.privacy { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--slate); }
+@media (max-width: 720px) { .steps { grid-template-columns: 1fr; gap: 12px; } }

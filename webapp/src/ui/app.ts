@@ -120,7 +120,7 @@ function caseHtml(): string {
     : S.tab === "people" ? peopleHtml() : S.tab === "values" ? valuesHtml() : S.tab === "export" ? exportHtml() : S.tab === "files" ? filesHtml() : conflictsHtml();
   const still = S.reading && S.tab !== "files" && S.progress?.at ? (() => { const a = S.progress!.at!; return `<div class="band ok" role="status"><b>Still reading</b><span class="mono small muted">File ${a.fileIndex} of ${a.fileCount} · ${esc(a.file)} · page ${a.page} of ${a.filePages}</span>
     <span class="grow">Conflicts from finished files are ready. New ones will be added to the list.</span><button class="link small" style="min-height:28px;font-size:13px" data-action="go" data-tab="files">See progress</button></div>`; })() : "";
-  return `<header class="hdr"><button class="brand" data-action="home" aria-label="${APP_NAME}, start page"><span class="brand-mk" aria-hidden="true"></span>${APP_NAME}</button><span class="sep" aria-hidden="true"></span>
+  return `<header class="hdr"><button class="brand" data-action="home" aria-label="${APP_NAME}, start page"><img class="brand-mk" src="/logo.svg" alt="" width="22" height="22">${APP_NAME}</button><span class="sep" aria-hidden="true"></span>
     <input class="casename" id="casename" aria-label="Case name, from the folder name" value="${esc(S.name)}">
     ${f.sample ? `<span class="tag">Sample case, fictional</span>` : ""}<span class="grow"></span>
     ${S.storeWarn === "maybe" || isSafari ? `<span class="small muted keep">Kept in this browser only</span>${tip("keep", "About saving this case", "This browser has not promised to keep the case. It can clear it if space runs low or you clear site data. Export your report before you close the page. Closing the case deletes it.", true)}` : ""}

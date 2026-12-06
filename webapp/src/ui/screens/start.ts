@@ -53,24 +53,26 @@ export function startHtml(): string {
     }
     if (S.error) body.push(`<div class="notebox warn" role="alert">${SHAPE.err()}<span>${esc(S.error)}</span></div>`);
     body.push(`<div class="card drop" data-drop ${demo ? 'aria-disabled="true"' : ""}>
-      <h2 class="h-title">Drop the client folder here</h2>
-      <p class="muted">${demo ? "This demo reads the sample case only." : "PDF, JPG and PNG. Scans and phone photos work."}</p>
+      <h2 class="h-title">${demo ? "Start with the sample case" : "Choose a client folder"}</h2>
+      <p class="muted">${demo ? "This demo reads the sample case only." : "PDF, JPG or PNG. Scans and phone photos work. You can also drop the folder here."}</p>
       <div class="foot" style="justify-content:center;margin-top:6px">
-        ${demo ? `<button class="btn primary big" data-action="open-sample">Use the sample case</button>`
+        ${demo ? `<button class="btn primary big" data-action="open-sample">Try the sample case</button>`
                : `<label class="btn primary big" tabindex="0" data-action="choose">Choose a folder<input id="folder" type="file" webkitdirectory multiple hidden></label>
-                  <button class="btn big" data-action="open-sample">Use the sample case</button>`}
+                  <button class="btn big" data-action="open-sample">Try the sample case</button>`}
       </div><p class="muted small">The sample case is fictional.</p>${S.status ? `<p role="status" class="muted" id="filestatus">${esc(S.status)}</p>` : ""}
     </div>`);
   }
-  body.push(`<section class="card" aria-label="Where your files go" style="gap:6px">
-    <h2 class="eyebrow">Where your files go</h2>
-    <span>Each page is sent from your browser to an online service, <b>${esc(PROVIDER_NAME)}</b>, for reading, with routine storage switched off. A provider may keep flagged requests to check for misuse. Your decisions, notes and reports stay in this browser.</span>
-    <span class="muted">Only use files you are allowed to send to an outside service. If unsure, use the sample case.</span></section>`);
-  return `<header class="hdr" style="border-bottom-color:var(--ink)"><span class="brand" style="cursor:default"><span class="brand-mk" aria-hidden="true"></span>${APP_NAME}</span><span class="grow"></span><span class="mode ${demo ? "demo" : ""}">${demo ? "Demo: sample case only" : "Reads with an online service"}</span></header>
+  return `<header class="hdr" style="border-bottom-color:var(--ink)"><span class="brand lg" style="cursor:default"><img class="brand-mk" src="/logo.svg" alt="" width="28" height="28">${APP_NAME}</span><span class="grow"></span><span class="mode ${demo ? "demo" : ""}">${demo ? "Demo: sample case only" : "Reads with an online service"}</span></header>
     ${hasCase && S.storeWarn === "fail" ? storeBand() : ""}
-    <main class="page narrow"><div><div class="title-row"><h1 class="h-display">Check a client folder</h1>${tip("how", `How ${APP_NAME} works`, "It reads every page, including Spanish and phone photos. Each value keeps its quote and page. Code compares. Plain rules find values that differ, gaps in dates and overlaps. No guessing. You decide. " + APP_NAME + " gives no legal advice and writes no citations.")}</div>
-    <p class="lede" style="margin-top:4px">Each value is shown with its exact words and page. You decide where documents disagree.</p></div>
+    <main class="page narrow"><div><div class="title-row"><h1 class="h-display">Find where your client's documents disagree</h1>${tip("how", `How ${APP_NAME} works`, "It reads every page, including Spanish and phone photos. Each value keeps its quote and page. Code compares. Plain rules find values that differ, gaps in dates and overlaps. No guessing. You decide. " + APP_NAME + " gives no legal advice and writes no citations.")}</div>
+    <p class="lede" style="margin-top:6px">Add a client's documents. ${APP_NAME} reads every page and lists each date, name, number or address that differs from one document to another, with the page it came from. You review each one and decide what it means.</p>
+    <p class="eg" style="margin-top:8px">For example: a birth date printed as <span class="mono">03/04/1990</span> on a passport and <span class="mono">04/03/1990</span> on a birth certificate.</p></div>
+    ${hasCase || S.fatal || S.locked ? "" : `<ol class="steps" aria-label="How it works">
+      <li><span class="n">1</span><span><b>Add a folder</b> of scans or photos.</span></li>
+      <li><span class="n">2</span><span><b>${APP_NAME} reads</b> every page.</span></li>
+      <li><span class="n">3</span><span><b>You review</b> each difference, then export a report or questions for the client.</span></li></ol>`}
     ${body.join("")}
-    <div class="amber" role="note" style="align-items:flex-start">${SHAPE.note()}<span style="display:flex;flex-direction:column"><span>Don't use a private window. The case would disappear when you close it.</span><span>Values not flagged are not guaranteed correct.</span></span></div></main>`;
+    <div class="privacy">Pages are sent to an online reading service to be read.${tip("privacy", "Where your files go", `Each page is sent from your browser to an online service, ${PROVIDER_NAME}, for reading, with routine storage switched off. A provider may keep flagged requests to check for misuse. Your decisions, notes and reports stay in this browser. Only use files you are allowed to send to an outside service. If unsure, use the sample case. Don't use a private window: the case would disappear when you close it.`)}</div>
+    <div class="amber" role="note">${SHAPE.note()}<span>Values not flagged are not guaranteed correct.</span></div></main>`;
 }
 export { AMBER };
