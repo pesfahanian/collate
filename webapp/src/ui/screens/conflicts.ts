@@ -77,7 +77,7 @@ function textHtml(s: Src): string {
 }
 
 function editHtml(cur: Src): string {
-  return S.editing ? `<div class="stack ruled" style="gap:8px;padding:12px 0 0"><label for="fa-fix" class="lab">What does page ${pgNo(cur)} of ${esc(cur.file)} say?</label>
+  return S.editing ? `<div class="stack ruled" style="gap:8px;padding:14px 16px"><label for="fa-fix" class="lab">What does page ${pgNo(cur)} of ${esc(cur.file)} say?</label>
     <input class="input mono" id="fa-fix" value="${esc(S.draft)}" autocomplete="off" spellcheck="false">
     <span class="small muted title-row" style="gap:4px">The app read <span class="mono">${esc(cur.origValue)}</span>. ${tip("fix", "About corrections", "Your correction is marked as yours in the report.")}</span>
     <div class="foot"><button class="btn primary" data-action="save-fix">Save correction</button><button class="btn" data-action="cancel-fix">Cancel</button></div></div>`
@@ -116,8 +116,8 @@ function viewerHtml(it: Item): string {
   return `<section class="viewer" aria-label="Page from ${esc(s.file)}"><div class="vh"><span class="grow" style="min-width:0;display:flex;flex-direction:column"><b class="mono small" style="color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.file)}</b><span class="small muted">${esc(s.typeLine)} of ${s.pageOf}${s.lang ? " · " + esc(s.lang) : ""}</span></span>
     ${n > 1 ? `<span class="docnav"><button class="btn sm sq" data-action="doc" data-i="-1" aria-label="Previous document">‹</button><span class="mono small">${i + 1} of ${n}</span><button class="btn sm sq" data-action="doc" data-i="1" aria-label="Next document">›</button></span>` : ""}</div>
     <div role="toolbar" aria-label="Page viewer" class="toolbar"><span class="seg"><button data-action="mode" data-state="image" aria-pressed="${S.mode === "image"}">Page image</button><button data-action="mode" data-state="text" aria-pressed="${S.mode === "text"}">Extracted text</button></span>
-      <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="zoom" data-i="-25" aria-label="Zoom out">−</button><span class="mono small" style="min-width:40px;text-align:center">×${S.zoom / 100}</span><button class="btn sm sq" data-action="zoom" data-i="25" aria-label="Zoom in">+</button>
-      <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="rot" data-state="${esc(s.page)}" data-i="-90" aria-label="Rotate page left">${SHAPE.rotL()}</button><button class="btn sm sq" data-action="rot" data-state="${esc(s.page)}" data-i="90" aria-label="Rotate page right">${SHAPE.rotR()}</button></div>
+      <span class="tools-r"><button class="btn sm sq" data-action="zoom" data-i="-25" aria-label="Zoom out">−</button><span class="mono small" style="min-width:40px;text-align:center">×${S.zoom / 100}</span><button class="btn sm sq" data-action="zoom" data-i="25" aria-label="Zoom in">+</button>
+      <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="rot" data-state="${esc(s.page)}" data-i="-90" aria-label="Rotate page left">${SHAPE.rotL()}</button><button class="btn sm sq" data-action="rot" data-state="${esc(s.page)}" data-i="90" aria-label="Rotate page right">${SHAPE.rotR()}</button></span></div>
     ${S.mode === "text" ? `<span class="title-row small muted">Facts read from the page ${tip("text", "About the extracted text", "The page image is the evidence. Switch back to check.", true)}</span>` : ""}
     ${body}<div class="quote" style="border-top:0;padding-top:0">Quote: <q>${esc(s.quote)}</q></div>${editHtml(s)}</section>`;
 }

@@ -331,3 +331,5 @@ select.input { padding-right: 4px; }
 .cf-view { position: sticky; top: 12px; align-self: start; }
 @media (max-width: 1180px) { .cf-view { position: static; } }
 .dr .pv { font-size: 12.5px; font-weight: 400; color: var(--ink); }
+.tools-r { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; }
+.tools-r .vsep { margin: 0 2px; }
