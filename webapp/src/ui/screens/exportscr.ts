@@ -25,9 +25,20 @@ const fileName = (f: string) => ({ word: base() + "_report.docx", csv: base() + 
 /** The report with the neutral question wording, so the Word file and the screen say the same thing. */
 function reportForExport() {
   const r = S.report!;
-  const q = new Map(buildItems().map((i) => [i.key, i.question]));
+  const items = buildItems();
+  const q = new Map(items.map((i) => [i.key, i.question]));
+  const byKey = new Map(items.map((i) => [i.key, i]));
+  /** Each class lists the wordings its documents actually printed (not just one representative), so the table says what the pages say. */
+  const printed = (c: (typeof r.conflicts)[number]) => {
+    const it = byKey.get(`${c.category}|${c.pages.join(",")}`);
+    if (!it) return c.classes;
+    return c.classes.map((k, ci) => {
+      const seen = [...new Set(it.sources.filter((x) => x.cls === ci && !x.corrected).map((x) => x.printed))];
+      return seen.length > 1 ? { ...k, value: seen.join(" / ") } : k;
+    });
+  };
   const gaps = buildMarks(timelinePeople()[0] ?? "").filter((m) => m.kind === "gap");
-  return { ...r, conflicts: r.conflicts.map((c) => ({ ...c, question: q.get(`${c.category}|${c.pages.join(",")}`) ?? c.question })), gaps: r.gaps.map((g, i) => ({ ...g, question: gaps[i]?.question ?? g.question })) };
+  return { ...r, conflicts: r.conflicts.map((c) => ({ ...c, classes: printed(c), question: q.get(`${c.category}|${c.pages.join(",")}`) ?? c.question })), gaps: r.gaps.map((g, i) => ({ ...g, question: gaps[i]?.question ?? g.question })) };
 }
 
 export async function runExport(fmt: "word" | "csv" | "questions", allSections = false): Promise<string> {
@@ -80,7 +91,7 @@ function preview(): string {
     <div class="small" style="border:1px solid var(--rule);border-radius:2px;padding:10px 12px"><b>How to read this report.</b> Facts were read from the pages by software and compared by fixed rules. Every value is quoted with its file and page. Values not flagged are not guaranteed correct. Decisions are the reviewer’s. This report is not legal advice.</div>
     <span class="small">Not read: ${notRead.length ? esc(notRead.join(", ")) : "nothing, every file and page was read"}.</span>`);
   const conf = S.exSec.conflicts ? page(2, `<h2 class="h-section">1. Conflicts and decisions</h2>${items.slice(0, 4).map((i) => `<div class="stack" style="gap:2px;border-top:1px solid var(--rule);padding-top:8px"><div class="foot" style="justify-content:space-between"><b>${esc(i.title)}</b><span class="small">${i.decision ? REVIEW_LABEL[i.decision] : "Not reviewed"}</span></div>
-    ${i.sources.slice(0, 3).map((s) => `<span class="small"><span class="mono">${esc(s.value)}</span> · ${esc(s.file)}, ${esc(s.typeLine)}</span>`).join("")}${S.exSec.notes && S.reviews[i.key]?.note ? `<span class="small">Note: ${esc(S.reviews[i.key].note)}</span>` : ""}</div>`).join("")}${items.length > 4 ? `<span class="small muted">and ${items.length - 4} more in the file</span>` : ""}`) : "";
+    ${i.sources.slice(0, 3).map((s) => `<span class="small"><span class="mono">${esc(s.printed)}</span> · ${esc(s.file)}, ${esc(s.typeLine)}</span>`).join("")}${S.exSec.notes && S.reviews[i.key]?.note ? `<span class="small">Note: ${esc(S.reviews[i.key].note)}</span>` : ""}</div>`).join("")}${items.length > 4 ? `<span class="small muted">and ${items.length - 4} more in the file</span>` : ""}`) : "";
   const third = S.exSec.timeline || S.exSec.index ? page(3, `${S.exSec.timeline ? `<h2 class="h-section">2. Timeline</h2>${marks.slice(0, 6).map((m) => `<div class="small">${esc(m.facet)} · ${esc(m.title)} · ${esc(m.from)} to ${esc(m.to)} · ${esc(m.status)}</div>`).join("")}<span class="small muted">Hatched: no document covers the period. Dashed: documents disagree. Full table follows in the report.</span>` : ""}
     ${S.exSec.index ? `<h2 class="h-section">3. Source index</h2>${rows.slice(0, 8).map((r) => `<div class="foot small" style="justify-content:space-between"><span class="mono">${esc(r.name)}${r.type ? " · " + esc(r.type) : ""}</span><span>${r.status === "bad" ? "not read" : r.pages + (r.pages === 1 ? " page" : " pages")}</span></div>`).join("")}<span class="small muted">… ${Math.max(0, rows.length - 8)} more files</span>` : ""}`) : "";
   return `<div class="stack" style="gap:16px">${cover}${conf}${third}</div>`;
