@@ -320,13 +320,21 @@ select.input { padding-right: 4px; }
 @media (max-width: 1180px) { .q-side { flex: 1 1 100%; padding: 0 28px 28px; } .ex-side { flex: 1 1 100%; border-right: 0; border-bottom: 1px solid var(--rule); } .ex-side > .btn.primary { align-self: flex-start; } }
 
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; position: relative; }
-.steps li { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-right: 20px; position: relative; font-size: 13px; line-height: 1.45; color: var(--slate); }
-.steps li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: 56px; right: 8px; height: 0; border-top: 1px solid var(--ctl); }
+.steps li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 0 12px; position: relative; font-size: 13px; line-height: 1.45; color: var(--slate); }
+.steps li:not(:last-child)::after { content: ""; position: absolute; top: 21px; left: calc(50% + 30px); width: calc(100% - 60px); height: 0; border-top: 1px solid var(--ctl); }
 .steps .tile { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 2px; background: var(--paper); color: var(--ink); position: relative; z-index: 1; }
 .steps .st { display: flex; flex-direction: column; gap: 3px; }
 .steps .n { font: 500 11px/1 var(--mono); color: var(--slate); text-transform: uppercase; letter-spacing: .04em; }
 .steps b { font-weight: 600; font-size: 14px; color: var(--ink); }
-.page.home { min-height: calc(100vh - 49px); justify-content: center; gap: 28px; padding-bottom: 64px; }
-.hero-mk { width: 48px; height: 48px; display: block; margin-bottom: 14px; }
+.page.home { min-height: 100vh; justify-content: center; gap: 28px; padding-bottom: 64px; }
+.hero-brand { display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 28px; }
+.hero-mk { width: 44px; height: 44px; display: block; }
+.hero-name { font: 600 26px/1 var(--sans); letter-spacing: .01em; color: var(--ink); }
+.page.home { text-align: center; }
+.page.home .title-row { justify-content: center; }
+.page.home .lede { max-width: none; margin-left: auto; margin-right: auto; }
+.page.home .privacy { justify-content: center; }
+.page.home .steps .st { align-items: center; }
 .privacy { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--slate); }
 @media (max-width: 720px) { .steps { grid-template-columns: 1fr; gap: 12px; } }
+.page.home .card:not(.drop), .page.home .notebox { text-align: left; }
