@@ -39,7 +39,6 @@ export interface State {
   zoom: number;
   rot: Record<string, number>;
   editing: boolean; draft: string;
-  placed: { left: number; right: number };
   hist: { label: string; reviews: Record<string, Review>; corrections: Correction[]; resolved: Resolved[] }[];
   summary: boolean;
   tlPerson: string; tlView: "chart" | "table"; tlZoom: "all" | "close"; tlOff: Record<string, boolean>; tlSel: string;
@@ -54,7 +53,7 @@ export const S: State = {
   screen: "start", boot: false, locked: false, folder: null, caseAt: null, name: "", extraction: null, report: null, reviews: {}, corrections: [], resolved: [],
   qedits: {}, qgreet: { open: "", close: "" }, reviewer: "", stopped: "", replay: false, reading: false, progress: null, abort: null, limit: "",
   tab: "conflicts", dialog: null, storeOn: true, storeWarn: "", notice: "", deleted: "", error: "", fatal: "", status: "",
-  sel: "", srcSel: 0, mode: "image", zoom: 100, rot: {}, editing: false, draft: "", placed: { left: 0, right: 1 }, hist: [], summary: false, allShown: false,
+  sel: "", srcSel: 0, mode: "image", zoom: 100, rot: {}, editing: false, draft: "", hist: [], summary: false, allShown: false,
   tlPerson: "", tlView: "chart", tlZoom: "all", tlOff: {}, tlSel: "", pageView: null, noRead: [], exFmt: "word", exSec: { conflicts: true, timeline: true, index: true, notes: true }, exSaved: "", qEditing: "", qDraft: "", copied: false,
 };
 

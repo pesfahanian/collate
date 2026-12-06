@@ -1,7 +1,7 @@
-/** Conflicts: ledger list on the left; the value pair, values found, decision and the two pages on the right. */
+/** Conflicts: ledger list on the left; the values found (grouped, with their documents) and the decision in the middle; one page viewer on the right. */
 import type { Conflict, Fact } from "../../core/types";
 import { ctl } from "../ctl";
-import { buildItems, defaultPair, ITEM_LABEL, type Item, type Src } from "../derive";
+import { buildItems, defaultSource, ITEM_LABEL, type Item, type Src } from "../derive";
 import { AMBER, esc, markChip, markIcon, SHAPE, tip } from "../dom";
 import { conflictKey, REVIEW_LABEL, type Correction, type ReviewState } from "../review";
 import { S, unreadCount } from "../state";
@@ -18,7 +18,7 @@ let cache: { items: Item[]; cur: Item | null } = { items: [], cur: null };
 function model(): { items: Item[]; cur: Item | null } {
   const items = buildItems();
   const cur = items.find((i) => i.key === S.sel) ?? items.find((i) => !i.decision && !i.resolved) ?? items[0] ?? null;
-  if (cur && S.sel !== cur.key) { S.sel = cur.key; S.srcSel = 0; S.placed = defaultPair(cur); }
+  if (cur && S.sel !== cur.key) { S.sel = cur.key; S.srcSel = defaultSource(cur); }
   cache = { items, cur };
   return cache;
 }
@@ -68,19 +68,7 @@ function summaryHtml(items: Item[]): string {
 }
 
 const pgNo = (s: Src) => s.page.split("_p")[1];
-const typeOnly = (s: Src) => s.typeLine.replace(/(^|\s·\s)p\.\s*\d+$/, "");
-
-function paneHtml(side: "Left" | "Right", s: Src): string {
-  const rot = S.rot[side] ?? 0;
-  const sel = side === "Left" ? S.srcSel === S.placed.left : S.srcSel === S.placed.right;
-  const body = S.mode === "image"
-    ? (pageUrl(s.page) ? `<div class="well"><img src="${pageUrl(s.page)}" alt="${esc(s.file)}, page ${pgNo(s)}" style="width:${S.zoom}%;transform:rotate(${rot}deg)"></div>` : `<div class="well muted" style="padding:16px">Page image not available.</div>`)
-    : textHtml(s);
-  return `<section class="pane${sel ? " sel" : ""}" aria-label="${side} page"><div class="pane-head"><span class="side-tag">${side}</span>
-    <span class="grow" style="min-width:0;display:flex;flex-direction:column"><span class="mono small" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.file)}</span><span class="small muted">${esc(s.typeLine)} of ${s.pageOf}${s.lang ? " · " + esc(s.lang) : ""}</span></span>
-    <button class="btn sm sq" data-action="rot" data-state="${side}" data-i="-90" aria-label="Rotate ${side} page left">${SHAPE.rotL()}</button><button class="btn sm sq" data-action="rot" data-state="${side}" data-i="90" aria-label="Rotate ${side} page right">${SHAPE.rotR()}</button></div>
-    ${body}<div class="quote" style="border-top:0;padding-top:0">Quote: <q>${esc(s.quote)}</q></div></section>`;
-}
+const STAT: Record<string, string> = { conflict: "Conflict", unver: "Unverified" };
 
 function textHtml(s: Src): string {
   const facts = (S.extraction?.pages[s.page]?.facts ?? []) as Fact[];
@@ -88,44 +76,59 @@ function textHtml(s: Src): string {
     ${facts.length ? facts.map((f) => `<div class="factline${f.value === s.value || f.quote === s.quote ? " hit" : ""}">${esc(f.attribute.replace(/_/g, " "))}: ${esc(f.value)}${f.start || f.end ? ` (${esc(f.start ?? "")} to ${esc(f.end ?? "")})` : ""}</div>`).join("") : `<span class="muted">No facts read from this page.</span>`}</div>`;
 }
 
-function viewerHtml(it: Item): string {
-  const n = it.sources.length;
-  const L = Math.min(S.placed.left, n - 1), R = Math.min(S.placed.right, n - 1);
-  const tabs = it.sources.map((s, j) => `<div class="stab${j === R ? " on" : ""}"><button class="stab-pick" data-action="src" data-i="${j}" aria-pressed="${j === R}" aria-label="Compare ${esc(s.file)}${j === L ? " (already on the left)" : ""}">${markIcon(s.mark)}<span class="stab-name"><span class="mono">${esc(s.file)}</span><span class="small muted">${esc(s.typeLine)}</span></span></button><span class="stab-acts">
-    ${j === L ? `<span class="shown">Left</span>` : j === R ? `<span class="shown">Right</span>${n > 2 ? `<button class="btn sm" data-action="swap" aria-label="Move ${esc(s.file)} to the left">Move to left</button>` : ""}` : ""}</span></div>`).join("");
-  return `<div class="viewer"><div class="vh"><h2 class="eyebrow">Pages</h2>
-    <div role="toolbar" aria-label="Page viewer" class="toolbar"><span class="seg"><button data-action="mode" data-state="image" aria-pressed="${S.mode === "image"}">Page images</button><button data-action="mode" data-state="text" aria-pressed="${S.mode === "text"}">Extracted text</button></span>
-      <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="zoom" data-i="-25" aria-label="Zoom out">−</button><span class="mono small" style="min-width:40px;text-align:center">×${S.zoom / 100}</span><button class="btn sm sq" data-action="zoom" data-i="25" aria-label="Zoom in">+</button></div></div>
-    <div role="group" aria-label="Documents in this conflict" class="stabs">${tabs}</div>
-    ${n > 2 ? `<span class="small muted">Click a document to compare it with the one on the left.</span>` : ""}
-    ${S.mode === "text" ? `<span class="title-row small muted">Facts read from the page ${tip("text", "About the extracted text", "The page image is the evidence. Switch back to check.", true)}</span>` : ""}
-    <div class="panes">${paneHtml("Left", it.sources[L])}${paneHtml("Right", it.sources[R])}</div></div>`;
-}
-
-const noteColor = (s: Src) => s.mark === "dec" ? "color:var(--decided);font-weight:600" : s.mark === "conflict" ? "color:var(--brick)" : s.mark === "unver" ? "color:var(--ochre)" : "color:var(--moss)";
-
-function detailHtml(it: Item): string {
-  const n = it.sources.length;
-  const L = Math.min(S.placed.left, n - 1), R = Math.min(S.placed.right, n - 1);
-  const cur = it.sources[Math.min(S.srcSel, n - 1)];
-  const side = (s: Src, label: string) => `<div class="side" aria-label="${label}"><div class="doc"><b>${esc(s.file)}</b><span>${esc(s.typeLine)}</span></div>
-    <div class="val">${segsHtml(s)}</div><div class="quote"><q>${esc(s.quote)}</q></div></div>`;
-  const pair = `<div class="pair">${side(it.sources[L], "Left document")}${side(it.sources[R], "Right document")}</div>`;
-  const found = `<div class="found"><h2 class="eyebrow">Values found</h2><table class="tbl"><thead><tr><th scope="col">Document</th><th scope="col" class="num" style="width:48px">Page</th><th scope="col">Value as printed</th><th scope="col"><span class="sr">Status</span></th></tr></thead><tbody>
-    ${it.sources.map((s, j) => `<tr class="${j === S.srcSel ? "on" : ""}"><td style="max-width:240px"><button class="srcbtn" data-action="src" data-i="${j}" aria-pressed="${j === S.srcSel}">${markIcon(s.mark)}<span class="mono">${esc(s.file)}</span></button>${typeOnly(s) ? `<div class="small muted">${esc(typeOnly(s))}</div>` : ""}</td>
-      <td class="num">${pgNo(s)}</td><td class="mono" style="overflow-wrap:anywhere;min-width:160px">${segsHtml(s)}</td><td class="small" style="${noteColor(s)};max-width:200px">${esc(s.note)}</td></tr>`).join("")}</tbody></table></div>`;
-  const edit = S.editing ? `<div class="stack ruled" style="gap:8px;padding:12px 16px"><label for="fa-fix" class="lab">What does page ${pgNo(cur)} of ${esc(cur.file)} say?</label>
+function editHtml(cur: Src): string {
+  return S.editing ? `<div class="stack ruled" style="gap:8px;padding:12px 0 0"><label for="fa-fix" class="lab">What does page ${pgNo(cur)} of ${esc(cur.file)} say?</label>
     <input class="input mono" id="fa-fix" value="${esc(S.draft)}" autocomplete="off" spellcheck="false">
     <span class="small muted title-row" style="gap:4px">The app read <span class="mono">${esc(cur.origValue)}</span>. ${tip("fix", "About corrections", "Your correction is marked as yours in the report.")}</span>
     <div class="foot"><button class="btn primary" data-action="save-fix">Save correction</button><button class="btn" data-action="cancel-fix">Cancel</button></div></div>`
-    : `<button class="link" data-action="start-fix" style="align-self:flex-start;gap:6px;margin-top:-8px">Correct this reading <span class="key" aria-hidden="true">E</span></button>`;
+    : `<button class="link" data-action="start-fix" style="align-self:flex-start;gap:6px">Correct this reading <span class="key" aria-hidden="true">E</span></button>`;
+}
+
+/** The values found, grouped: each different value as a heading, the documents that show it underneath. Click a document to see its page. */
+function groupsHtml(it: Item): string {
+  const sel = Math.min(S.srcSel, it.sources.length - 1);
+  const order: number[] = [];
+  for (const s of it.sources) if (!order.includes(s.cls)) order.push(s.cls);
+  const groups = order.map((c) => {
+    const idx = it.sources.map((_, i) => i).filter((i) => it.sources[i].cls === c);
+    const first = it.sources[idx[0]];
+    const n = idx.length;
+    const sub = n > 1 && first.mark === "conf" ? ` · Confirmed: same value in another document` : "";
+    const rows = idx.map((i) => {
+      const s = it.sources[i], on = i === sel;
+      const stat = s.mark === "dec" ? s.note : STAT[s.mark] ?? "";
+      return `<button class="doc-row${on ? " on" : ""}" data-action="src" data-i="${i}" aria-pressed="${on}" aria-label="Show ${esc(s.file)}, ${esc(s.typeLine)}">${markIcon(s.mark)}
+        <span class="dn"><span class="mono">${esc(s.file)}</span><span class="small muted">${esc(s.typeLine)}${s.corrected ? " · " + esc(s.note) : ""}${s.mark === "unver" ? " · Check the page" : ""}</span></span>
+        <span class="dr">${on ? `<span class="shown">Showing</span>` : ""}${stat ? `<span class="st s-${s.mark}">${esc(stat)}</span>` : ""}</span></button>`;
+    }).join("");
+    return `<section class="grp" aria-label="Documents that say ${esc(first.value)}"><header class="gh"><span class="v">${segsHtml(first)}</span><span class="c">${markIcon(first.mark)}Found in ${n} document${n === 1 ? "" : "s"}${sub}</span></header>${rows}</section>`;
+  }).join("");
+  return `<div class="groups" role="group" aria-label="Values found and the documents that show each">${groups}</div>`;
+}
+
+function viewerHtml(it: Item): string {
+  const n = it.sources.length, i = Math.min(S.srcSel, n - 1), s = it.sources[i];
+  const rot = S.rot[s.page] ?? 0;
+  const body = S.mode === "image"
+    ? (pageUrl(s.page) ? `<div class="well"><img src="${pageUrl(s.page)}" alt="${esc(s.file)}, page ${pgNo(s)}" style="width:${S.zoom}%;transform:rotate(${rot}deg)"></div>` : `<div class="well muted" style="padding:16px">Page image not available.</div>`)
+    : textHtml(s);
+  return `<section class="viewer" aria-label="Page from ${esc(s.file)}"><div class="vh"><span class="grow" style="min-width:0;display:flex;flex-direction:column"><b class="mono small" style="color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.file)}</b><span class="small muted">${esc(s.typeLine)} of ${s.pageOf}${s.lang ? " · " + esc(s.lang) : ""}</span></span>
+    ${n > 1 ? `<span class="docnav"><button class="btn sm sq" data-action="doc" data-i="-1" aria-label="Previous document">‹</button><span class="mono small">${i + 1} of ${n}</span><button class="btn sm sq" data-action="doc" data-i="1" aria-label="Next document">›</button></span>` : ""}</div>
+    <div role="toolbar" aria-label="Page viewer" class="toolbar"><span class="seg"><button data-action="mode" data-state="image" aria-pressed="${S.mode === "image"}">Page image</button><button data-action="mode" data-state="text" aria-pressed="${S.mode === "text"}">Extracted text</button></span>
+      <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="zoom" data-i="-25" aria-label="Zoom out">−</button><span class="mono small" style="min-width:40px;text-align:center">×${S.zoom / 100}</span><button class="btn sm sq" data-action="zoom" data-i="25" aria-label="Zoom in">+</button>
+      <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="rot" data-state="${esc(s.page)}" data-i="-90" aria-label="Rotate page left">${SHAPE.rotL()}</button><button class="btn sm sq" data-action="rot" data-state="${esc(s.page)}" data-i="90" aria-label="Rotate page right">${SHAPE.rotR()}</button></div>
+    ${S.mode === "text" ? `<span class="title-row small muted">Facts read from the page ${tip("text", "About the extracted text", "The page image is the evidence. Switch back to check.", true)}</span>` : ""}
+    ${body}<div class="quote" style="border-top:0;padding-top:0">Quote: <q>${esc(s.quote)}</q></div>${editHtml(s)}</section>`;
+}
+
+function detailHtml(it: Item): string {
   const dec = DECISIONS.map((d) => { const on = it.decision === d.k; return `<button class="decbtn${on ? " on" : ""}" data-action="decide" data-state="${d.k}" aria-pressed="${on}"><span class="keycap">${d.key}</span>
     <span style="flex:1;min-width:0"><span class="t">${d.label}</span><small>${d.help}</small></span>${on ? `<span class="dec-mk">${markIcon("dec")}</span>` : ""}</button>`; }).join("");
   const qState = it.decision === "explained" || it.decision === "reading_error" ? "Left out of questions" : it.decision === "real" ? "Included in questions" : "Included in questions unless you mark it Explained or Reading error";
   const last = S.hist[S.hist.length - 1];
   return `<div class="cf-left">
     ${it.fixNote ? `<div class="notebox ok">${SHAPE.conf(16)}<span>${esc(it.fixNote)}</span></div>` : ""}
-    ${pair}${found}${edit}
+    ${groupsHtml(it)}
     <fieldset class="decide"><legend class="eyebrow">Your decision</legend>${dec}</fieldset>
     <div class="stack" style="gap:4px"><label for="fa-note" class="eyebrow">Note for the report</label><textarea class="input" id="fa-note" rows="2" placeholder="Optional. For example: client confirmed by phone.">${esc(S.reviews[it.key]?.note ?? "")}</textarea></div>
     <div class="stack" style="gap:4px"><h2 class="eyebrow">Question for the client</h2><p class="qtext">${esc(it.question)}</p><span class="small muted">${qState} · <button class="link" style="min-height:0;font-size:13px" data-action="go" data-tab="questions">Edit in Questions</button></span></div>
@@ -155,7 +158,7 @@ export function conflictsHtml(): string {
 const snap = (label: string) => ({ label, reviews: JSON.parse(JSON.stringify(S.reviews)), corrections: [...S.corrections], resolved: [...S.resolved] });
 const saveAll = () => ctl.persist({ reviews: S.reviews, corrections: S.corrections, resolved: S.resolved });
 
-function select(key: string): void { S.sel = key; S.srcSel = 0; S.placed = defaultPair(cache.items.find((i) => i.key === key)); S.rot = {}; S.editing = false; S.summary = false; }
+function select(key: string): void { S.sel = key; S.srcSel = defaultSource(cache.items.find((i) => i.key === key)); S.rot = {}; S.editing = false; S.summary = false; }
 
 function decide(k: ReviewState): void {
   const { cur, items } = cache; if (!cur || cur.decision === k) return;
@@ -226,9 +229,8 @@ export async function conflictsAction(t: HTMLElement, _e: Event): Promise<boolea
   else if (a === "start-fix") startFix();
   else if (a === "save-fix") saveFix();
   else if (a === "cancel-fix") { S.editing = false; ctl.render(); }
-  else if (a === "src") { const i = Number(t.dataset.i); S.srcSel = i; const { cur } = cache; if (cur && i !== S.placed.left && i !== S.placed.right) S.placed.right = i; S.editing = false; ctl.render(); }
-  else if (a === "swap") { const { left, right } = S.placed; S.placed = { left: right, right: left }; S.srcSel = S.placed.left; ctl.render(); }
-  else if (a === "place") { const i = Number(t.dataset.i); if (t.dataset.state === "left") S.placed.left = i; else S.placed.right = i; S.srcSel = i; ctl.render(); }
+  else if (a === "src") { S.srcSel = Number(t.dataset.i); S.editing = false; ctl.render(); }
+  else if (a === "doc") { const { cur } = cache; if (cur) { const n = cur.sources.length; S.srcSel = (Math.min(S.srcSel, n - 1) + Number(t.dataset.i) + n) % n; S.editing = false; ctl.render(); } }
   else if (a === "mode") { S.mode = t.dataset.state as "image" | "text"; ctl.render(); }
   else if (a === "zoom") { S.zoom = Math.min(200, Math.max(75, S.zoom + Number(t.dataset.i))); ctl.render(); }
   else if (a === "rot") { const side = t.dataset.state!; S.rot[side] = (S.rot[side] ?? 0) + Number(t.dataset.i); ctl.render(); }

@@ -144,11 +144,11 @@ function buildItem(c: Conflict, ex: Extraction | null, corr: Corr | undefined, r
   };
 }
 
-/** Which two sources to show first: the first one, and the first one from a different value group, so the pair actually differs. */
-export function defaultPair(it: Item | undefined): { left: number; right: number } {
-  if (!it || it.sources.length < 2) return { left: 0, right: 1 };
-  const right = it.sources.findIndex((x) => x.cls !== it.sources[0].cls);
-  return { left: 0, right: right > 0 ? right : 1 };
+/** Which document to open first: the first one that is not already confirmed by another document, so the odd value is the first page she sees. */
+export function defaultSource(it: Item | undefined): number {
+  if (!it) return 0;
+  const i = it.sources.findIndex((x) => x.mark !== "conf");
+  return i >= 0 ? i : 0;
 }
 
 /** The conflicts list: what the comparison finds now, plus conflicts that disappeared because the lawyer corrected a reading. */
