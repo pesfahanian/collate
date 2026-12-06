@@ -11,7 +11,7 @@ import { acquireTabLock, deleteCase, EXPIRY_DAYS, loadCase, patchMeta, purgeExpi
 import { ctl } from "./ctl";
 import { applyCorrections } from "./derive";
 import { esc, installTips, tip } from "./dom";
-import { conflictsHtml, conflictsKey, conflictsAction, conflictsChange } from "./screens/conflicts";
+import { conflictsHtml, conflictsAction, conflictsChange } from "./screens/conflicts";
 import { exportHtml, exportAction, exportChange, runExport } from "./screens/exportscr";
 import { filesHtml } from "./screens/files";
 import { peopleHtml, peopleAction, valuesHtml } from "./screens/people";
@@ -195,10 +195,6 @@ function onKey(e: KeyboardEvent): void {
   if (e.key === "Escape" && S.pageView) { S.pageView = null; render(); return; }
   if (e.key === "Escape" && S.dialog && S.dialog !== "stop") { S.dialog = null; render(); return; }
   if (e.key === "Tab" && (S.pageView || (S.dialog && S.dialog !== "stop"))) { trapFocus(e); return; }
-  if (S.dialog || S.pageView || e.metaKey || e.ctrlKey || e.altKey) return;
-  const tag = (e.target as HTMLElement).tagName;
-  if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag)) return;
-  if (S.tab === "conflicts" && S.screen === "case") conflictsKey(e);
 }
 
 function trapFocus(e: KeyboardEvent): void {

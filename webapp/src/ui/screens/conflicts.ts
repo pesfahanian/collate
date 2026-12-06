@@ -8,10 +8,10 @@ import { S, unreadCount } from "../state";
 import { problems } from "./files";
 import { oneSource } from "./people";
 
-const DECISIONS: { k: ReviewState; key: string; label: string; help: string }[] = [
-  { k: "real", key: "1", label: "Real conflict", help: "The documents truly differ. Ask the client." },
-  { k: "explained", key: "2", label: "Explained", help: "There is a known reason. Add a note." },
-  { k: "reading_error", key: "3", label: "Reading error", help: "The pages agree. The app misread one." },
+const DECISIONS: { k: ReviewState; label: string; help: string }[] = [
+  { k: "real", label: "Real conflict", help: "The documents truly differ. Ask the client." },
+  { k: "explained", label: "Explained", help: "There is a known reason. Add a note." },
+  { k: "reading_error", label: "Reading error", help: "The pages agree. The app misread one." },
 ];
 
 let cache: { items: Item[]; cur: Item | null } = { items: [], cur: null };
@@ -32,11 +32,10 @@ function listHtml(items: Item[], cur: Item | null): string {
     <span class="li-mk">${markIcon(it.mark)}</span><span class="li-body"><span class="li-t">${esc(it.title)}</span><span class="li-s">${esc(it.sub)}</span><span class="li-p">${it.nDocs} doc${it.nDocs === 1 ? "" : "s"}</span></span>
     <span class="li-stat s-${it.mark}">${esc(it.chip)}</span></button>`).join("");
   return `<aside class="cf-list" aria-label="Conflicts list"><div class="cf-listhead"><div class="title-row" style="justify-content:space-between">
-    <h2 class="eyebrow">Conflicts</h2>${tip("keys", "Keyboard shortcuts", "Keyboard J and K: next and previous conflict. 1, 2, 3: decide. E: correct a reading. U: undo.")}</div>
+    <h2 class="eyebrow">Conflicts</h2></div>
     <div class="cf-prog"><b>${nDone}</b><span>of ${nAll} reviewed</span></div>
     <span class="progress" aria-hidden="true"><span style="width:${nAll ? Math.round((nDone / nAll) * 100) : 0}%"></span></span></div>
     <div class="cf-items" data-scroll="list">${rows || `<p class="muted" style="padding:16px">No conflicts in the pages read so far.</p>`}</div>
-    <div class="cf-keys" aria-hidden="true"><span><kbd>J</kbd> <kbd>K</kbd> move</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> decide</span><span><kbd>E</kbd> correct</span><span><kbd>U</kbd> undo</span></div>
     <div class="cf-listfoot">${AMBER}${tip("flag", "About unflagged values", "Check anything that matters against the page.")}</div></aside>`;
 }
 
@@ -81,7 +80,7 @@ function editHtml(cur: Src): string {
     <input class="input mono" id="fa-fix" value="${esc(S.draft)}" autocomplete="off" spellcheck="false">
     <span class="small muted title-row" style="gap:4px">The app read <span class="mono">${esc(cur.origValue)}</span>. ${tip("fix", "About corrections", "Your correction is marked as yours in the report.")}</span>
     <div class="foot"><button class="btn primary" data-action="save-fix">Save correction</button><button class="btn" data-action="cancel-fix">Cancel</button></div></div>`
-    : `<button class="link" data-action="start-fix" style="align-self:flex-start;gap:6px">Correct this reading <span class="key" aria-hidden="true">E</span></button>`;
+    : `<button class="link" data-action="start-fix" style="align-self:flex-start;gap:6px">Correct this reading</button>`;
 }
 
 /** The values found, grouped: each different value as a heading, the documents that show it underneath. Click a document to see its page. */
@@ -123,8 +122,7 @@ function viewerHtml(it: Item): string {
 }
 
 function detailHtml(it: Item): string {
-  const dec = DECISIONS.map((d) => { const on = it.decision === d.k; return `<button class="decbtn${on ? " on" : ""}" data-action="decide" data-state="${d.k}" aria-pressed="${on}"><span class="keycap">${d.key}</span>
-    <span style="flex:1;min-width:0"><span class="t">${d.label}</span><small>${d.help}</small></span>${on ? `<span class="dec-mk">${markIcon("dec")}</span>` : ""}</button>`; }).join("");
+  const dec = DECISIONS.map((d) => { const on = it.decision === d.k; return `<button class="decbtn${on ? " on" : ""}" data-action="decide" data-state="${d.k}" aria-pressed="${on}"><span style="flex:1;min-width:0"><span class="t">${d.label}</span><small>${d.help}</small></span>${on ? `<span class="dec-mk">${markIcon("dec")}</span>` : ""}</button>`; }).join("");
   const qState = it.decision === "explained" || it.decision === "reading_error" ? "Left out of questions" : it.decision === "real" ? "Included in questions" : "Included in questions unless you mark it Explained or Reading error";
   const last = S.hist[S.hist.length - 1];
   return `<div class="cf-left">
@@ -134,8 +132,8 @@ function detailHtml(it: Item): string {
     <div class="stack" style="gap:4px"><label for="fa-note" class="eyebrow">Note for the report</label><textarea class="input" id="fa-note" rows="2" placeholder="Optional. For example: client confirmed by phone.">${esc(S.reviews[it.key]?.note ?? "")}</textarea></div>
     <div class="stack" style="gap:4px"><h2 class="eyebrow">Question for the client</h2><p class="qtext">${esc(it.question)}</p><span class="small muted">${qState} · <button class="link" style="min-height:0;font-size:13px" data-action="go" data-tab="questions">Edit in Questions</button></span></div>
     <div class="cf-actions">
-    ${last ? `<span role="status" class="small muted" style="flex:1;min-width:0">${esc(last.label)}</span><button class="btn" data-action="undo">Undo <span class="key" aria-hidden="true">U</span></button>` : `<span></span>`}
-    <button class="btn" data-action="next">Next conflict <span class="key" aria-hidden="true">J</span></button></div></div>`;
+    ${last ? `<span role="status" class="small muted" style="flex:1;min-width:0">${esc(last.label)}</span><button class="btn" data-action="undo">Undo</button>` : `<span></span>`}
+    <button class="btn" data-action="next">Next conflict</button></div></div>`;
 }
 
 function workHtml(items: Item[], it: Item): string {
@@ -247,22 +245,6 @@ export function conflictsChange(t: HTMLInputElement): boolean {
   }
   if (t.id === "fa-fix") { S.draft = t.value; return true; }
   return false;
-}
-
-export function conflictsKey(e: KeyboardEvent): boolean {
-  const k = e.key;
-  const field = document.activeElement as HTMLElement | null;
-  if (S.editing && field?.id === "fa-fix") { return false; }
-  if (k === "j" || k === "J") move(1);
-  else if (k === "k" || k === "K") move(-1);
-  else if (k === "1") decide("real");
-  else if (k === "2") decide("explained");
-  else if (k === "3") decide("reading_error");
-  else if (k === "e" || k === "E") startFix();
-  else if (k === "u" || k === "U") undo();
-  else return false;
-  e.preventDefault();
-  return true;
 }
 
 /** Enter and Escape inside the correction field. */
