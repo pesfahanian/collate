@@ -64,22 +64,22 @@ function preview(): string {
   const pagesRead = Object.values(S.extraction?.pages ?? {}).filter((p) => !p.parse_failed).length;
   if (S.exFmt === "questions") {
     const qs = questions().filter((q) => q.include);
-    return `<section class="letter" aria-label="Questions letter"><p>${esc(greeting())}</p><p>${esc(LETTER_INTRO)}</p><ol style="margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px">${qs.map((q) => `<li>${esc(q.text)}</li>`).join("")}</ol><p>Thank you.</p></section>`;
+    return `<section class="letter" style="max-width:720px" aria-label="Questions letter"><p>${esc(greeting())}</p><p>${esc(LETTER_INTRO)}</p><ol>${qs.map((q) => `<li>${esc(q.text)}</li>`).join("")}</ol><p>Thank you.</p></section>`;
   }
   if (S.exFmt === "csv") {
     const rowsC = valueRows(applyCorrections(S.extraction!, S.corrections), S.report!, S.reviews, f.manifest, S.corrections);
-    return `<div class="card" style="padding:0;overflow:auto"><table class="tbl"><thead><tr>${["fact", "value_as_printed", "date_iso", "status", "decision", "file", "page", "quote"].map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
-      ${rowsC.slice(0, 10).map((r) => `<tr><td>${esc(r.fact)}</td><td class="mono small">${esc(r.value)}</td><td class="mono small">${esc(r.date_iso)}</td><td>${esc(r.status)}</td><td>${esc(r.decision)}</td><td class="mono small">${esc(r.file)}</td><td>${esc(r.page)}</td><td class="small">${esc(r.quote)}</td></tr>`).join("")}</tbody></table></div>
+    return `<div class="ruled" style="overflow:auto"><table class="tbl"><thead><tr>${["fact", "value_as_printed", "date_iso", "status", "decision", "file", "page", "quote"].map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>
+      ${rowsC.slice(0, 10).map((r) => `<tr><td>${esc(r.fact)}</td><td class="mono small">${esc(r.value)}</td><td class="mono small" style="white-space:nowrap">${esc(r.date_iso)}</td><td>${esc(r.status)}</td><td>${esc(r.decision)}</td><td class="mono small">${esc(r.file)}</td><td class="num">${esc(r.page)}</td><td class="small">${esc(r.quote)}</td></tr>`).join("")}</tbody></table></div>
       <p class="small muted title-row">First 10 of ${rowsC.length} rows ${tip("csv", "About the values file", "One row per value found, including values that were not flagged. Opens in any spreadsheet app.")}</p>`;
   }
   const date = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-  const page = (n: number, body: string) => `<section class="sheet" aria-label="Page ${n}">${body}<span class="grow"></span><span class="small muted" style="text-align:center">Page ${n}</span></section>`;
+  const page = (n: number, body: string) => `<section class="sheet" aria-label="Page ${n}">${body}<span class="grow"></span><span class="small muted mono" style="text-align:center;font-size:12px">Page ${n}</span></section>`;
   const cover = page(1, `<span class="small muted">${APP_NAME} report · prepared ${date}</span><h2 class="h-title">${esc(S.name)}</h2><span>${S.reviewer.trim() ? "Reviewed by " + esc(S.reviewer.trim()) : "Reviewer not named"}</span>
     <div class="kv"><span>Files read</span><b>${filesRead} of ${filesAll}</b><span>Pages read</span><b>${pagesRead} of ${f.pages.length}</b><span>Conflicts found</span><b>${items.length}</b><span>Real conflicts</span><b>${tally("real")}</b>
     <span>Explained</span><b>${tally("explained")}</b><span>Reading errors</span><b>${tally("reading_error")}</b><span>Not reviewed</span><b>${nOpen}</b><span>Gaps and overlaps</span><b>${nGO}</b></div>
-    <div class="small" style="border:1px solid var(--hair);border-radius:8px;padding:10px 12px"><b>How to read this report.</b> Facts were read from the pages by software and compared by fixed rules. Every value is quoted with its file and page. Values not flagged are not guaranteed correct. Decisions are the reviewer’s. This report is not legal advice.</div>
+    <div class="small" style="border:1px solid var(--rule);border-radius:2px;padding:10px 12px"><b>How to read this report.</b> Facts were read from the pages by software and compared by fixed rules. Every value is quoted with its file and page. Values not flagged are not guaranteed correct. Decisions are the reviewer’s. This report is not legal advice.</div>
     <span class="small">Not read: ${notRead.length ? esc(notRead.join(", ")) : "nothing, every file and page was read"}.</span>`);
-  const conf = S.exSec.conflicts ? page(2, `<h2 class="h-section">1. Conflicts and decisions</h2>${items.slice(0, 4).map((i) => `<div class="stack" style="gap:2px;border-top:1px solid var(--hair);padding-top:8px"><div class="foot" style="justify-content:space-between"><b>${esc(i.title)}</b><span class="small">${i.decision ? REVIEW_LABEL[i.decision] : "Not reviewed"}</span></div>
+  const conf = S.exSec.conflicts ? page(2, `<h2 class="h-section">1. Conflicts and decisions</h2>${items.slice(0, 4).map((i) => `<div class="stack" style="gap:2px;border-top:1px solid var(--rule);padding-top:8px"><div class="foot" style="justify-content:space-between"><b>${esc(i.title)}</b><span class="small">${i.decision ? REVIEW_LABEL[i.decision] : "Not reviewed"}</span></div>
     ${i.sources.slice(0, 3).map((s) => `<span class="small"><span class="mono">${esc(s.value)}</span> · ${esc(s.file)}, ${esc(s.typeLine)}</span>`).join("")}${S.exSec.notes && S.reviews[i.key]?.note ? `<span class="small">Note: ${esc(S.reviews[i.key].note)}</span>` : ""}</div>`).join("")}${items.length > 4 ? `<span class="small muted">and ${items.length - 4} more in the file</span>` : ""}`) : "";
   const third = S.exSec.timeline || S.exSec.index ? page(3, `${S.exSec.timeline ? `<h2 class="h-section">2. Timeline</h2>${marks.slice(0, 6).map((m) => `<div class="small">${esc(m.facet)} · ${esc(m.title)} · ${esc(m.from)} to ${esc(m.to)} · ${esc(m.status)}</div>`).join("")}<span class="small muted">Hatched: no document covers the period. Dashed: documents disagree. Full table follows in the report.</span>` : ""}
     ${S.exSec.index ? `<h2 class="h-section">3. Source index</h2>${rows.slice(0, 8).map((r) => `<div class="foot small" style="justify-content:space-between"><span class="mono">${esc(r.name)}${r.type ? " · " + esc(r.type) : ""}</span><span>${r.status === "bad" ? "not read" : r.pages + (r.pages === 1 ? " page" : " pages")}</span></div>`).join("")}<span class="small muted">… ${Math.max(0, rows.length - 8)} more files</span>` : ""}`) : "";
@@ -87,19 +87,19 @@ function preview(): string {
 }
 
 export function exportHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
   const nOpen = unreadCount();
   const label = { word: "Download Word report", csv: "Download values (.csv)", questions: "Download questions (.docx)" }[S.exFmt];
   const nq = questions().filter((q) => q.include).length;
   const blocked = S.exFmt === "questions" && !nq;
   return `<div class="ex"><aside class="ex-side" aria-label="Export settings"><h1 class="h-display">Export</h1>
-    <fieldset class="stack" style="border:0;margin:0;padding:0;gap:8px"><legend class="eyebrow" style="padding:0 0 6px">What to export</legend>
-    ${FORMATS.map((f) => `<label class="opt${S.exFmt === f.k ? " on" : ""}"><input type="radio" name="fmt" value="${f.k}" ${S.exFmt === f.k ? "checked" : ""}><span><b>${f.label}</b><br><span class="small muted">${f.help}</span></span></label>`).join("")}</fieldset>
-    ${S.exFmt === "word" ? `<fieldset class="stack" style="border:0;margin:0;padding:0;gap:6px"><legend class="eyebrow" style="padding:0 0 6px">Sections</legend>
-      ${SECTIONS.map(([k, l, locked]) => `<label class="title-row" style="gap:8px;min-height:32px"><input type="checkbox" data-sec="${k}" ${locked || S.exSec[k as keyof typeof S.exSec] ? "checked" : ""} ${locked ? "disabled" : ""} style="width:18px;height:18px">${l}${locked ? ` <span class="small muted">always included</span>` : ""}</label>`).join("")}</fieldset>
-      <div class="stack" style="gap:4px"><span class="title-row"><label for="reviewer" class="lab">Reviewed by</label>${tip("reviewer", "About the reviewer name", "If left empty, the report says “Reviewer not named”.")}</span>
+    <fieldset><legend class="eyebrow">What to export</legend><div class="opts">
+    ${FORMATS.map((f) => `<label class="opt${S.exFmt === f.k ? " on" : ""}"><input type="radio" name="fmt" value="${f.k}" ${S.exFmt === f.k ? "checked" : ""}><span><b>${f.label}</b><br><span class="small muted">${f.help}</span></span></label>`).join("")}</div></fieldset>
+    ${S.exFmt === "word" ? `<fieldset class="secs"><legend class="eyebrow">Sections</legend>
+      ${SECTIONS.map(([k, l, locked]) => `<label><input type="checkbox" data-sec="${k}" ${locked || S.exSec[k as keyof typeof S.exSec] ? "checked" : ""} ${locked ? "disabled" : ""}>${l}${locked ? ` <span class="small muted">always included</span>` : ""}</label>`).join("")}</fieldset>
+      <div class="stack" style="gap:4px"><span class="title-row" style="gap:2px"><label for="reviewer" class="lab">Reviewed by</label>${tip("reviewer", "About the reviewer name", "If left empty, the report says “Reviewer not named”.")}</span>
       <input class="input" id="reviewer" value="${esc(S.reviewer)}" placeholder="Your name, as it should appear" autocomplete="off"></div>` : ""}
-    ${nOpen && S.exFmt !== "questions" ? `<div class="title-row" style="align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;background:var(--ochre-bg);border:1px solid rgba(122,79,0,.45)">${SHAPE.warn()}<span><b>${nOpen} conflict${nOpen === 1 ? " is" : "s are"} not decided yet.</b> ${nOpen === 1 ? "It" : "They"} will be listed as Not reviewed. <button class="link" style="min-height:0" data-action="go" data-tab="conflicts">Review ${nOpen === 1 ? "it" : "them"} first</button></span></div>` : ""}
+    ${nOpen && S.exFmt !== "questions" ? `<div class="notebox warn">${SHAPE.warn()}<span><b>${nOpen} conflict${nOpen === 1 ? " is" : "s are"} not decided yet.</b> ${nOpen === 1 ? "It" : "They"} will be listed as Not reviewed. <button class="link" style="min-height:0;display:inline" data-action="go" data-tab="conflicts">Review ${nOpen === 1 ? "it" : "them"} first</button></span></div>` : ""}
     <button class="btn primary big" data-action="ex-download" ${blocked ? "disabled" : ""}>${blocked ? "Download questions (no questions included)" : label}</button>
     <span role="status" class="small muted">${S.exSaved ? `Saved ${esc(S.exSaved)} to your Downloads folder.` : ""}</span><div class="grow"></div>${AMBER}</aside>
     <main class="ex-main" aria-label="Preview"><div class="eyebrow">Preview · ${S.exFmt === "word" ? "Word report, first 3 pages" : S.exFmt === "csv" ? "values table" : "questions letter"}</div>${preview()}</main></div>`;
