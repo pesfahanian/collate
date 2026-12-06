@@ -91,14 +91,13 @@ function textHtml(s: Src): string {
 function viewerHtml(it: Item): string {
   const n = it.sources.length;
   const L = Math.min(S.placed.left, n - 1), R = Math.min(S.placed.right, n - 1);
-  const tabs = it.sources.map((s, j) => `<div class="stab">${markIcon(s.mark)}<span class="stab-name"><span class="mono">${esc(s.file)}</span><span class="small muted">${esc(s.typeLine)}</span></span><span class="stab-acts">
-    ${j === L || j === R ? `<span class="shown">${j === L ? "Left" : "Right"}</span>` : ""}
-    ${!(j === L || j === R) && n > 2 ? `<button class="btn sm" data-action="place" data-state="left" data-i="${j}" aria-label="Show ${esc(s.file)} on the left">Show left</button><button class="btn sm" data-action="place" data-state="right" data-i="${j}" aria-label="Show ${esc(s.file)} on the right">Show right</button>` : ""}</span></div>`).join("");
+  const tabs = it.sources.map((s, j) => `<div class="stab${j === R ? " on" : ""}"><button class="stab-pick" data-action="src" data-i="${j}" aria-pressed="${j === R}" aria-label="Compare ${esc(s.file)}${j === L ? " (already on the left)" : ""}">${markIcon(s.mark)}<span class="stab-name"><span class="mono">${esc(s.file)}</span><span class="small muted">${esc(s.typeLine)}</span></span></button><span class="stab-acts">
+    ${j === L ? `<span class="shown">Left</span>` : j === R ? `<span class="shown">Right</span>${n > 2 ? `<button class="btn sm" data-action="swap" aria-label="Move ${esc(s.file)} to the left">Move to left</button>` : ""}` : ""}</span></div>`).join("");
   return `<div class="viewer"><div class="vh"><h2 class="eyebrow">Pages</h2>
     <div role="toolbar" aria-label="Page viewer" class="toolbar"><span class="seg"><button data-action="mode" data-state="image" aria-pressed="${S.mode === "image"}">Page images</button><button data-action="mode" data-state="text" aria-pressed="${S.mode === "text"}">Extracted text</button></span>
       <span class="vsep" aria-hidden="true"></span><button class="btn sm sq" data-action="zoom" data-i="-25" aria-label="Zoom out">−</button><span class="mono small" style="min-width:40px;text-align:center">×${S.zoom / 100}</span><button class="btn sm sq" data-action="zoom" data-i="25" aria-label="Zoom in">+</button></div></div>
     <div role="group" aria-label="Documents in this conflict" class="stabs">${tabs}</div>
-    ${n > 2 ? `<span class="small muted">Showing 2 of ${n} documents. Use “Show left” or “Show right” to swap.</span>` : ""}
+    ${n > 2 ? `<span class="small muted">Click a document to compare it with the one on the left.</span>` : ""}
     ${S.mode === "text" ? `<span class="title-row small muted">Facts read from the page ${tip("text", "About the extracted text", "The page image is the evidence. Switch back to check.", true)}</span>` : ""}
     <div class="panes">${paneHtml("Left", it.sources[L])}${paneHtml("Right", it.sources[R])}</div></div>`;
 }
@@ -228,6 +227,7 @@ export async function conflictsAction(t: HTMLElement, _e: Event): Promise<boolea
   else if (a === "save-fix") saveFix();
   else if (a === "cancel-fix") { S.editing = false; ctl.render(); }
   else if (a === "src") { const i = Number(t.dataset.i); S.srcSel = i; const { cur } = cache; if (cur && i !== S.placed.left && i !== S.placed.right) S.placed.right = i; S.editing = false; ctl.render(); }
+  else if (a === "swap") { const { left, right } = S.placed; S.placed = { left: right, right: left }; S.srcSel = S.placed.left; ctl.render(); }
   else if (a === "place") { const i = Number(t.dataset.i); if (t.dataset.state === "left") S.placed.left = i; else S.placed.right = i; S.srcSel = i; ctl.render(); }
   else if (a === "mode") { S.mode = t.dataset.state as "image" | "text"; ctl.render(); }
   else if (a === "zoom") { S.zoom = Math.min(200, Math.max(75, S.zoom + Number(t.dataset.i))); ctl.render(); }
