@@ -55,40 +55,40 @@ function chart(ms: ReturnType<typeof model>, shown: TMark[]): string {
     return `<div class="tl-row"><div class="tl-name">${f}</div><div class="tl-lane" style="height:${lanes * 38 + 12}px">${grid.join("")}${mk.map((m) => bar(m, win)).join("")}</div></div>`;
   }).join("");
   const key = (cls: string, label: string) => `<span class="title-row" style="gap:6px"><span class="tl-key ${cls}" aria-hidden="true"></span>${label}</span>`;
-  return `<div class="card" style="padding:0;overflow:hidden"><div class="tl-scroll"><div class="tl-axis"><div class="tl-name small muted" style="font-weight:600">Facet</div><div class="tl-lane" style="height:34px">${ticks.join("")}</div></div>${rows || `<p class="muted" style="padding:16px">Nothing to show for the facets selected.</p>`}</div></div>
-    <div class="foot small" style="gap:16px">${key("period", "Period")}${key("openstart", "Start not stated")}${key("lastdoc", "Last document")}${key("gapbar", "Gap")}${key("overlap", "Overlap")}${key("disputed", "Disputed")}<span class="title-row" style="gap:6px">${SHAPE.event(14)}Event</span>
+  return `<div class="ruled" style="overflow:hidden"><div class="tl-scroll"><div class="tl-axis"><div class="tl-name muted" style="font-size:12px">Facet</div><div class="tl-lane" style="height:34px">${ticks.join("")}</div></div>${rows || `<p class="muted" style="padding:16px">Nothing to show for the facets selected.</p>`}</div></div>
+    <div class="foot small muted" style="gap:6px 16px">${key("period", "Period")}${key("openstart", "Start not stated")}${key("lastdoc", "Last document")}${key("gapbar", "Gap")}${key("overlap", "Overlap")}${key("disputed", "Disputed")}<span class="title-row" style="gap:6px">${SHAPE.event(14)}Event</span>
       ${tip("legend", "What the marks mean", "Period: a span of time with a source. Start not stated: a document gives only the end date. Last document: the period ends at the last date a document supports. Gap: no document covers the period. Overlap: two periods of the same kind at once. Disputed: documents give different dates. Event: a single date, such as an entry.")}</div>`;
 }
 
 function table(shown: TMark[]): string {
   const rows = [...shown].sort((a, b) => a.a - b.a);
-  return `<div class="card" style="padding:0;overflow:auto"><table class="tbl"><thead><tr><th scope="col">Facet</th><th scope="col">What</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Status</th><th scope="col">Sources</th></tr></thead><tbody>
-    ${rows.map((m) => `<tr><td>${m.facet}</td><td><button class="link" style="text-align:left" data-action="tl-pick" data-id="${m.id}">${esc(m.title)}</button></td><td>${esc(m.from)}</td><td>${esc(m.to)}</td><td>${statusChip(m)}</td>
+  return `<div class="ruled" style="overflow:auto"><table class="tbl"><thead><tr><th scope="col">Facet</th><th scope="col">What</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Status</th><th scope="col">Sources</th></tr></thead><tbody>
+    ${rows.map((m) => `<tr><td>${m.facet}</td><td><button class="link" data-action="tl-pick" data-id="${m.id}">${esc(m.title)}</button></td><td class="mono" style="white-space:nowrap">${esc(m.from)}</td><td class="mono" style="white-space:nowrap">${esc(m.to)}</td><td>${statusChip(m)}</td>
       <td class="mono small">${m.sources.map((s) => `${esc(s.file)} p. ${s.pageNo}`).join("; ") || "None"}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function aside(m: TMark | undefined): string {
   if (!m) return `<aside class="tl-aside" aria-label="Selected mark"><p class="muted">Choose a mark to see its sources.</p></aside>`;
-  return `<aside class="tl-aside" aria-label="Selected mark">${statusChip(m)}<h2 class="h-title">${esc(m.title)}</h2><span class="muted">${esc(m.from)}${m.to !== m.from ? " to " + esc(m.to) : ""}</span>
-    <div class="eyebrow">Sources</div>
-    ${m.sources.map((s) => `<button class="srccard" data-action="open-page" data-page="${esc(s.page)}" data-quote="${esc(s.quote)}"><span><span class="mono small" style="font-weight:600">${esc(s.file)}</span>${s.type ? `<span class="small muted"> · ${esc(s.type)}</span>` : ""} <span class="small">p. ${s.pageNo}</span></span>
-      <span class="mono small">“${esc(s.quote)}”</span><span class="link" style="min-height:0">Open the page</span></button>`).join("")}
+  return `<aside class="tl-aside" aria-label="Selected mark">${statusChip(m)}<h2 class="h-title">${esc(m.title)}</h2><span class="muted mono small">${esc(m.from)}${m.to !== m.from ? " to " + esc(m.to) : ""}</span>
+    <h3 class="eyebrow" style="margin-top:8px;padding-bottom:6px;border-bottom:1px solid var(--rule)">Sources</h3>
+    ${m.sources.map((s) => `<button class="srccard" data-action="open-page" data-page="${esc(s.page)}" data-quote="${esc(s.quote)}"><span><span class="mono small" style="font-weight:600">${esc(s.file)}</span>${s.type ? `<span class="small muted"> · ${esc(s.type)}</span>` : ""} <span class="small mono">p. ${s.pageNo}</span></span>
+      <span class="quote" style="border:0;padding:0"><q>${esc(s.quote)}</q></span><span class="link small" style="min-height:0;font-size:13px">Open the page</span></button>`).join("")}
     ${m.sources.length ? "" : `<p class="muted">No document covers this period.</p>`}
-    ${m.question ? `<div class="stack" style="gap:4px"><div class="eyebrow">Question for the client</div><p style="font:16px/23px var(--serif)">${esc(m.question)}</p><button class="link" style="align-self:flex-start;min-height:0;font-size:13px" data-action="go" data-tab="questions">Edit in Questions</button></div>` : ""}</aside>`;
+    ${m.question ? `<div class="stack" style="gap:4px;margin-top:8px"><h3 class="eyebrow">Question for the client</h3><p class="qtext">${esc(m.question)}</p><button class="link" style="align-self:flex-start;min-height:0;font-size:13px" data-action="go" data-tab="questions">Edit in Questions</button></div>` : ""}</aside>`;
 }
 
 export function timelineHtml(): string {
-  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
+  if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p>${AMBER}</main>`;
   const ms = model();
   const shown = ms.marks.filter((m) => !S.tlOff[m.facet]);
   const sel = ms.marks.find((m) => m.id === S.tlSel) ?? ms.marks.find((m) => m.status !== "ok" && m.status !== "one") ?? ms.marks[0];
   if (!ms.marks.length) return `<main class="page"><div class="title-row"><h1 class="h-display">Timeline</h1></div><p class="muted">No dated residences, jobs, entries or marriages were read.</p>${AMBER}</main>`;
   const seg = (name: string, label: string, on: boolean, a: string) => `<button data-action="${a}" data-state="${name}" aria-pressed="${on}">${label}</button>`;
-  return `<div class="tl"><main class="tl-main"><div class="foot" style="justify-content:space-between"><div class="title-row"><h1 class="h-display">Timeline for ${ms.people.length > 1 ? `<select class="input" id="tl-person" aria-label="Person" style="width:auto;font:600 22px var(--serif);height:40px">${ms.people.map((p) => `<option ${p === ms.person ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>` : esc(ms.person)}</h1>
+  return `<div class="tl"><main class="tl-main"><div class="foot" style="justify-content:space-between"><div class="title-row"><h1 class="h-display">Timeline for ${ms.people.length > 1 ? `<select class="input" id="tl-person" aria-label="Person" style="width:auto;font:600 20px var(--sans);height:36px">${ms.people.map((p) => `<option ${p === ms.person ? "selected" : ""}>${esc(p)}</option>`).join("")}</select>` : esc(ms.person)}</h1>
     ${tip("intro", "About the timeline", "Built from the dates on the pages. Each mark shows its sources. Gaps are stretches with no address on record. Nothing is guessed.")}</div>
     <div class="foot"><span class="seg" role="group" aria-label="View">${seg("chart", "Timeline", S.tlView === "chart", "tl-view")}${seg("table", "Table", S.tlView === "table", "tl-view")}</span>
     ${ms.close ? `<span class="seg" role="group" aria-label="Zoom">${seg("all", `${ms.y0} to ${ms.y1 - 1}`, S.tlZoom === "all", "tl-zoom")}${seg("close", `${ms.y1 - 5} to ${ms.y1 - 1}`, S.tlZoom === "close", "tl-zoom")}</span>` : ""}</div></div>
-    <div class="foot small" role="group" aria-label="Facets shown"><span class="muted">Show:</span>${FACETS.map((f) => `<label class="title-row" style="gap:6px"><input type="checkbox" data-facet="${f}" ${S.tlOff[f] ? "" : "checked"} style="width:18px;height:18px">${f}</label>`).join("")}</div>
+    <div class="foot small facets" style="gap:6px 16px" role="group" aria-label="Facets shown"><span class="eyebrow">Show</span>${FACETS.map((f) => `<label><input type="checkbox" data-facet="${f}" ${S.tlOff[f] ? "" : "checked"}>${f}</label>`).join("")}</div>
     ${S.tlView === "chart" ? chart(ms, shown) : table(shown)}${AMBER}</main>${aside(sel)}</div>`;
 }
 

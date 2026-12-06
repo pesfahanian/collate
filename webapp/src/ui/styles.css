@@ -121,13 +121,11 @@ select.input { padding-right: 4px; }
 .notebox svg { flex: none; margin-top: 2px; }
 
 /* ---- dialogs */
-.scrim { position: fixed; inset: 0; z-index: 50; background: rgba(22,24,29,.32); display: flex; align-items: center; justify-content: center; padding: 24px; animation: fade 140ms ease-out; }
-.dlg { width: 480px; max-width: 100%; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; box-shadow: var(--float); padding: 24px; display: flex; flex-direction: column; gap: 12px; animation: rise 160ms ease-out; }
+.scrim { position: fixed; inset: 0; z-index: 50; background: rgba(22,24,29,.32); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.dlg { width: 480px; max-width: 100%; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; box-shadow: var(--float); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
 .dlg .acts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--rule); }
 .dlg .acts .grow { flex: 1; }
 .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
-@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 /* ---- shared */
 .stack { display: flex; flex-direction: column; gap: 10px; }
