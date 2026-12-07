@@ -11,7 +11,7 @@ export const READER = "openrouter:google/gemini-3.5-flash-lite";
  *  OpenRouter reports the real one per call ("served by"); this is the name to confirm before anyone outside sees the app. */
 export const PROVIDER_NAME = "Google (Vertex AI)";
 /** Set to true once the name above has been checked. The production build prints a loud warning while this is false. */
-export const PROVIDER_CONFIRMED = false;
+export const PROVIDER_CONFIRMED = true;
 
 /** false: the demo reads the sample case only ("Choose a folder" is replaced by the sample case).
  *  true: the person may choose their own folder. Keep false until the provider terms are confirmed. */

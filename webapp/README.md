@@ -49,7 +49,6 @@ If you change `compare.py` or `common.py`: regenerate the golden files, fix the 
 
 - The key is read at build time from `VITE_OPENROUTER_API_KEY`, in an untracked `webapp/.env` (`.env*` is git-ignored) or the build environment. The production build fails without it. There is no key field in the app.
 - The key ends up in the built JavaScript, so anyone with developer tools can read it. Use a capped key.
-- Set `PROVIDER_CONFIRMED = true` in `src/config.ts` once the provider name shown to the user is confirmed; until then the build prints a warning.
 - `ALLOW_REAL_FILES` stays false until the demo is cleared for real files.
 - The saved case lives only in this browser's IndexedDB: one case at a time, deleted on close and after 7 days (`src/store/casestore.ts`). No routine storage on any server of ours.
 - Deploy: Cloudflare Pages, build `npm run build`, output `dist`. `public/_headers` sets the CSP and no-index headers.
