@@ -1,5 +1,6 @@
 /** Export: Word report, all values (CSV), questions letter. Same code builds the preview and the download. */
 import { APP_NAME, READER } from "../../config";
+import { buildSummaryPdf } from "../../export/summarypdf";
 import { download } from "../../export/csv";
 import { buildDocx, buildQuestionsDocx, buildSummaryDocx, summaryGroups } from "../../export/docx";
 import { buildValuesCsv, valueRows } from "../../export/valuescsv";
@@ -14,6 +15,7 @@ import { fileRows, problems } from "./files";
 
 const FORMATS = [
   { k: "summary", label: "Case summary (.docx)", help: "What was compared, what agreed across documents, and the timeline. Works for any case." },
+  { k: "summarypdf", label: "Case summary (.pdf)", help: "The same summary as a PDF, to print or attach." },
   { k: "word", label: "Word report (.docx)", help: "Summary, conflicts with your decisions, timeline and source index." },
   { k: "csv", label: "All values (.csv)", help: "Every value found, with its quote, file and page. For a spreadsheet." },
   { k: "questions", label: "Questions for the client (.docx)", help: "The questions you included, ready to send." },
@@ -21,7 +23,7 @@ const FORMATS = [
 const SECTIONS = [["cover", "Cover summary", true], ["conflicts", "Conflicts with decisions", false], ["timeline", "Timeline", false], ["index", "Source index", false], ["notes", "Your notes", false]] as const;
 
 const base = () => (S.name.trim().replace(/[^A-Za-z0-9]+/g, "_") || "case") + "_" + APP_NAME;
-const fileName = (f: string) => ({ word: base() + "_report.docx", summary: base() + "_summary.docx", csv: base() + "_values.csv", questions: base() + "_questions.docx" }[f]!);
+const fileName = (f: string) => ({ word: base() + "_report.docx", summary: base() + "_summary.docx", summarypdf: base() + "_summary.pdf", csv: base() + "_values.csv", questions: base() + "_questions.docx" }[f]!);
 
 /** The report with the neutral question wording, so the Word file and the screen say the same thing. */
 function reportForExport() {
@@ -42,20 +44,20 @@ function reportForExport() {
   return { ...r, conflicts: r.conflicts.map((c) => ({ ...c, classes: printed(c), question: q.get(`${c.category}|${c.pages.join(",")}`) ?? c.question })), gaps: r.gaps.map((g, i) => ({ ...g, question: gaps[i]?.question ?? g.question })) };
 }
 
-export async function runExport(fmt: "word" | "csv" | "questions" | "summary", allSections = false): Promise<string> {
+export async function runExport(fmt: "word" | "csv" | "questions" | "summary" | "summarypdf", allSections = false): Promise<string> {
   if (!S.report || !S.extraction) return "";
   const name = fileName(fmt);
   if (fmt === "csv") {
     const ex = applyCorrections(S.extraction, S.corrections);
     download(name, buildValuesCsv(valueRows(ex, S.report, S.reviews, S.folder?.manifest ?? [], S.corrections)), "text/csv;charset=utf-8");
-  } else if (fmt === "summary") {
+  } else if (fmt === "summary" || fmt === "summarypdf") {
     const ex = applyCorrections(S.extraction, S.corrections);
     const rows = valueRows(ex, S.report, S.reviews, S.folder?.manifest ?? [], S.corrections);
-    const blob = await buildSummaryDocx(reportForExport(), rows, {
+    const blob = await (fmt === "summarypdf" ? buildSummaryPdf : buildSummaryDocx)(reportForExport(), rows, {
       caseName: S.name || "Case", model: String(S.extraction.model ?? READER), zdr: !!S.extraction.zdr, sample: !!S.folder?.sample, appName: APP_NAME,
       manifest: S.folder?.manifest ?? [], pageIds: S.folder?.pages.map((p) => p.id) ?? Object.keys(S.extraction.pages), pages: S.extraction.pages, skipped: S.folder?.skipped ?? [], reviewer: S.reviewer,
     });
-    download(name, blob, "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    download(name, blob, fmt === "summarypdf" ? "application/pdf" : "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
   } else if (fmt === "questions") {
     const qs = questions().filter((q) => q.include).map((q) => q.text);
     download(name, await buildQuestionsDocx(greeting(), LETTER_INTRO, qs, APP_NAME), "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
@@ -86,7 +88,7 @@ function preview(): string {
     const qs = questions().filter((q) => q.include);
     return `<section class="letter" style="max-width:720px" aria-label="Questions letter"><p>${esc(greeting())}</p><p>${esc(LETTER_INTRO)}</p><ol>${qs.map((q) => `<li>${esc(q.text)}</li>`).join("")}</ol><p>Thank you.</p></section>`;
   }
-  if (S.exFmt === "summary") {
+  if (S.exFmt === "summary" || S.exFmt === "summarypdf") {
     const g = summaryGroups(valueRows(applyCorrections(S.extraction!, S.corrections), S.report!, S.reviews, f.manifest, S.corrections));
     const tbl = (h: string, xs: typeof g.confirmed) => xs.length ? `<h2 class="h-section">${h}</h2>${xs.slice(0, 8).map((x) => `<div class="small" style="border-top:1px solid var(--rule);padding-top:6px"><b>${esc(x.fact)}</b> · <span class="mono">${esc(x.value)}</span><br><span class="muted">${esc(x.where.slice(0, 3).join("; "))}${x.where.length > 3 ? ` and ${x.where.length - 3} more` : ""}</span></div>`).join("")}${xs.length > 8 ? `<span class="small muted">and ${xs.length - 8} more in the file</span>` : ""}` : "";
     return `<section class="sheet" aria-label="Case summary"><span class="small muted">${APP_NAME} case summary</span><h2 class="h-title">${esc(S.name)}</h2>
@@ -116,7 +118,7 @@ function preview(): string {
 export function exportHtml(): string {
   if (!S.report) return `<main class="page"><p class="muted">Nothing has been read yet.</p></main>`;
   const nOpen = unreadCount();
-  const label = { summary: "Download case summary", word: "Download Word report", csv: "Download values (.csv)", questions: "Download questions (.docx)" }[S.exFmt];
+  const label = { summarypdf: "Download case summary (.pdf)", summary: "Download case summary", word: "Download Word report", csv: "Download values (.csv)", questions: "Download questions (.docx)" }[S.exFmt];
   const nq = questions().filter((q) => q.include).length;
   const blocked = S.exFmt === "questions" && !nq;
   return `<div class="ex"><aside class="ex-side" aria-label="Export settings"><h1 class="h-display">Export</h1>
@@ -129,7 +131,7 @@ export function exportHtml(): string {
     ${nOpen && S.exFmt !== "questions" ? `<div class="notebox warn">${SHAPE.warn()}<span><b>${nOpen} conflict${nOpen === 1 ? " is" : "s are"} not decided yet.</b> ${nOpen === 1 ? "It" : "They"} will be listed as Not reviewed. <button class="link" style="min-height:0;display:inline" data-action="go" data-tab="conflicts">Review ${nOpen === 1 ? "it" : "them"} first</button></span></div>` : ""}
     <button class="btn primary big" data-action="ex-download" ${blocked ? "disabled" : ""}>${blocked ? "Download questions (no questions included)" : label}</button>
     <span role="status" class="small muted">${S.exSaved ? `Saved ${esc(S.exSaved)} to your Downloads folder.` : ""}</span><div class="grow"></div></aside>
-    <main class="ex-main" aria-label="Preview"><div class="eyebrow">Preview · ${S.exFmt === "summary" ? "case summary, first part" : S.exFmt === "word" ? "Word report, first 3 pages" : S.exFmt === "csv" ? "values table" : "questions letter"}</div>${preview()}</main></div>`;
+    <main class="ex-main" aria-label="Preview"><div class="eyebrow">Preview · ${S.exFmt === "summary" || S.exFmt === "summarypdf" ? "case summary, first part" : S.exFmt === "word" ? "Word report, first 3 pages" : S.exFmt === "csv" ? "values table" : "questions letter"}</div>${preview()}</main></div>`;
 }
 
 export async function exportAction(t: HTMLElement): Promise<void> {

@@ -43,7 +43,7 @@ export interface State {
   summary: boolean;
   tlPerson: string; tlView: "chart" | "table"; tlZoom: "all" | "close"; tlOff: Record<string, boolean>; tlSel: string;
   qEditing: string; qDraft: string; copied: boolean;
-  exFmt: "word" | "csv" | "questions" | "summary"; exSec: { conflicts: boolean; timeline: boolean; index: boolean; notes: boolean }; exSaved: string;
+  exFmt: "word" | "csv" | "questions" | "summary" | "summarypdf"; exSec: { conflicts: boolean; timeline: boolean; index: boolean; notes: boolean }; exSaved: string;
   noRead: string[];
   pageView: { page: string; quote: string } | null;
   allShown: boolean;
