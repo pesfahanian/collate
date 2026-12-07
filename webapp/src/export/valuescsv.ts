@@ -16,9 +16,11 @@ export function valueRows(ex: Extraction, report: Report, reviews: Record<string
     const decision = REVIEW_LABEL[reviews[conflictKey(c)]?.state ?? ""] === "Not reviewed" ? "" : REVIEW_LABEL[reviews[conflictKey(c)]?.state ?? ""];
     for (const p of c.pages) inConf.set(`${p}|${c.category}`, { status: c.status === "needs_look" ? "unverified" : "conflict", decision });
   }
+  /** Two dates that are the same day count as the same value, however each document prints them. */
+  const canon = (f: { attribute: string; value: string }, lang: string) => `${f.attribute}|${(DATE_ATTRS.has(f.attribute) ? parseDate(f.value, lang || "en")?.iso() : "") || normText(f.value)}`;
   const docsFor = new Map<string, Set<string>>();
   for (const [pid, r] of Object.entries(ex.pages)) for (const f of r.facts) {
-    const k = `${f.attribute}|${normText(f.value)}`;
+    const k = canon(f, r.language);
     if (!docsFor.has(k)) docsFor.set(k, new Set());
     docsFor.get(k)!.add(pid.split("_p")[0]);
   }
@@ -27,7 +29,7 @@ export function valueRows(ex: Extraction, report: Report, reviews: Record<string
     for (const f of ex.pages[pid].facts) {
       const c = inConf.get(`${pid}|${f.attribute}`);
       const fix = corrections.find((x) => x.page === pid && x.attribute === f.attribute && x.to === f.value);
-      const status = c ? c.status : f.confidence < 0.6 ? "unverified" : (docsFor.get(`${f.attribute}|${normText(f.value)}`)?.size ?? 1) > 1 ? "confirmed" : "not_flagged";
+      const status = c ? c.status : f.confidence < 0.6 ? "unverified" : (docsFor.get(canon(f, ex.pages[pid].language))?.size ?? 1) > 1 ? "confirmed" : "not_flagged";
       const iso = DATE_ATTRS.has(f.attribute) ? parseDate(f.value, ex.pages[pid].language || "en")?.iso() ?? "" : "";
       rows.push({
         fact: f.attribute + (f.start || f.end ? ` (${f.start ?? ""} to ${f.end ?? ""})` : ""), value: f.value, date_iso: iso, status, decision: c?.decision ?? "",

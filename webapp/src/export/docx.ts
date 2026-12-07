@@ -115,12 +115,12 @@ export async function buildQuestionsDocx(greeting: string, intro: string, questi
   return Packer.toBlob(new Document({ sections: [{ children: kids }], creator: appName, title: "Questions for the client" }));
 }
 
-export interface SummaryRow { fact: string; value: string; file: string; page: string; status: string }
+export interface SummaryRow { fact: string; value: string; date_iso?: string; file: string; page: string; status: string }
 const nice = (a: string) => { const t = a.replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
 
 /** What was compared and what agreed, for any case. Rows come from the values table: "confirmed" means the same value in another document. */
 export function summaryGroups(rows: SummaryRow[]) {
-  const key = (r: SummaryRow) => r.fact.replace(/ \(.*\)$/, "") + "|" + r.value.trim().toLowerCase();
+  const key = (r: SummaryRow) => r.fact.replace(/ \(.*\)$/, "") + "|" + (r.date_iso || r.value.trim().toLowerCase());
   const group = (status: string) => {
     const m = new Map<string, { fact: string; value: string; where: string[] }>();
     for (const r of rows.filter((x) => x.status === status)) {
