@@ -63,7 +63,10 @@ function summaryHtml(items: Item[]): string {
   const nq = items.filter((i) => i.decision === "real").length;
   return `<section aria-label="Review finished" class="card" style="max-width:720px;padding:28px 32px;gap:16px"><span class="chip conf">${SHAPE.conf()}Review finished</span>
     <h2 class="h-display title-row">All ${items.length} conflicts reviewed ${tip("done", "About changing a decision", "To change a decision, choose the conflict in the list.")}</h2>
-    <div class="stack" style="gap:0;border-top:1px solid var(--ink)">${rows}</div><div class="foot" style="padding-top:4px"><button class="btn primary big" data-action="go" data-tab="questions">Check ${nq} question${nq === 1 ? "" : "s"} for the client</button><button class="btn big" data-action="go" data-tab="export">Export report</button></div></section>`;
+    <div class="stack" style="gap:0;border-top:1px solid var(--ink)">${rows}</div><div class="foot" style="padding-top:4px">${nq
+      ? `<button class="btn primary big" data-action="go" data-tab="questions">Check ${nq} question${nq === 1 ? "" : "s"} for the client</button><button class="btn big" data-action="go" data-tab="export">Export report</button>`
+      : `<button class="btn primary big" data-action="ex-summary">Download case summary</button><button class="btn big" data-action="go" data-tab="export">More exports</button>`}</div>
+    <span role="status" class="small muted">${S.exSaved ? `Saved ${esc(S.exSaved)} to your Downloads folder.` : ""}</span></section>`;
 }
 
 const pgNo = (s: Src) => s.page.split("_p")[1];
