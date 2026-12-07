@@ -114,3 +114,46 @@ export async function buildQuestionsDocx(greeting: string, intro: string, questi
   const kids: Paragraph[] = [p(greeting), p(intro), ...questions.map((q, i) => p(`${i + 1}. ${q}`)), p("Thank you.")];
   return Packer.toBlob(new Document({ sections: [{ children: kids }], creator: appName, title: "Questions for the client" }));
 }
+
+export interface SummaryRow { fact: string; value: string; file: string; page: string; status: string }
+const nice = (a: string) => { const t = a.replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+
+/** What was compared and what agreed, for any case. Rows come from the values table: "confirmed" means the same value in another document. */
+export function summaryGroups(rows: SummaryRow[]) {
+  const key = (r: SummaryRow) => r.fact.replace(/ \(.*\)$/, "") + "|" + r.value.trim().toLowerCase();
+  const group = (status: string) => {
+    const m = new Map<string, { fact: string; value: string; where: string[] }>();
+    for (const r of rows.filter((x) => x.status === status)) {
+      const g = m.get(key(r)) ?? { fact: nice(r.fact), value: r.value, where: [] };
+      const w = `${r.file}, p. ${r.page}`; if (!g.where.includes(w)) g.where.push(w);
+      m.set(key(r), g);
+    }
+    return [...m.values()];
+  };
+  return { confirmed: group("confirmed"), single: group("not_flagged") };
+}
+
+export async function buildSummaryDocx(report: Report, rows: SummaryRow[], meta: DocxMeta): Promise<Blob> {
+  const { confirmed, single } = summaryGroups(rows);
+  const app = meta.appName ?? "Collate";
+  const filesRead = meta.manifest.length, pages = meta.pageIds.length;
+  const kids: (Paragraph | Table)[] = [
+    new Paragraph({ text: `${app} case summary`, heading: HeadingLevel.TITLE }),
+    p(`${meta.caseName}${meta.sample ? " (synthetic sample)" : ""}`, { bold: true }),
+    p(meta.reviewer.trim() ? `Reviewed by ${meta.reviewer.trim()}` : "Reviewer not named", { bold: true }),
+    p(`Generated ${new Date().toISOString().slice(0, 10)}.`, { italics: true, size: 18 }),
+    table([["Files read", String(filesRead)], ["Pages read", String(pages)], ["People", String(report.summary.people)], ["Values compared", String(report.summary.facts)],
+      ["Conflicts found", String(report.summary.conflicts)], ["Timeline gaps", String(report.summary.gaps)]], [50, 50], false),
+    p(report.summary.conflicts ? `${report.summary.conflicts} conflict${report.summary.conflicts === 1 ? " was" : "s were"} found. They are listed in the Word report.` : "No conflicts were found: no value disagreed between documents.", { bold: true }),
+    new Paragraph({ text: "Confirmed in more than one document", heading: HeadingLevel.HEADING_1 }),
+    ...(confirmed.length ? [table([["Item", "Value", "Where it appears"], ...confirmed.map((g) => [g.fact, g.value, g.where.join("; ")])], [20, 30, 50])] : [p("None.")]),
+    new Paragraph({ text: "Appears in one document only (not compared)", heading: HeadingLevel.HEADING_1 }),
+    p("These values have nothing to be compared with. Check anything that matters against the page.", { size: 20 }),
+    ...(single.length ? [table([["Item", "Value", "Where"], ...single.map((g) => [g.fact, g.value, g.where.join("; ")])], [20, 30, 50])] : [p("None.")]),
+    new Paragraph({ text: "Timeline", heading: HeadingLevel.HEADING_1 }),
+    table([["Date", "Event", "Who", "Pages"], ...report.timeline.map((e) => [e.date, e.label, e.who, pageRefs(e.pages, meta.manifest)])], [15, 35, 20, 30]),
+    ...report.gaps.map((g) => p(`GAP ${g.start} to ${g.end} (${g.days} days): no documented address`, { bold: true })),
+    p("How to read this: software copied each value from the pages and compared the values by fixed rules. Values not flagged are not guaranteed correct.", { italics: true, size: 18 }),
+  ];
+  return Packer.toBlob(new Document({ sections: [{ children: kids }], creator: app, title: `${app} case summary` }));
+}

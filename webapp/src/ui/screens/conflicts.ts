@@ -50,8 +50,9 @@ function noneHtml(items: Item[]): string {
     ${nGap || nUn ? "" : `<span class="chip conf">${SHAPE.conf()}Compared</span>`}<h1 class="h-display" id="none-title">No conflicts found</h1>
     <p>Collate compared <span class="mono">${r.summary.facts}</span> facts across <span class="mono">${f.manifest.length}</span> files (<span class="mono">${f.pages.length}</span> pages) and found no values that disagree.</p>
     <div class="notebox warn">${SHAPE.note()}<span>This does not mean every value is right. <b>${oneSource().length} value${oneSource().length === 1 ? ' appears' : 's appear'} in only one document</b>, so there was nothing to compare them with.</span></div>${extra}
-    <div class="foot" style="padding-top:4px"><button class="btn primary big" data-action="go" data-tab="export">Export report</button><button class="btn big" data-action="go" data-tab="timeline">Open the timeline</button>
-    <button class="btn big" data-action="go" data-tab="questions">Questions for the client</button><button class="btn big" data-action="go" data-tab="values">See values with one source</button></div></section>`;
+    <div class="foot" style="padding-top:4px"><button class="btn primary big" data-action="ex-summary">Download case summary</button><button class="btn big" data-action="go" data-tab="export">More exports</button><button class="btn big" data-action="go" data-tab="timeline">Open the timeline</button>
+    <button class="btn big" data-action="go" data-tab="questions">Questions for the client</button><button class="btn big" data-action="go" data-tab="values">See values with one source</button></div>
+    <span role="status" class="small muted">${S.exSaved ? `Saved ${esc(S.exSaved)} to your Downloads folder.` : ""}</span></section>`;
 }
 
 function summaryHtml(items: Item[]): string {
