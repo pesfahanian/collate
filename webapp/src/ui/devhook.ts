@@ -19,7 +19,7 @@ export function installDevHook(): void {
       const pages: Record<string, PageResult> = {
         D01_p1: page("birth_certificate", [f("full_name", N, N, `Nombre: ${N}`), f("date_of_birth", N, "March 9, 1992", "Fecha de nacimiento: 9 de marzo de 1992"), f("place_of_birth", N, "Puebla, Puebla", "Lugar: Puebla, Puebla")], "es"),
         D02_p1: page("passport", [f("full_name", N, N, `Name ${N}`), f("date_of_birth", N, "March 9, 1992", "Date of birth 09 MAR 1992"), f("place_of_birth", N, "Puebla, Puebla", "Place of birth PUEBLA")]),
-        D03_p1: page("i130", [f("full_name", N, N, `Beneficiary: ${N}`), f("date_of_birth", N, "03/09/1992", "Date of birth 03/09/1992"), f("residence", N, "Calle 5 de Mayo 12, Puebla, Pue.", "Calle 5 de Mayo 12, Puebla", "01/2016", "06/2019"), f("residence", N, "845 Elm St Apt 3, Houston TX 77007", "845 Elm St Apt 3", "07/2019", "12/2022")]),
+        D03_p1: page("i130", [f("full_name", N, N, `Beneficiary: ${N}`), f("date_of_birth", N, "03/09/1992", "Date of birth 03/09/1992"), f("residence", N, "Calle 5 de Mayo 12, Puebla, Pue.", "Calle 5 de Mayo 12, Puebla", "01/2016", "06/2019"), f("residence", N, "845 Elm St Apt 3, Houston TX 77007", "845 Elm St Apt 3", "07/01/2019", kind === "gaps" ? "12/31/2022" : "10/31/2024")]),
         D04_p1: page("lease", [f("residence", N, kind === "gaps" ? "2210 Westheimer Rd Apt 14, Houston TX 77098" : "845 Elm St Apt 3, Houston TX 77007", "Term", kind === "gaps" ? "11/01/2023" : "07/01/2019", "10/31/2024")]),
       };
       if (kind === "unverified") pages.D02_p1.facts.push({ ...f("passport_number", N, "G1234567", "Passport No G1234567", null, null, 0.4) }, { ...f("passport_number", N, "G1234S67", "Passport no G1234S67", null, null, 0.99) });
